@@ -1,0 +1,57 @@
+{
+  "title": "Four-cycle obstructions, edge widths and the size of local coefficients",
+  "version": "1.0.0",
+  "date": "2026-12-18",
+  "repository": "https://github.com/yxchen-leo/dyadic-four-cycles",
+  "tag": "v1.0.0",
+  "paper": "output/pdf/FourCycles.pdf",
+  "pages": 12,
+  "pdf_sha256": "b96270511e227885df2d3d281f32aaddddb80969559bed9a21e67df088aedeaf",
+  "paper_source": "paper/main.tex",
+  "engine": "Tectonic 0.17.0+20260731",
+  "python": "3.13.13",
+  "lean": "4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "local_modules": 19,
+  "upstream_modules": 119,
+  "pinned_packages": 9,
+  "proof": "lean/Solution.lean",
+  "specification": "lean/Challenge.lean",
+  "specification_placeholders": 3,
+  "theorem_types": [
+    "FourCyclesClaim.equivalence",
+    "FourCyclesClaim.lowerBound",
+    "FourCyclesClaim.rate"
+  ],
+  "axiom_audit": [
+    "FourCyclesClaim.equivalence",
+    "FourCyclesClaim.lowerBound",
+    "FourCyclesClaim.rate",
+    "CycleComparison.cycle_iff",
+    "CycleComparison.cycle_lower_bound_via_openai",
+    "CycleComparison.Diamond.no_resolves",
+    "CycleComparison.Diamond.dyadic_rate",
+    "CycleComparison.Diamond.two_fifths",
+    "CycleComparison.Diamond.real_rate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proof_check": "Direct Lean build in a clean object directory, type comparison across separate environments, axiom audit, leanchecker -v --fresh Audit",
+  "started_utc": "2026-12-17T22:34:25+00:00",
+  "completed_utc": "2026-12-17T23:02:36+00:00",
+  "scope": "Theorems 1.1 and 2.2, the deduction of the dyadic lower bound from the OpenAI obstruction, and the two-fifths specialization.",
+  "limits": "The interface concerns one crossing test in the two formal developments. Explicit finite thresholds, arbitrary even cycles, optimal placements, and fixed-width height tradeoffs are paper proofs.",
+  "records": [
+    "verification/lean.log",
+    "verification/paper.log",
+    "verification/computations.log",
+    "verification/provenance.json",
+    "verification/upstream.json"
+  ],
+  "integrity": "verification/SHA256SUMS",
+  "ci": "Python quick checks only",
+  "review": "Agent-reviewed. No independent peer review claimed."
+}

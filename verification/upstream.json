@@ -1,0 +1,1195 @@
+{
+  "mathlib": {
+    "rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Fin",
+      "Mathlib.Algebra.BigOperators.Finprod",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Algebra.BigOperators.Intervals",
+      "Mathlib.Algebra.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Field.Rat",
+      "Mathlib.Algebra.Module.LinearMap.Defs",
+      "Mathlib.Algebra.Module.Pi",
+      "Mathlib.Algebra.MvPolynomial.Funext",
+      "Mathlib.Algebra.MvPolynomial.Polynomial",
+      "Mathlib.Algebra.Order.Algebra",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+      "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+      "Mathlib.Algebra.Order.Ring.Nat",
+      "Mathlib.Algebra.Polynomial.Laurent",
+      "Mathlib.Algebra.Ring.Defs",
+      "Mathlib.Algebra.Ring.Fin",
+      "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "Mathlib.Analysis.Calculus.FDeriv.Norm",
+      "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+      "Mathlib.Analysis.Calculus.Rademacher",
+      "Mathlib.Analysis.Complex.Basic",
+      "Mathlib.Analysis.Convex.Combination",
+      "Mathlib.Analysis.Convex.Mul",
+      "Mathlib.Analysis.Convex.Topology",
+      "Mathlib.Analysis.InnerProductSpace.Dual",
+      "Mathlib.Analysis.InnerProductSpace.OfNorm",
+      "Mathlib.Analysis.InnerProductSpace.PiL2",
+      "Mathlib.Analysis.LocallyConvex.Separation",
+      "Mathlib.Analysis.Normed.Affine.AddTorsor",
+      "Mathlib.Analysis.Normed.Group.Basic",
+      "Mathlib.Analysis.Normed.Module.Basic",
+      "Mathlib.Analysis.Normed.Module.Convex",
+      "Mathlib.Analysis.Normed.Module.DoubleDual",
+      "Mathlib.Analysis.Normed.Module.FiniteDimension",
+      "Mathlib.Analysis.Normed.Module.Seminorm.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Log.Base",
+      "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Analysis.SumIntegralComparisons",
+      "Mathlib.Basic.Finite.Prod",
+      "Mathlib.Basic.Finite.Sigma",
+      "Mathlib.Basic.Finite.Sum",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Basic.Sign.Basic",
+      "Mathlib.Combinatorics.Additive.Dissociation",
+      "Mathlib.Data.EReal.Operations",
+      "Mathlib.Data.Fin.Tuple.Basic",
+      "Mathlib.Data.Fin.Tuple.Sort",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Fintype.BigOperators",
+      "Mathlib.Data.Fintype.Pi",
+      "Mathlib.Data.Fintype.Powerset",
+      "Mathlib.Data.Fintype.Prod",
+      "Mathlib.Data.Int.Bitwise",
+      "Mathlib.Data.Int.Interval",
+      "Mathlib.Data.List.InsertIdx",
+      "Mathlib.Data.List.OfFn",
+      "Mathlib.Data.Multiset.Fintype",
+      "Mathlib.Data.Nat.Basic",
+      "Mathlib.Data.Nat.Bitwise",
+      "Mathlib.Data.Nat.Choose.Vandermonde",
+      "Mathlib.Data.Nat.Log",
+      "Mathlib.Data.Prod.Lex",
+      "Mathlib.Data.Set.Finite.Basic",
+      "Mathlib.Data.Set.Finite.Range",
+      "Mathlib.Data.Set.PowersetCard",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.LinearAlgebra.Dimension.Constructions",
+      "Mathlib.LinearAlgebra.Dual.Lemmas",
+      "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+      "Mathlib.LinearAlgebra.Matrix.Block",
+      "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+      "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+      "Mathlib.LinearAlgebra.Pi",
+      "Mathlib.Logic.Equiv.Fin.Basic",
+      "Mathlib.MeasureTheory.Integral.IntegralEqImproper",
+      "Mathlib.NumberTheory.Zsqrtd.GaussianInt",
+      "Mathlib.Order.BooleanAlgebra.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Archimedean",
+      "Mathlib.Order.Filter.AtTopBot.Basic",
+      "Mathlib.Order.Filter.AtTopBot.Defs",
+      "Mathlib.Order.Filter.Finite",
+      "Mathlib.Order.Hom.Set",
+      "Mathlib.Order.MinMax",
+      "Mathlib.Order.Zorn",
+      "Mathlib.RingTheory.Nullstellensatz",
+      "Mathlib.RingTheory.PowerSeries.WellKnown",
+      "Mathlib.SetTheory.Cardinal.Finite",
+      "Mathlib.SetTheory.Cardinal.NatCard",
+      "Mathlib.Tactic.Abel",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.FinCases",
+      "Mathlib.Tactic.GCongr",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.LinearCombination",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Ring",
+      "Mathlib.Topology.Algebra.InfiniteSum.Order",
+      "Mathlib.Topology.Algebra.MvPolynomial",
+      "Mathlib.Topology.Algebra.Ring.Real",
+      "Mathlib.Topology.MetricSpace.Bounded"
+    ]
+  },
+  "modules": {
+    "OAI.NumberTheory.Transcendence.Tensor.Layout": {
+      "imports": [],
+      "sha": "8475051341675f2cf05180ce0345350e08bb71e0",
+      "size": 8254
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Price": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Layout"
+      ],
+      "sha": "745efdd3b739f4b7942635081846d20a140f3f1f",
+      "size": 2971
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Layout.Basic": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Layout"
+      ],
+      "sha": "958d5ade0bb054dd850995fc81c2ec7046b8a841",
+      "size": 9817
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Layout.Basic"
+      ],
+      "sha": "aa1889a227da4f20c4d37d0ffdcdfa90cc1fa9ac",
+      "size": 15365
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Basic": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price",
+        "OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions"
+      ],
+      "sha": "e24320ef07aadd8d5f78cf9ba2ee0c87b1840cb5",
+      "size": 17816
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Power": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Basic"
+      ],
+      "sha": "0ade8fb2660e2d1123a89d3853777f547a02ce13",
+      "size": 8979
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Sums": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Power"
+      ],
+      "sha": "668860db05da9d1a21bbce38a9c34e4e28275d60",
+      "size": 8432
+    },
+    "OAI.NumberTheory.Transcendence.Shared.ZariskiCurve": {
+      "imports": [],
+      "sha": "817ce6bec5d759b19de5391ff7bf208adeac48cd",
+      "size": 7463
+    },
+    "OAI.NumberTheory.Transcendence.Shared.PowerSpan": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.ZariskiCurve",
+        "OAI.NumberTheory.Transcendence.Tensor.Layout"
+      ],
+      "sha": "78d3fe6449c37971887676ac40502375e756e16f",
+      "size": 2555
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Dual.Symmetric": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Sums",
+        "OAI.NumberTheory.Transcendence.Shared.PowerSpan"
+      ],
+      "sha": "86182994d51e556622dd2b0f6ccd00ece7903322",
+      "size": 7563
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Width": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Dual.Symmetric"
+      ],
+      "sha": "2f70ddf17f5d8eeb763fd3a7794d423516c6481f",
+      "size": 20007
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price"
+      ],
+      "sha": "a81065522e73ed86f6c30f278b29a5ac1af14bc0",
+      "size": 5194
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs": {
+      "imports": [],
+      "sha": "e91401886d13171b0c7d44f59423f330085d5167",
+      "size": 5583
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.Price"
+      ],
+      "sha": "a060fce2173a3129c579a8d436b8bd2ba6a68ebf",
+      "size": 1484
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Separation": {
+      "imports": [],
+      "sha": "7fcac28e5d52a5b9cdec7233ba679190b035ed69",
+      "size": 26831
+    },
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Sector": {
+      "imports": [],
+      "sha": "853a51942b0fcfb9fee4dd706f5cf721a085c1a0",
+      "size": 20203
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Realize": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Sector"
+      ],
+      "sha": "4311e3c13a23a465160d9a8192a5ce66dcf81e7a",
+      "size": 8557
+    },
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Rigidity": {
+      "imports": [],
+      "sha": "d1f8fa272aa40b2ea8c2b274c4af8425043857ed",
+      "size": 16567
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Realize",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Rigidity"
+      ],
+      "sha": "9c90e59a0725abf482f6d9d271df0f051960553c",
+      "size": 15194
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Object": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions"
+      ],
+      "sha": "7dc6e8d406da0b499bc34632cb5d7caa22a87431",
+      "size": 26256
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Simulation": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Object"
+      ],
+      "sha": "422358890ed859a2ebce28aa4979ada3255caf02",
+      "size": 25220
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Trajectory": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Separation",
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Simulation"
+      ],
+      "sha": "5c6dcfda0d85dfc0fe7c024d804837e2294db263",
+      "size": 25787
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Laws": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Trajectory",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Sums"
+      ],
+      "sha": "59d59ba377321769b16e7b0c13a0f826e17a8c0e",
+      "size": 21196
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map": {
+      "imports": [],
+      "sha": "0fb9748e54e18f8f716cc97a6d42437d4af3ed89",
+      "size": 5967
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map"
+      ],
+      "sha": "dd7aad6e82334c5713db9d0bbc57d85262d4bac1",
+      "size": 4473
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk"
+      ],
+      "sha": "7e573992dbe292127699c83b714ce55153a15af2",
+      "size": 12177
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map"
+      ],
+      "sha": "43f07acc27b454c51a34422b8511521a05a04fcc",
+      "size": 5663
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec"
+      ],
+      "sha": "b86c567a684be9dd7bca67d95800b39a979c3ca7",
+      "size": 2181
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskEuler": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic"
+      ],
+      "sha": "7e9bbdb35145dbf9eb65325ff6f37762c1e9c3a8",
+      "size": 29627
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskEuler"
+      ],
+      "sha": "fe79db33b7a815987e5cede3d8a996a7bf2e4b25",
+      "size": 11207
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec"
+      ],
+      "sha": "ec70ad0cda8bf902930477bbd0137574482988df",
+      "size": 34336
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale": {
+      "imports": [],
+      "sha": "dfc97c6e227a93ebde6ef2afff2e04fde1cd7d52",
+      "size": 3712
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale"
+      ],
+      "sha": "5edf0e9a8606e52b8b8d0ad1368280269faa6171",
+      "size": 7123
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL": {
+      "imports": [],
+      "sha": "2bf7ab3b282a968d9d461b658396b0d5c4022eb6",
+      "size": 14169
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near": {
+      "imports": [],
+      "sha": "099d5db27a50cad37521c74ad066fe31594c305b",
+      "size": 3902
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near"
+      ],
+      "sha": "31ba7965c3056b8c4735e24a90f0f75d3e242b84",
+      "size": 18717
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast"
+      ],
+      "sha": "711a2172eb478ec3b2d179b77b363f2424d0511b",
+      "size": 2368
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map"
+      ],
+      "sha": "c91b54c0c345ef592885070f35f5dc214a8fb92e",
+      "size": 3862
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing": {
+      "imports": [],
+      "sha": "d5071ab0b7452d977b04452ac96132ce0f8a4298",
+      "size": 2838
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing"
+      ],
+      "sha": "577828872112dce2b3d220bdbe68c85d013011c5",
+      "size": 2680
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSocket": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map"
+      ],
+      "sha": "311b615e7b14facca7585030e042c21c6d47a262",
+      "size": 10584
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSocket",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk"
+      ],
+      "sha": "ca2ff551164fcfdc7b6e5867f7888fd1d05e6e27",
+      "size": 6458
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near"
+      ],
+      "sha": "0296b8c338106cf1f11e8f7baecdf25b905428c2",
+      "size": 4680
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec"
+      ],
+      "sha": "2a0668ba5bb25958607e857e695457cf4326eaf4",
+      "size": 1759
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskWindow": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic"
+      ],
+      "sha": "4d01a07d162b3c454c28776336b2c3ed3ccbf79e",
+      "size": 8326
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarProject": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal"
+      ],
+      "sha": "5676bbbf5af0b215cd0ab90592d1abb1737cf305",
+      "size": 16904
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarZipper": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskWindow",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarProject"
+      ],
+      "sha": "4e691973a40731d3f2ebb0b300ed7ad74593e15d",
+      "size": 24853
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReplace": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarZipper",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec"
+      ],
+      "sha": "2958e02991589eed5cff28684f13fe5d2a6ecb33",
+      "size": 25804
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReset": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReplace",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec"
+      ],
+      "sha": "570aab4d6ebe3d5f3d67d9faed49fed4ba2cb679",
+      "size": 24897
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Clip": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near"
+      ],
+      "sha": "31b792d4cc114b49c5b005fd84f48312a5381b59",
+      "size": 12729
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarExpand": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReset",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Clip"
+      ],
+      "sha": "e3c0f72d7e70d628f72bf321e93aeb9f84958ebf",
+      "size": 24486
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarExpand"
+      ],
+      "sha": "d1be9e7a96586e268041ce588c8e5eeae9820cc8",
+      "size": 26909
+    },
+    "OAI.NumberTheory.Transcendence.Shared.Batcher": {
+      "imports": [],
+      "sha": "f12c54d506638d08fd0a8478ed207bc8a6f88ff2",
+      "size": 28367
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL"
+      ],
+      "sha": "d9995f2ef410defd85315bb0acb3d63d9d671848",
+      "size": 28551
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Shared.Batcher",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ],
+      "sha": "0f3f9bb2892c2b6c315e80955c352dbe0d3182b9",
+      "size": 17172
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ],
+      "sha": "2cb9d97460a00bb5218ba265fc89388ac1e11438",
+      "size": 26099
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale"
+      ],
+      "sha": "daf422b6e5eb8e46c71ea75bd83bc15b1b501c5c",
+      "size": 7064
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore"
+      ],
+      "sha": "3f5b8ed3d9835e6f546e88c5cb289968e6432161",
+      "size": 16616
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCargo": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "544cfab6ef8170273851896495a2fa9c4b464ddc",
+      "size": 18146
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ],
+      "sha": "27e7454ce1a88240349f389c1e8ac4515b187cbf",
+      "size": 11975
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "34dc706cb7e4bcc6f86c76be69343f1bdb3ccb07",
+      "size": 1986
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostPacket": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCargo",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "71268403b24bde876404c1364d7c4b34bb03866c",
+      "size": 15607
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup"
+      ],
+      "sha": "b6415cc1d63ccf376752c8a41bc7effdc1b598e0",
+      "size": 8949
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostVerify": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostPacket",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "73fa79a536fb2e13e8ea15cf74c05982abb6a459",
+      "size": 13232
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup"
+      ],
+      "sha": "566cd23383e96a9f0d4e93fe478a0a7d92c3f8f1",
+      "size": 17976
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostVerify",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "823c5745e53ddcacec8c72fb07d6ed0fb6185654",
+      "size": 16822
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchNetwork": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic"
+      ],
+      "sha": "5ba63b8e625256f990c77cfe73bff5cfa1a40f23",
+      "size": 14923
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchDecoder": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchNetwork",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic"
+      ],
+      "sha": "47e0ea1c2ac120aa08252ed5bb274b4a0c6d9b19",
+      "size": 16724
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCut": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchDecoder"
+      ],
+      "sha": "1a8eb8fa79cc379a7526d214d7a64df295c48722",
+      "size": 9537
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchPolygon": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCut"
+      ],
+      "sha": "ebb04e78811baf7c6f04a650bae612500e96f5e5",
+      "size": 15902
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchInitial": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchPolygon"
+      ],
+      "sha": "d9c82dd4ef7b2c9063e703bf0ed0bc6f1c16563d",
+      "size": 6780
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchUncross": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchPolygon"
+      ],
+      "sha": "d5223be208e5bb40013d9ce8682257372b8b23f1",
+      "size": 11732
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchStraighten": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchUncross"
+      ],
+      "sha": "6701fe3b415eff28c3ff7e8e6ce31e9a06392bbc",
+      "size": 13013
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchInitial",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchStraighten"
+      ],
+      "sha": "c163a12519d6d2c01a9960b39742f4eb10154e1e",
+      "size": 10384
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale"
+      ],
+      "sha": "4db476092dabfd6cdf0a6a6c1a60113b231447e9",
+      "size": 2890
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSocket",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ],
+      "sha": "c3b6f0b0aae4c72fa826a4dab666de8f81a838dc",
+      "size": 5594
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "41d74c14648a7cbf1ea2cc42cef8d292bd25033c",
+      "size": 15833
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable"
+      ],
+      "sha": "a14f4c5e686f7c9b9070f05e88d2d27f89628a6a",
+      "size": 12445
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseAWeave": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec"
+      ],
+      "sha": "7e4b6addf598f901744b37942d1144f40e2ac3de",
+      "size": 11351
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseASpeed": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "ae5142123f25976245a9c1c91bb23088a4e4bdc2",
+      "size": 6506
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoomHost": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseASpeed",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "f712116eefb55e3749c3f5bed21b141c8398b094",
+      "size": 7721
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLRealize": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ],
+      "sha": "5385f2a1207e698ae2521091d593c0142c0fe460",
+      "size": 13691
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLRealize",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic"
+      ],
+      "sha": "ea632b549312729426bd3a64b6d8efce91f27c0b",
+      "size": 13898
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseAWeave",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoomHost",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ],
+      "sha": "ae66ded95192cc2ea9ffe220e36a06748d8cc687",
+      "size": 4949
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBProfile": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "0bc6064d76871a726ba91e2432f2d704d25db690",
+      "size": 19255
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic"
+      ],
+      "sha": "813ac0506ecc1854c7d9760de8b1cbfcc27c2ade",
+      "size": 8154
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBSlabs": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBProfile",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "ca1b6e1b85212d2a62f5b276a738c11eeaf0654f",
+      "size": 11661
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBRows": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBSlabs",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge"
+      ],
+      "sha": "d43638989f2e8ea3efb77e06228fcd56c8c5a50a",
+      "size": 14392
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBRows",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "94bd0007b6731b68fbd4b393510326fb1512c264",
+      "size": 21943
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec"
+      ],
+      "sha": "8785211a46a6a2499c42cb96dfcf057fd833405c",
+      "size": 20058
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec"
+      ],
+      "sha": "57d3331e094802ccf9e3fdfd8c515722d403b533",
+      "size": 16959
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorDecision": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress"
+      ],
+      "sha": "83126a0efc86116b5388df4fd83a412fe91ecdc0",
+      "size": 8147
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorBlock": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress"
+      ],
+      "sha": "7c883e2fe5310eb0c8f147fa727e2380b408f5bc",
+      "size": 7852
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorRound": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorDecision",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorBlock"
+      ],
+      "sha": "b2aa162ac6b53fa2dbd2d35697b0eaa4fd20eace",
+      "size": 7542
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorRound"
+      ],
+      "sha": "9900b72268c7775947f779fdcb40df22b7821f32",
+      "size": 3873
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ],
+      "sha": "e0bf48024a0ec085387191761ba47dc3ebefa5b0",
+      "size": 10016
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorFast": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded"
+      ],
+      "sha": "1ece0b68272ab35346c981e9d00bed45bf76e97b",
+      "size": 10712
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ],
+      "sha": "b040bb514f23153866950a2ca5adafc265d36dfd",
+      "size": 3141
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic"
+      ],
+      "sha": "bb0a0188e518440a88db297bd25e2781136faa1a",
+      "size": 2417
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.TargetPrice": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Width"
+      ],
+      "sha": "571899f04c2c09b1e7f5b25792872c49bb9b4c66",
+      "size": 821
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec"
+      ],
+      "sha": "a39bc91985829b38a339a35cbed47386f2517f88",
+      "size": 4493
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Routes": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Basic",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec"
+      ],
+      "sha": "4635fb65a7dd1bd299f79a130244db3fec67d226",
+      "size": 8206
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Labels": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Routes"
+      ],
+      "sha": "23e89a1cc7cd6367f91382e24ac5c7e3ff3f5b51",
+      "size": 16207
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Grid": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Labels"
+      ],
+      "sha": "e5a5d18bbc314dc1d8f6aeceb44604fa3cbb5c22",
+      "size": 12578
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price"
+      ],
+      "sha": "170d6fb926b3bcaaf580ae6ebcbd3d857243745d",
+      "size": 2287
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Table": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec"
+      ],
+      "sha": "b1a70f14c3af798b3baae6f7acd53b0eabe70a3c",
+      "size": 10447
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.TablePush": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Table",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec"
+      ],
+      "sha": "24111b66147068d04cbbbefb196e8bbea722e358",
+      "size": 8834
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.TablePush",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Routes"
+      ],
+      "sha": "91796901fd21d72b0e21edba6b899b834a232fcc",
+      "size": 12547
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Final": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Width",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.TargetPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Grid",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice"
+      ],
+      "sha": "ad620003390a3947a31d826e9ce459ee2d33422b",
+      "size": 15917
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Block": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Laws",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec"
+      ],
+      "sha": "812d7732b34ecb92d9d1c1ff372dacf66eff0174",
+      "size": 13021
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Block"
+      ],
+      "sha": "3eb87d2441dbe992b16ee9071824f537856f68ea",
+      "size": 11469
+    },
+    "OAI.NumberTheory.Transcendence.Shared.Compound": {
+      "imports": [],
+      "sha": "3298eb6ac650090c8441e1397a90ebf2c3aba65e",
+      "size": 11599
+    },
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.Compound"
+      ],
+      "sha": "166ffc424c132ea3b74484166158d9b6a2a0a40d",
+      "size": 34369
+    },
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion"
+      ],
+      "sha": "09333d178624cb7a28b9520c8bab4997fd5756a1",
+      "size": 38023
+    },
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Kernel": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick"
+      ],
+      "sha": "75141dff752998972223afe6b3b34257d54164b3",
+      "size": 36128
+    },
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Extraction": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Kernel"
+      ],
+      "sha": "d637618d9848d99518ba8665c9605b099ce39e3b",
+      "size": 21766
+    },
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Energy": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion"
+      ],
+      "sha": "743d433fee82b9dda6a1e261d80ef72adf0ca285",
+      "size": 34055
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Basic",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Extraction",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Energy"
+      ],
+      "sha": "7776b3911d02953583cf7d50511607e3ae923afd",
+      "size": 30928
+    },
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz": {
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Realize"
+      ],
+      "sha": "bb3c93125121806267a9657ac3508818ab9e4776",
+      "size": 8877
+    }
+  },
+  "order": [
+    "OAI.NumberTheory.Transcendence.Tensor.Layout",
+    "OAI.NumberTheory.Transcendence.Tensor.Price",
+    "OAI.NumberTheory.Transcendence.Tensor.Layout.Basic",
+    "OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions",
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Basic",
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Power",
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Sums",
+    "OAI.NumberTheory.Transcendence.Shared.ZariskiCurve",
+    "OAI.NumberTheory.Transcendence.Shared.PowerSpan",
+    "OAI.NumberTheory.Transcendence.Tensor.Dual.Symmetric",
+    "OAI.NumberTheory.Transcendence.Tensor.Price.Width",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec",
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Separation",
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Sector",
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Realize",
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Rigidity",
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison",
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Object",
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Simulation",
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Trajectory",
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Laws",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskEuler",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSocket",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskWindow",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarProject",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarZipper",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReplace",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReset",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Clip",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarExpand",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep",
+    "OAI.NumberTheory.Transcendence.Shared.Batcher",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCargo",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostPacket",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostVerify",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchNetwork",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchDecoder",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCut",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchPolygon",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchInitial",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchUncross",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchStraighten",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseAWeave",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseASpeed",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoomHost",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLRealize",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBProfile",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBSlabs",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBRows",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorDecision",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorBlock",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorRound",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorFast",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso",
+    "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.TargetPrice",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Routes",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Labels",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Grid",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Table",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.TablePush",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice",
+    "OAI.NumberTheory.Transcendence.Tensor.Robust.Final",
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Block",
+    "OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing",
+    "OAI.NumberTheory.Transcendence.Shared.Compound",
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion",
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick",
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Kernel",
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Extraction",
+    "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Energy",
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing",
+    "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz"
+  ],
+  "rev": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+  "target": {
+    "rev": "91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14",
+    "path": "projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean",
+    "sha256": "2f9b3d61070eb5a3593450d2ba356fa40d4d0cce9941358049ac8544999c8d06"
+  },
+  "local": [
+    "CycleStatements",
+    "CycleDigits",
+    "CycleLower",
+    "CycleExpansion",
+    "CycleEquivalence",
+    "OpenAICrossing",
+    "CycleViaOpenAI",
+    "DiamondGeometry",
+    "DiamondPrice",
+    "OpenAIRobust",
+    "DiamondBound",
+    "RealRounding",
+    "RealCycle",
+    "RealCycleBound",
+    "CycleAudit"
+  ],
+  "local_sha256_LF": {
+    "CycleStatements": "db8a8e7c6acd89454426fdc990831cc10465e01c201ce02d91b83141dc7d6f5b",
+    "CycleDigits": "a653705619a70adc3c2629ac72b33a07a6601a1d1bef1d1bdf46da072c306232",
+    "CycleLower": "83151046d7df02fc135a42991a91aa48b6e0729899385ec53c69e3f30881ada1",
+    "CycleExpansion": "849bfb4169aec3cbe283b52ccc20e1a47762514a6c3a4b6e7cf9a1c6a9c9d7fa",
+    "CycleEquivalence": "eedd13516d5acb383f7166fb761ed920229d28e09e55f1bb7ed363fe612f9396",
+    "OpenAICrossing": "3f672dbe01fe086ac6e574885eb4186e9699b3e9f6bbe6c589ad4d7d504f88ff",
+    "CycleViaOpenAI": "ae9a875e00ecf84e213f71716b6587acc5627c36cb782b98c795a5350f83f227",
+    "DiamondGeometry": "bcf0b0dbe7db329ca6330fef598cc73e77e57742df953c5bb4501ec5695ca7bd",
+    "DiamondPrice": "ff4f3fbe6c2820c9b0ecb9629df65ee55aac1b87a7cbf8c3cdec3fffeaa048f6",
+    "OpenAIRobust": "c7cff01e77493f742419e77340da3083fa592d42383d28315fc21aa01fbb5a5a",
+    "DiamondBound": "b1b55d37d480fb2cc33ce33b9b09219df5d04ff24ad08399af60375b6fd0657f",
+    "RealRounding": "47c971fe859ea76222a9eaf725ca15d096bc9d3a74154aa6630bfb0ce6ce7474",
+    "RealCycle": "b92eea970cd1160da104d2d7a8a17c11e51c38c949c982421a515317e7e53161",
+    "RealCycleBound": "3a880865839121d89718a854966ae768150e7e367e10a603906dac7fe0492301",
+    "CycleAudit": "9770306fc7733d89e36792b90237e289633c85dbed6ba211fc7cfecffc818a92"
+  }
+}

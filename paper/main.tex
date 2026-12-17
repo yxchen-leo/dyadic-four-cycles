@@ -1,0 +1,44 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Four-cycle obstructions, edge widths and the size of local coefficients},
+  pdfsubject={Tensor networks and algebraic complexity},pdfkeywords={arithmetic tensor geometry, tensor networks, modular approximation, Gaussian width}}
+\title[Four-cycle obstructions and coefficient size]{Four-cycle obstructions, edge widths\\ and the size of local coefficients}
+\author{Chen Yanxi}
+\date{December 18, 2026\quad Version 1.0.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 15A69. Secondary 68Q17, 52A40}
+\keywords{arithmetic tensor geometry, tensor networks, modular approximation, Gaussian width}
+\begin{document}
+\begin{abstract}
+Two formalizations of a crossing obstruction use different
+quantifiers on accuracy, edge widths and coefficient size. We prove
+their equivalence by explicit conversions. Applying the modular
+approximation theorem of arithmetic tensor geometry gives a lower
+bound with exponential rate $\sqrt2-1$ for the square even when
+the widths can change with each term. We optimize the corresponding
+Euclidean estimate for four terminals and the line estimate for
+powers of an even cycle. For a fixed split $u+v=N$ the exact cost
+modulo one of representing half the crossing tensor is
+$2^{2\max(u,v)}$. With sufficiently small positive error, a positional
+encoding and a height bound give matching exponential rates. Lean
+formalizations cover the conversions and three asymptotic lower bounds.
+\end{abstract}
+\maketitle
+
+\input{sections/01-conversion}
+\input{sections/02-modular-estimate}
+\input{sections/03-cycles}
+\input{sections/04-placements}
+\input{sections/05-heights}
+\input{sections/06-formalization}
+
+\filbreak
+\subsection*{Materials and acknowledgments}
+The \href{https://github.com/yxchen-leo/dyadic-four-cycles}{companion repository} contains the manuscript sources,
+Lean development, reproducible checks and a statement of their scope.
+We thank the authors of the two public formal developments for making
+their definitions and proofs available. OpenAI Codex contributed to the
+conversions, estimates, constructions, formalization, checks and writing. Details of AI use and source attribution
+appear in the repository.
+
+\input{references}
+\end{document}

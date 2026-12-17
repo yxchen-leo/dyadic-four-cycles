@@ -1,0 +1,33 @@
+\section{Scope of verification}
+The accompanying Lean project uses Lean 4.34.1 with Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\texttt{d13f23b723b8}}.
+It reproduces the five definitions in lines 11--30 of \cite{ACL} and
+imports the actual crossing module \cite{Patch}. For
+Theorem~\ref{th:iff} no obstruction result is imported as a premise.
+A separate module derives the first library's lower bound from the
+assembled OpenAI obstruction. For Theorem~\ref{th:lean} we use the
+assembled robust obstruction, with no new axioms. The checked
+statements are as follows.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Result & Lean declaration (namespace omitted)\\
+\midrule
+Theorem~\ref{th:iff} & \texttt{cycle\_iff}\\
+Lower bound via \cite{Patch} & \texttt{cycle\_lower\_bound\_via\_openai}\\
+Theorem~\ref{th:lean}, part 1 & \texttt{no\_resolves}\\
+Theorem~\ref{th:lean}, part 2 & \texttt{dyadic\_rate}, \texttt{two\_fifths}\\
+Theorem~\ref{th:lean}, part 3 & \texttt{real\_rate}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The distribution includes the 119 required OpenAI source modules, the
+15 comparison modules, and separate entry points for verification.
+The import closure of the solution was replayed by
+\texttt{leanchecker --fresh}. The six displayed declarations use only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The remaining results are proved on paper. In particular the
+explicit starting point in Corollary~\ref{cor:200}, the optimization
+over placements and the real coefficient tradeoff are outside the
+formal verification. The source manifest and replay script are
+included for independent checking.

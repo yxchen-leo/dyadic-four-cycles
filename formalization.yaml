@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Four-cycle obstructions, edge widths and the size of local coefficients
+  description: Explicit conversions compare two formal crossing obstructions. Modular spectral bounds yield
+    rates for the square. A fixed width split admits an exact cost formula and a quantitative tradeoff between
+    summand count and coefficient size.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Four-cycle obstructions, edge widths and the size of local coefficients
+    authors:
+      - Chen Yanxi
+    id: output/pdf/FourCycles.pdf
+    type: paper
+    relationship: formalizes
+    location: Theorems 1.1 and 2.2, the deduction of the dyadic lower bound from the OpenAI obstruction, and
+      the two-fifths specialization.
+    note: The manuscript is excluded from the software license. See the alignment and scope limitations.
+  - title: Arithmetic tensor geometry
+    authors:
+      - OpenAI
+    id:
+      https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026
+    type: paper
+    relationship: adapts
+    note: The modular approximation bound is used as a prior theorem. The formal proof uses the corresponding
+      Lean obstruction interfaces.
+related_formalizations:
+  - id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
+    relationship: adapts
+    note: A source-locked dependency closure from the OpenAI formal development.
+  - id:
+      https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean
+    relationship: adapts
+    note: Five original target declarations with a smaller set of imports.
+classification:
+  arxiv:
+    - math.CO
+    - cs.CC
+  msc2020:
+    - 15A69
+    - 68Q17
+    - 52A40
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - gpt-6.3-astra
+        - GPT-6
+      tool_setup: Lean 4.34.1, Mathlib, leanchecker, Python and TeX.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex
+    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and
+    verification. See docs/contributions.md.
+status:
+  scope: Theorems 1.1 and 2.2, the deduction of the dyadic lower bound from the OpenAI obstruction, and the
+    two-fifths specialization. The separate specification placeholders are outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: FourCyclesClaim.equivalence
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+        - Classical.choice
+    - declaration: FourCyclesClaim.lowerBound
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+        - Classical.choice
+    - declaration: FourCyclesClaim.rate
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+        - Classical.choice
+fidelity:
+  divergences: The interface concerns one crossing test in the two formal developments. Explicit finite
+    thresholds, arbitrary even cycles, optimal placements, and fixed-width height tradeoffs are paper proofs.
+review:
+  status: agent-reviewed
+  notes: The proof sources, compiled theorem types, axiom lists and manuscript correspondence were reviewed
+    with Codex. No independent peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, conversion with the stated quantifiers
+      lean: FourCyclesClaim.equivalence
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 6, derivation of the dyadic assertion from the existing obstruction
+      lean: FourCyclesClaim.lowerBound
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 2.2 part 2, eventual dyadic bound for C at least six
+      lean: FourCyclesClaim.rate
+      module: lean/Solution.lean
+      status: proved
+acknowledgements: The dyadic target follows the Alpöge, anonymous collaborator and Claude release as edited by
+  Andrew V. Sutherland. The modular comparison results and the imported OAI development are due to OpenAI.
+repository:
+  role: substantive-development

@@ -1,0 +1,119 @@
+\section{The arithmetic estimate and a checked consequence}
+We record the external input in the normalization used here. Put wires on a
+finite Euclidean configuration $S$ containing at least two distinct
+points. A wire of alphabet size $d$ between points $x,y$ is the
+identity tensor with value $\|x-y\|\log d$. Independent wires have
+additive value. Outputs belonging to the same point are grouped.
+A wire of length zero is a local tensor.
+If the two ends of a target wire coincide, restrict that pair of
+output coordinates to the diagonal before applying the shared-label
+theorem. We obtain a singleton support of the same alphabet size,
+which that theorem allows. This local coordinate restriction preserves
+the Frobenius norm of the target, can only decrease the error norm,
+and preserves each entry grid. The common point of the segments
+belongs to every such singleton. With $g$ a standard Gaussian
+vector, write
+\[
+ \Delta(S)=\sqrt{2\pi}\ \mathbb E\max_{x\in S}\langle g,x\rangle .
+\]
+In the plane this is half the perimeter of the convex hull. For a
+segment it is the length \cite{ATG}.
+
+Let $Y$ be a product of wires of total value $w$ whose segments
+have a common point. Let $\cP$ be the supremum of the ordinary
+logarithmic values on the whole flat over $\R$. We use the modular
+approximation theorem for shared labels of \cite{ATG}, with base two.
+Existence of the requisite modular spectral flats is a theorem there.
+For
+\begin{equation}\label{eq:data}
+ Y=Z+G+L,\quad Z\in 2^{-B}\Z,\quad G\in2^q\Z,\qquad
+ B\in\N,\quad q\in\N,\quad q\ge1,
+\end{equation}
+where the membership conditions hold entrywise, set
+\[
+ \eps=\|L\|_F/\|Y\|_F,\qquad \alpha=\log(1+3\eps),\qquad
+ t=\frac q{B+q},\qquad
+ E(t,\alpha)=\frac{\mathsf h(t-\alpha,\alpha,1-t)}{t-\alpha}.
+\]
+Here $\mathsf h$ denotes Shannon entropy in bits with $0\log 0=0$.
+For $\alpha<t$ the cited theorem yields
+\begin{equation}\label{eq:atg}
+  \cP(Z)\ \ge\ w-\Delta(S) E(t,\alpha).
+\end{equation}
+Indeed, connecting all wire ends to the common point costs exactly
+$w$. The two possible excess costs in that theorem vanish. At
+$\alpha=0,t=1$ the loss is zero. This includes every integral $Z$
+congruent to $Y$ modulo $2^q$.
+
+For the upper bound let $Z$ be a sum of local linear images of wire
+products of costs $d_j$. The local images include arbitrary local
+arrays, and an overall scalar can be placed in one array. For each
+ordinary spectral system form the direct sum of the wire products,
+then map the blocks to their common output space. Monotonicity under
+local maps and direct-sum additivity before taking logarithms give
+\begin{equation}\label{eq:sum}
+ \cP(Z)\le\Delta(S)\log\sum_{j=1}^J 2^{d_j/\Delta(S)}
+ \le\max_j d_j+\Delta(S)\log J .
+\end{equation}
+The right sides hold uniformly over the systems, so they apply to
+their supremum. This is the direct-sum argument in \cite{ATG}.
+
+\begin{lem}[Entropy estimates]\label{lem:h}
+For $\alpha<t$ put $\lambda=\alpha/t$. Then
+\[
+ E(t,\alpha)=\frac{h_2(t)/t+h_2(\lambda)}{1-\lambda}
+ \le\frac{\log(1/t)+\log e+1}{1-\lambda}.
+\]
+In particular if $\alpha\le t/2$ then $E(t,\alpha)<R(t)$ where
+$R(t)=2\log(1/t)+5$.
+\end{lem}
+\begin{proof}
+Group the first two cells in the entropy. Use the bounds
+$h_2(\lambda)\le1$ and $-(1-t)\ln(1-t)\le t$, with the endpoint
+interpreted by continuity.
+\end{proof}
+
+\subsection{The diamond placement}
+Take $(1,0),(0,1),(-1,0),(0,-1)$ in cyclic order. The per-bit
+target cost is four. The half-perimeter is $2\sqrt2$ and a term in
+\eqref{eq:cycle} with $u+v\le N$ costs at most $2\sqrt2 N$. For
+$J\le 2^{\delta N}$ the resulting gap per bit is
+\[
+  g=4-2\sqrt2(1+\delta)>0\qquad(0\le\delta<\gap).
+\]
+
+\begin{thm}[Checked rates]\label{th:lean}
+Fix $0\le\delta<\gap$ and use $J\le2^{\delta N}$. The following
+statements hold for all sufficiently large $N$.
+\begin{enumerate}
+\item Fix integers $K\ge0$ and $v_0\ge1$. Integer contractions with
+$u_j+v_j\le N$ and integer exponents $e_j\ge-KN$ cannot approximate
+$Y$ modulo $2^{v_0N}$ to error $2^{-5N}$. The integer entries and
+the exponents have no upper bound.
+\item For every fixed integer $C\ge6$, \eqref{eq:dyadic} is impossible.
+\item For fixed integers $C\ge1$, $b_0\ge0$, real contractions with
+$u_j+v_j\le N$ and entries of absolute value at most $2^{b_0N}$
+cannot approximate $2^{-CN}Y$ modulo $1$ to error $2^{-(C+6)N}$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For the first part, write $Z=\sum_j 2^{e_j}W_j$. Then $B=KN$ is
+allowed in \eqref{eq:data} and $q=v_0 N$. The Frobenius error ratio
+is at most $2^{N}2^{-5N}$, so $E(t,\alpha)$ is bounded for large
+$N$. This contradicts the linear gap. The Lean proof uses the
+asymptotic interface \cite{Robust} instead. The total $\ell^1$
+error there is at most $2^{4N}2^{-5N}=2^{-N}$. Routing the four output
+letters to the origin costs $4N$, so the excess rate for an arbitrary
+integral ambiguity is zero.
+
+For the second part scale by $2^{CN}$ and apply the truncation in
+Theorem~\ref{th:iff}. The error is at most $2^{1-CN}\le 2^{-5N}$.
+For the third part truncate entries toward zero at
+$H=(C+3b_0+11)N$ binary fractional places. Telescoping the four
+factors bounds each product error by $4\cdot 2^{3b_0N-H}$.
+There are at most $2^N$ terms with at most $2^{2N}$ products each.
+After scaling by $2^{CN}$ the rounding error is at most $2^{-6N}$
+for $N\ge1$. The original scaled error has the same bound. The
+rounded terms have integer arrays and exponents $CN-4H$. Apply
+the first part with $v_0=C$.
+\end{proof}

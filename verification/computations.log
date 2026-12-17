@@ -1,0 +1,4 @@
+Normalized line configurations tested 5261 for 2 <= m <= 5
+Plateau constructions and cut counts checked through 42 vertices
+Exact modular packing tests 101728, all splits and prefixes for N=1,2,3
+PASS computation output agrees with the checked-in values

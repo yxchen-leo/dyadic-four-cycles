@@ -1,0 +1,158 @@
+\section{Optimizing the terminal positions}
+We now optimize the coefficient of $N$ in \eqref{eq:bound} when
+$k$ and the entropy loss are negligible compared with $N$. The
+optimizations concern the bound that uses the largest permitted
+summand cost. Retaining the number of summands of each cost can
+give additional inequalities.
+
+\subsection{All Euclidean placements of four terminals}
+Suppose $u+v=N$ with $u/N$ in a nonempty set $I\subseteq[0,1]$,
+and let $p_-=\inf I$, $p_+=\sup I$. Write
+\[
+ \begin{aligned}
+ A&=\|p_0-p_1\|+\|p_2-p_3\|,& B'&=\|p_1-p_2\|+\|p_3-p_0\|,\\
+ D&=\|p_0-p_2\|+\|p_1-p_3\|,&
+ F&=\sup_{\rho\in I}\{\rho A+(1-\rho)B'\}.
+ \end{aligned}
+\]
+Here $NF$ replaces $cM$. Ignore any penalty for lack of concurrence
+of the demands. This relaxation is harmless for the optimum.
+
+\begin{thm}[Sharp geometry for the common cost bound]\label{th:euclid}
+Over Euclidean placements in arbitrary dimension with $\Delta>0$,
+\[
+ \max\frac{D-F}{\Delta}
+    =\max\{\sqrt2-1,\ 2p_-,\ 2(1-p_+)\}.
+\]
+Each candidate value has a placement with concurrent demand segments.
+\end{thm}
+\begin{proof}
+For a positive gap put $a=(p_0-p_2)/2$, $b=(p_1-p_3)/2$ and
+replace the four points in order by $a,b,-a,-b$. This preserves
+$D$. The new $A=2\|a-b\|$ and $B'=2\|a+b\|$ are no larger than
+the originals by the triangle inequality. For every Gaussian
+direction the maximum projection of the new points is bounded by
+half the range of the old projections. Symmetry of the Gaussian
+then shows that $\Delta$ does not increase. The new configuration
+is nonconstant since $D>0$.
+
+These four points lie in a plane. When $a,b$ are independent their
+convex hull has cyclic order $a,b,-a,-b$. The half-perimeter is
+$(A+B')/2$, also in the collinear limit. Cauchy--Schwarz and the
+parallelogram law give
+\[
+ D^2=4(\|a\|+\|b\|)^2\le8(\|a\|^2+\|b\|^2)=A^2+(B')^2 .
+\]
+With $z=(A-B')/(A+B')$ the ratio is at most
+\[
+ \sqrt{2(1+z^2)}-1-\sup_{\rho\in I}(2\rho-1)z.
+\]
+On each of $[-1,0]$ and $[0,1]$ this is a convex function, so its
+maximum is attained at $-1,0$ or $1$. The corresponding values
+are realized by $a=b\ne0$, by orthogonal unit vectors $a,b$, and by
+$a=-b\ne0$, respectively. All these segments contain the origin.
+\end{proof}
+
+For arbitrary splits the square is optimal in this calculation.
+For a fixed split one of the two line placements always does at
+least as well, giving $2\max(u,v)/N$. No conclusion of optimality
+for arbitrary decompositions with freely changing splits follows
+from the first assertion.
+
+\subsection{Optimal line placements on a power of a cycle}
+Take the graph of all allowed edges of circular step at most $r$,
+and $D,c,\Delta$ from Theorem~\ref{th:general}.
+
+\begin{thm}[Line optimum]\label{th:line}
+For $2m$ terminals on a line the largest value of $(D-mc)/\Delta$ is
+\begin{equation}\label{eq:line}
+ L_{m,r}=\max_{1\le\ell\le\ceil{m/r}}
+  \left(m-\frac{m+r\floor{\ell^2/2}}{\ell}\right),
+ \qquad \ell\in\Z.
+\end{equation}
+There is a maximizing placement for which all demand intervals
+contain the midpoint of the range.
+\end{thm}
+\begin{proof}
+Normalize the range to $[0,1]$ and fix two distinct vertices at $0$
+and $1$. For this choice maximize
+$\sum_{i<m}|x_i-x_{i+m}|-mc$ over the polytope
+\[
+ 0\le x_i\le1,\quad 0\le c\le 1,\qquad
+ |x_i-x_j|\le c\quad\text{on all allowed edges}.
+\]
+This convex function has a maximum at some vertex. Necessarily $c>0$
+by connectivity. When $c=1$ the objective is at most zero, the
+candidate $\ell=1$.
+
+Assume $0<c<1$ at a vertex. In the graph of tight edges
+$|x_i-x_j|=c$, every component contains a vertex at $0$ or $1$,
+since otherwise one can translate that component a little both
+ways. Some component contains both. Indeed, if each component
+has just one boundary value $a\in\{0,1\}$, then throughout the
+component $x_i=a+n_i c$ for integers $n_i$. Vary $c$ slightly in
+both directions using these formulas. All tight equations and
+fixed coordinates are preserved, while every strict inequality
+stays strict for sufficiently small changes. This contradicts
+extremality. A tight path between the two boundary values now gives
+$c=1/\ell$ for an integer $\ell$, and every coordinate is a multiple
+of $1/\ell$. Any two vertices are linked by at most $\ceil{m/r}$
+allowed edges, hence $\ell\le\ceil{m/r}$.
+
+Deleting any one of the intermediate levels $h/\ell$ separates
+the $0$ vertices from the $1$ vertices. Such a separator has at
+least $2r$ vertices. Otherwise there could be at most one gap
+of $r$ or more deleted consecutive vertices in cyclic order, and
+edges between successive survivors across the other gaps would
+keep the survivors connected. For $d(x)=\min(x,1-x)$ we have
+$|x-y|\le1-d(x)-d(y)$ on $[0,1]$. Consequently
+\[
+ D\le m-\sum_i d(x_i)
+ \le m-\frac{2r}{\ell}\sum_{h=1}^{\ell-1}\min(h,\ell-h)
+ =m-\frac{r}{\ell}\floor{\ell^2/2}.
+\]
+
+For equality, put $m-r(\ell-1)\ge1$ consecutive zeros on the
+first half of the cycle, followed by $r$ copies of each successive
+level $1/\ell,\ldots,(\ell-1)/\ell$. On the second half put
+$x_{i+m}=1-x_i$. Any arc of at most $r$ steps changes level by
+at most one, since an intermediate plateau contains $r$ vertices.
+Thus $c=1/\ell$ and all inequalities for $D$ are equalities.
+The case $\ell=1$ uses only the two endpoints. Maximizing over
+the choices of boundary vertices proves the claim.
+\end{proof}
+
+For fixed $r$ and $m\to\infty$, formula \eqref{eq:line} gives
+$L_{m,r}=m-\sqrt{2mr}+O_r(m^{-1/2})$. Indeed, the loss is
+$m/\ell+r\ell/2+O(r/\ell)$, and a minimizing $\ell$ has order
+$\sqrt{m/r}$ by comparison with the nearest integer to
+$\sqrt{2m/r}$. Rounding that real minimum changes the first two
+terms by $O_r(m^{-1/2})$. Thus the line can improve on the
+regular polygon for large $m$, although the square wins at $m=2$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Vertices & Steps $r$ & Regular polygon & Best line & One optimal $\ell$\\
+\midrule
+4 &1&0.4142&0&1\\
+8 &1&1.6131&1.3333&3\\
+18&1&4.7588&4.8000&5\\
+20&1&5.3925&5.6000&5\\
+40&1&11.7455&13.7143&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns compare the coefficient of $N$ before the entropy and
+alphabet losses. The line column is optimal among line placements.
+For the row with $18$ vertices the following two rows give the
+successive levels on the first and second half of the cycle, scaled
+by five. Each column is an antipodal pair.
+\[
+\begin{array}{c|rrrrrrrrr}
+ i&0&1&2&3&4&5&6&7&8\\ \hline
+ 5x_i&0&0&0&0&0&1&2&3&4\\
+ 5x_{i+9}&5&5&5&5&5&4&3&2&1
+\end{array}
+\]
+Here $5D=33$ and $5c=1$, giving $D-9c=24/5$.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
+cff-version: 1.2.0
+message: Cite the manuscript for the mathematics. Cite this software version for the formal proofs and
+  computations. See NOTICE for license scope and attribution.
+title: Four-cycle obstructions, edge widths and the size of local coefficients (Lean proofs and replication
+  materials)
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+version: 1.0.0
+date-released: '2026-12-18'
+abstract: Explicit conversions compare two formal crossing obstructions. Modular spectral bounds yield rates
+  for the square. A fixed width split admits an exact cost formula and a quantitative tradeoff between summand
+  count and coefficient size.
+keywords:
+  - arithmetic tensor geometry
+  - tensor networks
+  - modular approximation
+  - Gaussian width
+  - Lean 4
+license: Apache-2.0
+repository-code: https://github.com/yxchen-leo/dyadic-four-cycles
+preferred-citation:
+  type: unpublished
+  title: Four-cycle obstructions, edge widths and the size of local coefficients
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
+  url: https://github.com/yxchen-leo/dyadic-four-cycles/blob/v1.0.0/output/pdf/FourCycles.pdf
