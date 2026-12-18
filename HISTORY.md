@@ -1,5 +1,9 @@
 # Version history
 
+## Repository release v1.0.1 · 18 December 2026
+
+State the negation in the crossing equivalence and give the integer precision, width and error conditions of the dyadic rate theorem. The manuscript and proof sources are unchanged from v1.0.0.
+
 ## 1.0.0 · 18 December 2026
 
 First standalone edition of *Four-cycle obstructions, edge widths and the size of local coefficients*.

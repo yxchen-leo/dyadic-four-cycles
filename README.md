@@ -1,16 +1,18 @@
 # Four-cycle obstructions, edge widths and the size of local coefficients
 
-**Chen Yanxi** · Research paper and companion software · Version 1.0.0 · 18 December 2026
+**Chen Yanxi** · Research paper and companion software · Repository v1.0.1 · 12 pages · 18 December 2026
 
-[Read the paper](output/pdf/FourCycles.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Solution.lean) · [Release](https://github.com/yxchen-leo/dyadic-four-cycles/releases/tag/v1.0.0) · [BibTeX](citation.bib)
+[Read the paper](output/pdf/FourCycles.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/dyadic-four-cycles/releases) · [BibTeX](citation.bib)
 
 Four sites on a square must test equality across both diagonals. Each term may use a different split of the available edge widths. The two tests in the [Alpöge–Anonymous–Claude development](https://math.mit.edu/~drew/alpoge-anon-claude/) and [OpenAI's development](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI) quantify over different precision and height parameters.
 
-Theorem 1.1 translates between the tests in both directions. For fixed $C\ge6$ and any $0\le\delta<\sqrt 2-1$, the dyadic test eventually rules out all sums of at most $2^{\delta N}$ terms. The proof uses the existing modular obstruction.
+Theorem 1.1 identifies the dyadic lower bound with the **negation** of the crossing rule. The [Lean statement](lean/Challenge.lean) makes the direction explicit.
+
+Theorem 2.2 uses the existing modular obstruction. Fix an integer $C\ge6$ and a real number $0\le\delta\lt\sqrt2-1$. For all sufficiently large $N$, no sum of at most $2^{\delta N}$ dyadic terms can approximate the crossing tensor $Y$ scaled by $2^{-CN}$ to entrywise error at most $2^{-2CN}$ modulo one. Each term has edge widths summing to $N$, local entries in $\lbrace -1,0,1\rbrace$, and a weight $2^{-h}$ for a nonnegative integer $h$.
 
 For a fixed split $u+v=N$, the exact cost of representing half the crossing tensor modulo one is $2^{2\max(u,v)}$. At positive error we bound the price paid in coefficient size for saving terms. Sections 3–5 include finite bounds and placement optima.
 
-The equivalence concerns the two specified statements. It gives no equivalence between the complete theories.
+The equivalence concerns one crossing problem. It leaves the relationship between the two complete theories open.
 
 ## What has been checked
 

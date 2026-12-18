@@ -1,9 +1,9 @@
 {
   "title": "Four-cycle obstructions, edge widths and the size of local coefficients",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026-12-18",
   "repository": "https://github.com/yxchen-leo/dyadic-four-cycles",
-  "tag": "v1.0.0",
+  "tag": "v1.0.1",
   "paper": "output/pdf/FourCycles.pdf",
   "pages": 12,
   "pdf_sha256": "b96270511e227885df2d3d281f32aaddddb80969559bed9a21e67df088aedeaf",
@@ -53,5 +53,6 @@
   ],
   "integrity": "verification/SHA256SUMS",
   "ci": "Python quick checks only",
-  "review": "Agent-reviewed. No independent peer review claimed."
+  "review": "Agent-reviewed. No independent peer review claimed.",
+  "manuscript_version": "1.0.0"
 }

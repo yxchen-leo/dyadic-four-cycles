@@ -8,7 +8,7 @@ type: software
 authors:
   - family-names: Chen
     given-names: Yanxi
-version: 1.0.0
+version: 1.0.1
 date-released: '2026-12-18'
 abstract: Explicit conversions compare two formal crossing obstructions. Modular spectral bounds yield rates
   for the square. A fixed width split admits an exact cost formula and a quantitative tradeoff between summand
@@ -29,4 +29,4 @@ preferred-citation:
       given-names: Yanxi
   year: 2026
   notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/dyadic-four-cycles/blob/v1.0.0/output/pdf/FourCycles.pdf
+  url: https://github.com/yxchen-leo/dyadic-four-cycles/blob/v1.0.1/output/pdf/FourCycles.pdf
