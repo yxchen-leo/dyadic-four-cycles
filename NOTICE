@@ -1,0 +1,26 @@
+Four-cycle obstructions, edge widths and the size of local coefficients
+Lean sources of repository release v1.1.0
+
+Copyright 2026 Chen Yanxi for the new material.
+The files in this snapshot are distributed under the Apache License,
+Version 2.0. The separately linked manuscript is outside this snapshot.
+The 119 source files under lean/upstream/OAI come from openai/math
+under the Apache License, Version 2.0.
+https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
+Changes for Lean 4.35.0 are marked in the sources. Shared/Batcher
+uses associativity of XOR, Shared/SpectralBooks/Kernel updates a
+lemma name and Tensor/Diagonal/HostCargo updates imports.
+
+The five definitions in CycleStatements and Challenge are adapted
+from the readable edition of Alpöge, an anonymous collaborator and
+Claude. Copyright 2026 Levent Alpöge (original work).
+Copyright 2026 Andrew V. Sutherland (readable edition).
+The original notice is reproduced in lean/ALPOGE-NOTICE.txt.
+
+Configuration adapted from the author's Apache-2.0 projects.
+https://github.com/yxchen-leo/record-lattice-triangles/tree/462f4b175e0bc95f156b643bc086ae3ee3e48388
+https://github.com/yxchen-leo/trace-tilting-inequality/tree/v1.1.0
+https://github.com/yxchen-leo/planar-cosine-sums/tree/v1.1.0
+
+Full source and development history
+https://github.com/yxchen-leo/dyadic-four-cycles/tree/9285d791983e9ab35c304d020b8d2735fb4d8f39

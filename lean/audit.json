@@ -1,0 +1,1246 @@
+{
+  "modules": [
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Basic.Sign.Basic",
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.Rank",
+        "Mathlib.Order.Filter.AtTopBot.Defs",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Data.Fintype.Pi"
+      ]
+    },
+    {
+      "module": "CycleNumerals",
+      "imports": [
+        "Mathlib.Basic.Real.Basic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Order.Filter.AtTopBot.Defs"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.Batcher",
+      "imports": [
+        "Mathlib.Data.Fin.Tuple.Basic",
+        "Mathlib.Order.MinMax",
+        "Mathlib.Data.List.OfFn",
+        "Mathlib.Data.Nat.Basic",
+        "Mathlib.Order.BooleanAlgebra.Basic",
+        "Mathlib.Algebra.BigOperators.Intervals",
+        "Mathlib.Data.Nat.Bitwise"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.Compound",
+      "imports": [
+        "Mathlib.Data.Set.PowersetCard",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.ZariskiCurve",
+      "imports": [
+        "Mathlib.RingTheory.Nullstellensatz",
+        "Mathlib.Topology.Algebra.MvPolynomial",
+        "Mathlib.Algebra.MvPolynomial.Polynomial",
+        "Mathlib.Algebra.MvPolynomial.Funext"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Layout",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.Algebra.Ring.Defs",
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Data.Fintype.Prod"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Rigidity",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Slope",
+        "Mathlib.Analysis.Calculus.FDeriv.Norm",
+        "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+        "Mathlib.Analysis.Calculus.Rademacher",
+        "Mathlib.Analysis.Convex.Combination",
+        "Mathlib.Analysis.Convex.Mul",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.InnerProductSpace.OfNorm",
+        "Mathlib.Analysis.LocallyConvex.Separation",
+        "Mathlib.Analysis.Normed.Module.Convex",
+        "Mathlib.Analysis.Normed.Module.DoubleDual",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.LinearAlgebra.Dual.Lemmas",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Sector",
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.Seminorm.Basic",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Analysis.Convex.Topology",
+        "Mathlib.Algebra.Order.Algebra",
+        "Mathlib.Analysis.Normed.Group.Basic",
+        "Mathlib.Data.EReal.Operations",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "Mathlib.Topology.MetricSpace.Bounded"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale",
+      "imports": [
+        "Mathlib.Algebra.Order.Ring.Nat",
+        "Mathlib.Data.Nat.Log"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near",
+      "imports": [
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map",
+      "imports": [
+        "Mathlib.SetTheory.Cardinal.NatCard",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Algebra.Ring.Fin"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+      "imports": [
+        "Mathlib.SetTheory.Cardinal.NatCard",
+        "Mathlib.Basic.Finite.Prod",
+        "Mathlib.Basic.Finite.Sum",
+        "Mathlib.Basic.Finite.Sigma",
+        "Mathlib.Data.Int.Bitwise",
+        "Mathlib.Data.Nat.Log"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Separation",
+      "imports": [
+        "Mathlib.Topology.Algebra.Ring.Real",
+        "Mathlib.Order.Zorn"
+      ]
+    },
+    {
+      "module": "FixedExact",
+      "imports": [
+        "CycleNumerals",
+        "Mathlib.LinearAlgebra.Matrix.Rank",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "CycleStatements",
+      "imports": [
+        "CycleNumerals",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing",
+        "Mathlib.Basic.Sign.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.GCongr"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Block",
+        "Mathlib.Data.Nat.Choose.Vandermonde",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Algebra.Polynomial.Laurent",
+        "OAI.NumberTheory.Transcendence.Shared.Compound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.PowerSpan",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.ZariskiCurve",
+        "OAI.NumberTheory.Transcendence.Tensor.Layout",
+        "Mathlib.LinearAlgebra.Dual.Lemmas",
+        "Mathlib.LinearAlgebra.Pi"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Layout.Basic",
+      "imports": [
+        "Mathlib.Basic.Finite.Prod",
+        "OAI.NumberTheory.Transcendence.Tensor.Layout",
+        "Mathlib.Data.Set.Finite.Basic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Price",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Layout",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.SetTheory.Cardinal.Finite",
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Clip",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near",
+        "Mathlib.Data.Fintype.BigOperators",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map",
+        "Mathlib.Algebra.Field.Rat",
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.Algebra.Module.Pi",
+        "Mathlib.Algebra.Module.LinearMap.Defs"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSocket",
+      "imports": [
+        "Mathlib.Basic.Finite.Sigma",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map",
+        "Mathlib.Data.Multiset.Fintype"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map",
+        "Mathlib.Algebra.BigOperators.Finprod",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Map"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Realize",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Sector"
+      ]
+    },
+    {
+      "module": "FixedPacking",
+      "imports": [
+        "FixedExact",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "CycleDigits",
+      "imports": [
+        "CycleStatements"
+      ]
+    },
+    {
+      "module": "CycleLower",
+      "imports": [
+        "CycleStatements"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Energy",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Analysis.SumIntegralComparisons",
+        "Mathlib.MeasureTheory.Integral.IntegralEqImproper"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions",
+      "imports": [
+        "Mathlib.Data.Fintype.BigOperators",
+        "OAI.NumberTheory.Transcendence.Tensor.Layout.Basic",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.Price"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.BoundCore",
+        "Lean.Elab.Tactic.ElabTerm"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Fin.Tuple.Sort",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup",
+        "Mathlib.Data.Fintype.Powerset",
+        "Mathlib.Basic.Finite.Sigma",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSocket",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk",
+        "Mathlib.Basic.Real.Basic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Disk",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+      "imports": [
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Finset.Max",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLRealize",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+        "Mathlib.Data.Fin.Tuple.Basic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Realize",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Rigidity"
+      ]
+    },
+    {
+      "module": "CycleExpansion",
+      "imports": [
+        "CycleDigits"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Kernel",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick",
+        "Mathlib.RingTheory.PowerSeries.WellKnown",
+        "Mathlib.Order.Filter.Finite",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Price.Basic",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price",
+        "OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Object",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Layout.Restrictions",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Data.Fintype.BigOperators"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.Table",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSocket",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskEuler",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskWindow",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarProject",
+      "imports": [
+        "Mathlib.Data.Set.Finite.Range",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchLocal"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchNetwork",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorBlock",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorDecision",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorProgress"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBProfile",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Order.Hom.Set",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz",
+      "imports": [
+        "Mathlib.Analysis.Normed.Affine.AddTorsor",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Realize"
+      ]
+    },
+    {
+      "module": "CycleEquivalence",
+      "imports": [
+        "CycleExpansion",
+        "CycleLower"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Extraction",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Kernel",
+        "Mathlib.Data.List.InsertIdx"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Price.Power",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Basic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Simulation",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Object",
+        "Mathlib.NumberTheory.Zsqrtd.GaussianInt"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.Routes",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Basic",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.TablePush",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Table",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifierSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Shared.Batcher",
+        "Mathlib.Logic.Equiv.Fin.Basic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskEuler"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.LinearAlgebra.Dimension.Constructions"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarZipper",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskWindow",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarProject"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSL",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLRealize",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchDecoder",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchNetwork",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic",
+        "Mathlib.Basic.Finite.Sum",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorRound",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorDecision",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorBlock"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Basic",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Extraction",
+        "OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Energy"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Price.Sums",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Power"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Trajectory",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Separation",
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Simulation"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.Labels",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Routes"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.TablePush",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Routes"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCargo",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "Mathlib.Order.Prod.Lex.Basic",
+        "Mathlib.Data.Finset.Max",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Host",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarKnit",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseASpeed",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoom",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReplace",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarZipper",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBSlabs",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBProfile",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCut",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchDecoder",
+        "Mathlib.Combinatorics.Additive.Dissociation",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorRound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Dual.Symmetric",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Sums",
+        "OAI.NumberTheory.Transcendence.Shared.PowerSpan",
+        "Mathlib.Algebra.MvPolynomial.Funext",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Laws",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Trajectory",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Sums"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.Grid",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Labels"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostPacket",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCargo",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLift",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseAWeave",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoomHost",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseASpeed",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseABus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReset",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReplace",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarSpec",
+        "Mathlib.Data.Int.Interval"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBRows",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBSlabs",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SocketCharge"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchPolygon",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCut"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorFast",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Price.Width",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Dual.Symmetric"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Block",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Laws",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostVerify",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostPacket",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskCable",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseAWeave",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseALoomHost",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostCodec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLGrid",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLLogic",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarExpand",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarReset",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Clip",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBRows",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupCalculus",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound",
+        "Mathlib.Algebra.BigOperators.Ring.Finset"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchInitial",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchPolygon"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchUncross",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchPolygon",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.MesoSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorGraded",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorFast",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "DiamondGeometry",
+      "imports": [
+        "CycleLower",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Sums",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Width"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.TargetPrice",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Spec",
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Width"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Defs",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.LogPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.BlockSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Block"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostVerify",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Jobs",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarExpand",
+        "Mathlib.Order.Filter.AtTopBot.Basic"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchStraighten",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchUncross",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Order.Filter.AtTopBot.Archimedean"
+      ]
+    },
+    {
+      "module": "DiamondPrice",
+      "imports": [
+        "DiamondGeometry"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Robust.Final",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Price.Width",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.TargetPrice",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Grid",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.AmplifyPrice"
+      ]
+    },
+    {
+      "module": "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchSpec",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchInitial",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchStraighten"
+      ]
+    },
+    {
+      "module": "OpenAICrossing",
+      "imports": [
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric",
+        "OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree"
+      ]
+    },
+    {
+      "module": "CycleViaOpenAI",
+      "imports": [
+        "OpenAICrossing",
+        "CycleLower"
+      ]
+    },
+    {
+      "module": "OpenAIRobust",
+      "imports": [
+        "OpenAICrossing",
+        "OAI.NumberTheory.Transcendence.Tensor.Robust.Final",
+        "OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing",
+        "OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz"
+      ]
+    },
+    {
+      "module": "DiamondBound",
+      "imports": [
+        "DiamondPrice",
+        "OpenAIRobust"
+      ]
+    },
+    {
+      "module": "RealRounding",
+      "imports": [
+        "DiamondBound"
+      ]
+    },
+    {
+      "module": "RealCycle",
+      "imports": [
+        "RealRounding"
+      ]
+    },
+    {
+      "module": "RealCycleBound",
+      "imports": [
+        "RealCycle"
+      ]
+    },
+    {
+      "module": "CycleAudit",
+      "imports": [
+        "RealCycleBound",
+        "CycleViaOpenAI",
+        "CycleEquivalence"
+      ]
+    },
+    {
+      "module": "FourCycles",
+      "imports": [
+        "CycleAudit",
+        "FixedPacking"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "FourCycles"
+      ]
+    },
+    {
+      "module": "Audit",
+      "imports": [
+        "Solution"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "CycleComparison.digit_eq",
+    "CycleComparison.pad_signs",
+    "CycleComparison.sign_eval",
+    "CycleComparison.mod_sign",
+    "CycleComparison.pick_card",
+    "CycleComparison.product_digits",
+    "CycleComparison.no_crossing_of_lower",
+    "CycleComparison.cycle_iff",
+    "CycleComparison.expand",
+    "CycleComparison.split_scaled",
+    "CycleComparison.scale_approx",
+    "CycleComparison.signInt",
+    "CycleComparison.signReal",
+    "CycleComparison.lower_small",
+    "CycleComparison.entryBound",
+    "CycleComparison.lower_close",
+    "CycleComparison.sum_lower_close",
+    "CycleComparison.scale_error",
+    "CycleComparison.exp_bound",
+    "CycleComparison.crossing_of_not_lower",
+    "CycleComparison.lower_of_no_crossing",
+    "CycleComparison.cycle_lower_bound_via_openai",
+    "CycleComparison.Diamond.l1",
+    "CycleComparison.Diamond.dyadic_rate",
+    "CycleComparison.Diamond.metric",
+    "CycleComparison.Diamond.target",
+    "CycleComparison.Diamond.width",
+    "CycleComparison.Diamond.at0",
+    "CycleComparison.Diamond.at1",
+    "CycleComparison.Diamond.at2",
+    "CycleComparison.Diamond.at3",
+    "CycleComparison.Diamond.bitsLabel",
+    "CycleComparison.Diamond.cardI",
+    "CycleComparison.Diamond.labels_inj",
+    "CycleComparison.Diamond.any_price",
+    "CycleComparison.Diamond.Y_eq",
+    "CycleComparison.Diamond.term_price",
+    "CycleComparison.Diamond.val_price",
+    "CycleComparison.Diamond.price_sum",
+    "CycleComparison.Diamond.grid",
+    "CycleComparison.Diamond.grid_sum",
+    "CycleComparison.Fixed.cut_eval",
+    "CycleComparison.Fixed.flatten",
+    "CycleComparison.Fixed.width_bound",
+    "CycleComparison.Fixed.turn_eval",
+    "CycleComparison.Fixed.Exact.turn",
+    "CycleComparison.Fixed.Attain.swap",
+    "CycleComparison.Fixed.one_cut",
+    "CycleComparison.Fixed.required",
+    "CycleComparison.Fixed.route_eval",
+    "CycleComparison.Fixed.solved_route",
+    "CycleComparison.Fixed.route_binary",
+    "CycleComparison.Fixed.Bits.swap",
+    "CycleComparison.Fixed.route_count",
+    "CycleComparison.Fixed.Approx.swap",
+    "CycleComparison.Fixed.digit_split",
+    "CycleComparison.Fixed.packed_eval",
+    "CycleComparison.Fixed.digit_spec",
+    "CycleComparison.Fixed.pack_bounds",
+    "CycleComparison.Fixed.pack_error",
+    "CycleComparison.Fixed.packed_count",
+    "CycleComparison.openai_noCrossing",
+    "CycleComparison.openai_robust",
+    "CycleComparison.Diamond.RealTerm.trunc_price_identity",
+    "CycleComparison.Diamond.RealTerm.approx_bound",
+    "CycleComparison.Diamond.RealTerm.all_errors",
+    "CycleComparison.Diamond.scale_six",
+    "CycleComparison.Diamond.Round.floor_aux",
+    "CycleComparison.Diamond.Round.bounds",
+    "CycleComparison.Diamond.Round.prod_bound"
+  ]
+}

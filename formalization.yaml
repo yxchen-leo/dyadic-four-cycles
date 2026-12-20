@@ -1,0 +1,582 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Four-cycle obstructions, edge widths and the size of local coefficients
+  description: Equivalence of the dyadic four-cycle lower bound with the negation of the crossing rule,
+    three asymptotic obstructions and the exact minimum for a fixed split. At positive error the construction
+    works for any prefix length and positive precision.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: Four-cycle obstructions, edge widths and the size of local coefficients
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/dyadic-four-cycles/blob/9285d791983e9ab35c304d020b8d2735fb4d8f39/output/pdf/FourCycles.pdf
+  type: paper
+  relationship: formalizes
+  location: Theorems 1.1, 2.2 and the exact case and part (2) of Theorem 5.2. Section 6 describes the
+    proof inputs and the deduction of the dyadic lower bound.
+  note: Author manuscript at a fixed revision. All rights reserved. The software snapshot contains only
+    the formalization and supporting documentation.
+- title: Arithmetic tensor geometry
+  authors:
+  - OpenAI
+  id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026
+  type: paper
+  relationship: adapts
+  note: The modular approximation bound is used as a prior theorem. The formal proof uses the corresponding
+    Lean obstruction interfaces.
+related_formalizations:
+- id: https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI
+  relationship: adapts
+  note: We use 119 OpenAI modules. Three have compatibility edits for Lean 4.35.0, recorded in the source
+    inventory.
+- id: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean
+  relationship: adapts
+  note: Five original target declarations with a smaller set of imports.
+- id: https://github.com/yxchen-leo/dyadic-four-cycles/tree/9285d791983e9ab35c304d020b8d2735fb4d8f39
+  relationship: builds-on
+  note: This is the substantive Lean development of release v1.1.0. All proof modules, targets, configuration
+    and the dependency lock are unchanged.
+classification:
+  arxiv:
+  - math.CO
+  - cs.CC
+  msc2020:
+  - 15A69
+  - 68Q17
+  - 52A40
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    - GPT-6
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex
+    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and verification.
+    See https://github.com/yxchen-leo/dyadic-four-cycles/blob/9285d791983e9ab35c304d020b8d2735fb4d8f39/docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification.
+    Earlier credits refer to the corresponding editions.
+status:
+  scope: Theorem 1.1 and all three parts of Theorem 2.2 have Lean proofs. For Theorem 5.2 Lean proves
+    the exact minimum for unrestricted real entries, its attainment with binary arrays and one half per
+    term, and the positive-error construction for every positive precision. It also proves the dyadic
+    lower bound from the existing OpenAI obstruction. The independent statement file is outside the proof
+    closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: FourCyclesClaim.equivalence
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: FourCyclesClaim.lowerBound
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: FourCyclesClaim.rate
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.exists_digits
+    file: lean/CycleDigits.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.pieces
+    file: lean/CycleExpansion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.size_loss
+    file: lean/CycleEquivalence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.gap
+    file: lean/DiamondBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.no_resolves
+    file: lean/DiamondBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.two_fifths
+    file: lean/DiamondBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Diamond.real_rate
+    file: lean/RealCycleBound.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.rank_half
+    file: lean/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.construct
+    file: lean/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.optimal
+    file: lean/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.packed
+    file: lean/FixedPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.single
+    file: lean/FixedPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: The finite spectral estimate, Lemma 2.1, Sections 3 and 4, Proposition 5.1, the positive-error
+    lower bound in Theorem 5.2(1), Corollary 5.3 and Theorem 5.4 use paper proofs. The formal rate proof
+    uses an asymptotic obstruction with a sum of absolute errors. The comparison concerns one crossing
+    problem in the two developments.
+review:
+  status: agent-reviewed
+  notes: Agent review of sources and local verification. Human peer review and originality have not been
+    established.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+  - source: Theorem 1.1. The dyadic lower bound is equivalent to the negation of the crossing rule
+    lean: FourCyclesClaim.equivalence
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 6. Public statement of the resulting dyadic lower bound
+    lean: FourCyclesClaim.lowerBound
+    module: lean/Solution.lean
+    status: proved
+  - source: Theorem 2.2(2). Public obstruction for sign tables at every integer C at least six
+    lean: FourCyclesClaim.rate
+    module: lean/Solution.lean
+    status: proved
+  - source: Theorem 1.1. Existence of a signed binary expansion up to a given bit position
+    lean: CycleComparison.exists_digits
+    module: lean/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Number of terms after expanding every table
+    lean: CycleComparison.pieces
+    module: lean/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. Absorbing the polynomial factor in the exponential budget
+    lean: CycleComparison.size_loss
+    module: lean/CycleEquivalence.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Positivity of the difference in cost per bit
+    lean: CycleComparison.Diamond.gap
+    module: lean/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Eventual obstruction for integer arrays with a denominator bound
+    lean: CycleComparison.Diamond.no_resolves
+    module: lean/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(2). Specialization to rate 2/5 and C equal to six
+    lean: CycleComparison.Diamond.two_fifths
+    module: lean/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(3). Eventual bound for real arrays at the stated precision
+    lean: CycleComparison.Diamond.real_rate
+    module: lean/RealCycleBound.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Full real rank of an integer matrix congruent to the identity modulo
+      two
+    lean: CycleComparison.Fixed.rank_half
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Attainment by binary arrays and a scalar of one half per term
+    lean: CycleComparison.Fixed.construct
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Minimum number of terms with unrestricted real coefficients
+    lean: CycleComparison.Fixed.optimal
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2(2). Construction for every prefix length and positive precision
+    lean: CycleComparison.Fixed.packed
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). One term at the full exponent budget
+    lean: CycleComparison.Fixed.single
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 1.1. Identity for the chosen digits
+    lean: CycleComparison.digit_eq
+    module: lean/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Padding an unused part of a width with zeros preserves the sum
+    lean: CycleComparison.pad_signs
+    module: lean/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Value of a padded dyadic table
+    lean: CycleComparison.sign_eval
+    module: lean/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Exponents of either sign give a dyadic table up to an integer
+    lean: CycleComparison.mod_sign
+    module: lean/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Number of quadruples of digit positions
+    lean: CycleComparison.pick_card
+    module: lean/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. Expansion of the product of four entries
+    lean: CycleComparison.product_digits
+    module: lean/CycleDigits.lean
+    status: proved
+  - source: Theorem 1.1. The dyadic lower bound excludes the crossing rule
+    lean: CycleComparison.no_crossing_of_lower
+    module: lean/CycleEquivalence.lean
+    status: proved
+  - source: Theorem 1.1. Both implications before the public wrapper
+    lean: CycleComparison.cycle_iff
+    module: lean/CycleEquivalence.lean
+    status: proved
+  - source: Theorem 1.1. Expansion of a contraction into sign contractions
+    lean: CycleComparison.expand
+    module: lean/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. Scaled contraction as a sum of dyadic tables plus an integer
+    lean: CycleComparison.split_scaled
+    module: lean/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. From a bounded crossing approximation to a dyadic one
+    lean: CycleComparison.scale_approx
+    module: lean/CycleExpansion.lean
+    status: proved
+  - source: Theorem 1.1. Integer size of a sign
+    lean: CycleComparison.signInt
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Real size of a sign
+    lean: CycleComparison.signReal
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Bounds on exponent and entries of the truncated term
+    lean: CycleComparison.lower_small
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Absolute bound after summing the internal labels
+    lean: CycleComparison.entryBound
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Scaled truncation error for one term
+    lean: CycleComparison.lower_close
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Scaled truncation error for the sum
+    lean: CycleComparison.sum_lower_close
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Combining the approximation error and the error of truncation
+    lean: CycleComparison.scale_error
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Term count after rounding the exponent down
+    lean: CycleComparison.exp_bound
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Failure of the dyadic lower bound implies the crossing rule
+    lean: CycleComparison.crossing_of_not_lower
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Theorem 1.1. Negating the crossing rule gives the dyadic lower bound
+    lean: CycleComparison.lower_of_no_crossing
+    module: lean/CycleLower.lean
+    status: proved
+  - source: Section 6. Applying the conversion to that obstruction
+    lean: CycleComparison.cycle_lower_bound_via_openai
+    module: lean/CycleViaOpenAI.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. From pointwise error to a sum of absolute errors
+    lean: CycleComparison.Diamond.l1
+    module: lean/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(2). Deduction of the eventual rate by truncation
+    lean: CycleComparison.Diamond.dyadic_rate
+    module: lean/DiamondBound.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Side, diagonal and center distances in the diamond
+    lean: CycleComparison.Diamond.metric
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Two opposite equalities give a target of cost four
+    lean: CycleComparison.Diamond.target
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Width bound for sharing a label among the four sites
+    lean: CycleComparison.Diamond.width
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex zero
+    lean: CycleComparison.Diamond.at0
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex one
+    lean: CycleComparison.Diamond.at1
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex two
+    lean: CycleComparison.Diamond.at2
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Locality of the output at vertex three
+    lean: CycleComparison.Diamond.at3
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Logarithm of the cardinality of the word alphabet
+    lean: CycleComparison.Diamond.bitsLabel
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Number of entries at width N
+    lean: CycleComparison.Diamond.cardI
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. The four outputs determine a configuration
+    lean: CycleComparison.Diamond.labels_inj
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Supplying an arbitrary tensor through the center
+    lean: CycleComparison.Diamond.any_price
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Identification of the tensor power with the indicator
+    lean: CycleComparison.Diamond.Y_eq
+    module: lean/DiamondGeometry.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Cost of an unweighted contraction
+    lean: CycleComparison.Diamond.term_price
+    module: lean/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Cost of a scaled contraction
+    lean: CycleComparison.Diamond.val_price
+    module: lean/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. Cost of the sum with a shared term index
+    lean: CycleComparison.Diamond.price_sum
+    module: lean/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. An individual coefficient times an integer on the required grid
+    lean: CycleComparison.Diamond.grid
+    module: lean/DiamondPrice.lean
+    status: proved
+  - source: Theorem 2.2(1) and Section 6. The whole sum lies on the grid
+    lean: CycleComparison.Diamond.grid_sum
+    module: lean/DiamondPrice.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Factorization across the two crossing edges
+    lean: CycleComparison.Fixed.cut_eval
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Matrix product for twice the sum of contractions
+    lean: CycleComparison.Fixed.flatten
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rank bound for an arbitrary finite alphabet
+    lean: CycleComparison.Fixed.width_bound
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rotation by one vertex preserves evaluation
+    lean: CycleComparison.Fixed.turn_eval
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rotation preserves exact representation
+    lean: CycleComparison.Fixed.Exact.turn
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Exchanging the two widths in an exact representation
+    lean: CycleComparison.Fixed.Attain.swap
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Lower bound from the first cut
+    lean: CycleComparison.Fixed.one_cut
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Lower bound using the larger width
+    lean: CycleComparison.Fixed.required
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Value of one term comparing two blocks and a fixed pair
+    lean: CycleComparison.Fixed.route_eval
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Exact representation by summing the routed terms
+    lean: CycleComparison.Fixed.solved_route
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Each routed term has binary entries with a single factor of one half
+    lean: CycleComparison.Fixed.route_binary
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Rotation preserves the construction with one half per term
+    lean: CycleComparison.Fixed.Bits.swap
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2, exact case. Count when the first width is at least the second
+    lean: CycleComparison.Fixed.route_count
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Theorem 5.2(2). Rotation preserves the error and coefficient bounds
+    lean: CycleComparison.Fixed.Approx.swap
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Four local factors for the ratio of powers
+    lean: CycleComparison.Fixed.digit_split
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Value after the path and prefix tests
+    lean: CycleComparison.Fixed.packed_eval
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Congruence or small error for the three suffix comparisons
+    lean: CycleComparison.Fixed.digit_spec
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Coefficient bounds for each local array
+    lean: CycleComparison.Fixed.pack_bounds
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Modular error of the sum for arbitrary finite split alphabets
+    lean: CycleComparison.Fixed.pack_error
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Theorem 5.2(2). Term count when the first width is at least the second
+    lean: CycleComparison.Fixed.packed_count
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Section 6. Assembly of the OpenAI obstruction to the crossing rule
+    lean: CycleComparison.openai_noCrossing
+    module: lean/OpenAICrossing.lean
+    status: proved
+  - source: Section 6. Assembly of the asymptotic robust obstruction
+    lean: CycleComparison.openai_robust
+    module: lean/OpenAIRobust.lean
+    status: proved
+  - source: Theorem 2.2(3). Exact identity for the rounded and scaled contraction
+    lean: CycleComparison.Diamond.RealTerm.trunc_price_identity
+    module: lean/RealCycle.lean
+    status: proved
+  - source: Theorem 2.2(3). Rounding error in one contraction
+    lean: CycleComparison.Diamond.RealTerm.approx_bound
+    module: lean/RealCycle.lean
+    status: proved
+  - source: Theorem 2.2(3). Combined scaled error over all terms
+    lean: CycleComparison.Diamond.RealTerm.all_errors
+    module: lean/RealCycle.lean
+    status: proved
+  - source: Theorem 2.2(3). Combining the two pointwise errors
+    lean: CycleComparison.Diamond.scale_six
+    module: lean/RealCycleBound.lean
+    status: proved
+  - source: Theorem 2.2(3). Rounding a nonnegative magnitude on the binary grid
+    lean: CycleComparison.Diamond.Round.floor_aux
+    module: lean/RealRounding.lean
+    status: proved
+  - source: Theorem 2.2(3). Rounding toward zero controls magnitude and absolute error
+    lean: CycleComparison.Diamond.Round.bounds
+    module: lean/RealRounding.lean
+    status: proved
+  - source: Theorem 2.2(3). Error of a product of four rounded factors
+    lean: CycleComparison.Diamond.Round.prod_bound
+    module: lean/RealRounding.lean
+    status: proved
+  - source: Section 1, relationship to MathOverflow 519718
+    status: not-formalized
+    note: The two translations are formal proofs. The broader comparison of the Diophantine arguments
+      is a question about two theories, beyond this equivalence.
+  - source: Section 2, equations (2.1) to (2.3) and Lemma 2.1
+    status: not-formalized
+    note: The paper uses the modular approximation theorem of OpenAI and the Frobenius norm. The formal
+      proof of Theorem 2.2 uses the robust obstruction with an absolute sum as explained in Section 6.
+      It does not prove this particular finite inequality or entropy estimate.
+  - source: Theorem 3.1 and its refinement by individual costs
+    status: not-formalized
+    note: The arbitrary graph, restricted output alphabet, individual costs and explicit entropy loss
+      are treated on paper. Lean rounds real arrays on the four-cycle in the regime of Theorem 2.2(3).
+  - source: Section 3, equation (3.5) and Corollary 3.2
+    status: not-formalized
+    note: The regular polygon bound, both square tests beginning at N = 200 and their numerical consequences
+      use the finite estimate. The two tests specialize to different targets. Python checks the initial
+      constants.
+  - source: Theorems 4.1 and 4.2
+    status: not-formalized
+    note: Both placement optima, the fixed-r asymptotic, the five table rows and the 18-vertex example
+      are on paper. The program encloses the decimal coefficients and checks constructions for finite
+      ranges.
+  - source: Proposition 5.1
+    status: not-formalized
+    note: The tradeoff when the graph may vary, including the consequence for the necessary coefficient
+      bound, uses the finite estimate.
+  - source: Theorem 5.2(1)
+    status: not-formalized
+    note: The lower bound at positive error uses the finite spectral estimate. The Lean rank theorem is
+      for zero error.
+  - source: Corollary 5.3
+    status: not-formalized
+    note: The lower bound at positive error and the optimization of the prefix length for a prescribed
+      height are on paper, including the balanced limit.
+  - source: Theorem 5.4
+    status: not-formalized
+    note: The exact cut bound, its attainment for the stated divisibility and parity, and both assertions
+      at positive error concern a fixed power of a cycle. The Lean proofs in Section 5 are for the square
+      with opposite sides of equal width.
+acknowledgements: The dyadic target follows the Alpöge, anonymous collaborator and Claude release as edited
+  by Andrew V. Sutherland. The modular comparison results and the imported OAI development are due to
+  OpenAI.
+repository:
+  role: substantive-development

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FourCyclesClaim.equivalence",
+    "FourCyclesClaim.lowerBound",
+    "FourCyclesClaim.rate",
+    "CycleComparison.exists_digits",
+    "CycleComparison.pieces",
+    "CycleComparison.size_loss",
+    "CycleComparison.Diamond.gap",
+    "CycleComparison.Diamond.no_resolves",
+    "CycleComparison.Diamond.two_fifths",
+    "CycleComparison.Diamond.real_rate",
+    "CycleComparison.Fixed.rank_half",
+    "CycleComparison.Fixed.construct",
+    "CycleComparison.Fixed.optimal",
+    "CycleComparison.Fixed.packed",
+    "CycleComparison.Fixed.single"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
