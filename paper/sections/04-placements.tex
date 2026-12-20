@@ -1,9 +1,9 @@
 \section{Optimizing the terminal positions}
 We now optimize the coefficient of $N$ in \eqref{eq:bound} when
 $k$ and the entropy loss are negligible compared with $N$. The
-optimizations concern the bound that uses the largest permitted
-summand cost. Retaining the number of summands of each cost can
-give additional inequalities.
+optimization uses a common upper bound on the $d_j$ in
+\eqref{eq:sum}. If individual values are known, one can retain
+the sum $\sum_j 2^{d_j/\Delta}$ instead.
 
 \subsection{All Euclidean placements of four terminals}
 Suppose $u+v=N$ with $u/N$ in a nonempty set $I\subseteq[0,1]$,
@@ -15,8 +15,11 @@ and let $p_-=\inf I$, $p_+=\sup I$. Write
  F&=\sup_{\rho\in I}\{\rho A+(1-\rho)B'\}.
  \end{aligned}
 \]
-Here $NF$ replaces $cM$. Ignore any penalty for lack of concurrence
-of the demands. This relaxation is harmless for the optimum.
+A term of split $(u,v)$ has wire value $uA+vB'\le NF$. In
+\eqref{eq:sum} we thus use $NF$ in place of $cM$. We first maximize
+$(D-F)/\Delta$ over all placements. To use \eqref{eq:atg} at the
+maximum we will exhibit a maximizer whose two demand segments
+intersect.
 
 \begin{thm}[Sharp geometry for the common cost bound]\label{th:euclid}
 Over Euclidean placements in arbitrary dimension with $\Delta>0$,
@@ -27,14 +30,16 @@ Over Euclidean placements in arbitrary dimension with $\Delta>0$,
 Each candidate value has a placement with concurrent demand segments.
 \end{thm}
 \begin{proof}
-For a positive gap put $a=(p_0-p_2)/2$, $b=(p_1-p_3)/2$ and
-replace the four points in order by $a,b,-a,-b$. This preserves
+Since $\sqrt2-1>0$, it suffices for the upper bound to consider
+$D>F$. Put $a=(p_0-p_2)/2$ and $b=(p_1-p_3)/2$. Replacing the
+four points in order by $a,b,-a,-b$ preserves
 $D$. The new $A=2\|a-b\|$ and $B'=2\|a+b\|$ are no larger than
 the originals by the triangle inequality. For every Gaussian
 direction the maximum projection of the new points is bounded by
 half the range of the old projections. Symmetry of the Gaussian
-then shows that $\Delta$ does not increase. The new configuration
-is nonconstant since $D>0$.
+then shows that $\Delta$ does not increase. Since $D>F\ge0$,
+the new configuration is nonconstant and $(D-F)/\Delta$ has
+not decreased.
 
 These four points lie in a plane. When $a,b$ are independent their
 convex hull has cyclic order $a,b,-a,-b$. The half-perimeter is
@@ -43,7 +48,7 @@ parallelogram law give
 \[
  D^2=4(\|a\|+\|b\|)^2\le8(\|a\|^2+\|b\|^2)=A^2+(B')^2 .
 \]
-With $z=(A-B')/(A+B')$ the ratio is at most
+With $z=(A-B')/(A+B')$ we obtain the upper bound for $(D-F)/\Delta$
 \[
  \sqrt{2(1+z^2)}-1-\sup_{\rho\in I}(2\rho-1)z.
 \]
@@ -53,15 +58,18 @@ are realized by $a=b\ne0$, by orthogonal unit vectors $a,b$, and by
 $a=-b\ne0$, respectively. All these segments contain the origin.
 \end{proof}
 
-For arbitrary splits the square is optimal in this calculation.
-For a fixed split one of the two line placements always does at
-least as well, giving $2\max(u,v)/N$. No conclusion of optimality
-for arbitrary decompositions with freely changing splits follows
-from the first assertion.
+For $I=[0,1]$, the maximum in Theorem~\ref{th:euclid} is
+$\sqrt2-1$, attained by the square. For $I=\{u/N\}$ it is
+$2\max(u,v)/N$, attained on a line. The first assertion optimizes
+a geometric bound. The minimum number of terms when splits can
+vary is a separate question.
 
 \subsection{Optimal line placements on a power of a cycle}
-Take the graph of all allowed edges of circular step at most $r$,
-and $D,c,\Delta$ from Theorem~\ref{th:general}.
+For a cycle of length $2m$ we now use all edges of circular step
+at most $r$ as in Definition~\ref{def:graph}. We seek the best
+coefficient in \eqref{eq:bound} for a line placement. With
+$D,c,\Delta$ as in Theorem~\ref{th:general}, this reduces to a
+finite optimization.
 
 \begin{thm}[Line optimum]\label{th:line}
 For $2m$ terminals on a line the largest value of $(D-mc)/\Delta$ is
@@ -74,8 +82,12 @@ There is a maximizing placement for which all demand intervals
 contain the midpoint of the range.
 \end{thm}
 \begin{proof}
-Normalize the range to $[0,1]$ and fix two distinct vertices at $0$
-and $1$. For this choice maximize
+We first restrict the possible spacings between levels at a
+maximizer. We then count the points on each intermediate level
+and construct a placement attaining the bound.
+
+\noindent\textbf{Step 1.} Normalize the range to $[0,1]$ and fix
+two distinct vertices at $0$ and $1$. For this choice we maximize
 $\sum_{i<m}|x_i-x_{i+m}|-mc$ over the polytope
 \[
  0\le x_i\le1,\quad 0\le c\le 1,\qquad
@@ -99,7 +111,7 @@ $c=1/\ell$ for an integer $\ell$, and every coordinate is a multiple
 of $1/\ell$. Any two vertices are linked by at most $\ceil{m/r}$
 allowed edges, hence $\ell\le\ceil{m/r}$.
 
-Deleting any one of the intermediate levels $h/\ell$ separates
+\noindent\textbf{Step 2.} Deleting any one of the intermediate levels $h/\ell$ separates
 the $0$ vertices from the $1$ vertices. Such a separator has at
 least $2r$ vertices. Otherwise there could be at most one gap
 of $r$ or more deleted consecutive vertices in cyclic order, and
@@ -112,8 +124,9 @@ $|x-y|\le1-d(x)-d(y)$ on $[0,1]$. Consequently
  =m-\frac{r}{\ell}\floor{\ell^2/2}.
 \]
 
-For equality, put $m-r(\ell-1)\ge1$ consecutive zeros on the
-first half of the cycle, followed by $r$ copies of each successive
+\noindent\textbf{Step 3.} For each allowable $\ell$ we put
+$m-r(\ell-1)\ge1$ consecutive zeros on the first half of the
+cycle, followed by $r$ copies of each successive
 level $1/\ell,\ldots,(\ell-1)/\ell$. On the second half put
 $x_{i+m}=1-x_i$. Any arc of at most $r$ steps changes level by
 at most one, since an intermediate plateau contains $r$ vertices.
@@ -122,13 +135,29 @@ The case $\ell=1$ uses only the two endpoints. Maximizing over
 the choices of boundary vertices proves the claim.
 \end{proof}
 
-For fixed $r$ and $m\to\infty$, formula \eqref{eq:line} gives
-$L_{m,r}=m-\sqrt{2mr}+O_r(m^{-1/2})$. Indeed, the loss is
-$m/\ell+r\ell/2+O(r/\ell)$, and a minimizing $\ell$ has order
-$\sqrt{m/r}$ by comparison with the nearest integer to
-$\sqrt{2m/r}$. Rounding that real minimum changes the first two
-terms by $O_r(m^{-1/2})$. Thus the line can improve on the
-regular polygon for large $m$, although the square wins at $m=2$.
+For fixed $r$ and $m\to\infty$, \eqref{eq:line} gives
+$L_{m,r}=m-\sqrt{2mr}+O_r(m^{-1/2})$. Indeed,
+\[
+ m-L_{m,r}=\min_\ell\left(\frac m\ell+\frac{r\ell}2
+     +O\left(\frac r\ell\right)\right)
+\]
+over the integers in \eqref{eq:line}. Put $\ell_0=\sqrt{2m/r}$.
+The nearest integer to $\ell_0$ is admissible for large $m$ and
+gives a loss of order $\sqrt{mr}$. Thus a minimizing $\ell$ has
+order $\sqrt{m/r}$, and the error is $O_r(m^{-1/2})$. Rounding
+$\ell_0$ to the nearest integer changes the main expression by
+$O_r(m^{-1/2})$ since
+\[
+ \frac m\ell+\frac{r\ell}2-\sqrt{2mr}
+   =\frac{r(\ell-\ell_0)^2}{2\ell}.
+\]
+For fixed $r$ the coefficient in \eqref{eq:poly} is
+$2m/\pi+O_r(1)$. Thus a line gives a larger coefficient for
+large $m$, although the square gives the larger one for $m=2,r=1$.
+
+The table compares $(1-s_r)/s$ in \eqref{eq:poly} with $L_{m,r}$
+in \eqref{eq:line}, rounded to four decimal places. We omit the
+terms $kD/\Delta$ and $R(t)$ in \eqref{eq:bound}.
 
 \begin{center}
 \begin{tabular}{rrrrr}
@@ -143,8 +172,6 @@ Vertices & Steps $r$ & Regular polygon & Best line & One optimal $\ell$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The columns compare the coefficient of $N$ before the entropy and
-alphabet losses. The line column is optimal among line placements.
 For the row with $18$ vertices the following two rows give the
 successive levels on the first and second half of the cycle, scaled
 by five. Each column is an antipodal pair.

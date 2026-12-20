@@ -1,5 +1,8 @@
-import FourCycles
+module
 
+public import FourCycles
+
+@[expose] public section
 open ArithmeticProofFramework
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open Filter

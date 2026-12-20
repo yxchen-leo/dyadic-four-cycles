@@ -6,27 +6,27 @@ title: Four-cycle obstructions, edge widths and the size of local coefficients (
   materials)
 type: software
 authors:
-  - family-names: Chen
-    given-names: Yanxi
-version: 1.0.1
-date-released: '2026-12-18'
-abstract: Explicit conversions compare two formal crossing obstructions. Modular spectral bounds yield rates
-  for the square. A fixed width split admits an exact cost formula and a quantitative tradeoff between summand
-  count and coefficient size.
+- family-names: Chen
+  given-names: Yanxi
+version: 1.1.0
+date-released: '2026-12-20'
+abstract: Two formal crossing obstructions are equivalent after negating the crossing rule. At a fixed
+  split of the widths the minimum number of terms for exact representation of half the crossing tensor
+  modulo one is explicit. The paper compares this minimum with what is possible at positive error.
 keywords:
-  - arithmetic tensor geometry
-  - tensor networks
-  - modular approximation
-  - Gaussian width
-  - Lean 4
+- arithmetic tensor geometry
+- tensor networks
+- modular approximation
+- Gaussian width
+- Lean 4
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/dyadic-four-cycles
 preferred-citation:
   type: unpublished
   title: Four-cycle obstructions, edge widths and the size of local coefficients
   authors:
-    - family-names: Chen
-      given-names: Yanxi
+  - family-names: Chen
+    given-names: Yanxi
   year: 2026
-  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/dyadic-four-cycles/blob/v1.0.1/output/pdf/FourCycles.pdf
+  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
+  url: https://github.com/yxchen-leo/dyadic-four-cycles/blob/v1.1.0/output/pdf/FourCycles.pdf

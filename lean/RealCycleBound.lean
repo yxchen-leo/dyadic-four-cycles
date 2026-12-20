@@ -1,5 +1,8 @@
-import RealCycle
+module
 
+public import RealCycle
+
+@[expose] public section
 open OAI.NumberTheory.Transcendence.Tensor
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing
@@ -25,6 +28,9 @@ lemma scale_six {q n : ℕ} (hn : 1 ≤ n) (Y S W z : ℝ)
   field_simp
   exact hs
 
+section
+open scoped CycleComparison.Numerals
+
 /-- Approximation with arbitrary real four-cycle tables, with exponential entry bound.
 The integer ambiguity can depend arbitrarily on the four external arguments. -/
 def RealApprox (n j C B : ℕ) : Prop :=
@@ -32,6 +38,8 @@ def RealApprox (n j C B : ℕ) : Prop :=
     ∀ x y z w : Label n, ∃ k : ℤ,
       |(1 / 2^(C*n)) * (if x=z ∧ y=w then (1:ℝ) else 0)
         - (∑ i, (t i).raw x y z w) - k| ≤ 1/2^(C*n+6*n)
+
+end
 
 theorem real_rate {δ : ℝ} (hδ : 0 ≤ δ) (hd : δ < Real.sqrt 2 - 1)
     (B C : ℕ) (hC : 0 < C) :

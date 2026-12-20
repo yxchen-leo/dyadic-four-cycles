@@ -1,9 +1,12 @@
-import OpenAICrossing
-import OAI.NumberTheory.Transcendence.Tensor.Robust.Final
-import OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing
-import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing
-import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz
+module
 
+public import OpenAICrossing
+public import OAI.NumberTheory.Transcendence.Tensor.Robust.Final
+public import OAI.NumberTheory.Transcendence.Tensor.Tropical.Crossing
+public import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing
+public import OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Kirsz
+
+@[expose] public section
 open OAI.NumberTheory.Transcendence.Tensor
 open OAI.NumberTheory.Transcendence.Tensor.WireGeometry
 namespace CycleComparison

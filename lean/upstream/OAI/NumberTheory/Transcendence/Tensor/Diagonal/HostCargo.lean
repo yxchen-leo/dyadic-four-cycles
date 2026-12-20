@@ -1,8 +1,12 @@
+/- Modified by Chen Yanxi for Lean 4.35.0 from openai/math at
+   0a7d702ba75db81ba09de7600adeefcd637588c1.
+   Update the import path for the lexicographic order and import finite maxima. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
+import Mathlib.Data.Finset.Max
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 
 /-!

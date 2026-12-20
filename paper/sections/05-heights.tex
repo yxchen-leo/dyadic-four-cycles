@@ -1,20 +1,21 @@
 \section{The price of real coefficients}
-A fixed denominator and a small pointwise error allow a construction
-that would be impossible at zero error. We first bound the necessary
-coefficient sizes, then exhibit the encoding that uses them.
-An entry bound $2^b$ permits arbitrary real numbers including very
-small nonzero values. Thus $b$ bounds only the logarithm of the
-largest absolute value.
+In Corollary~\ref{cor:200} the local entries have absolute value at
+most one. For the target $Y/2$ we now allow absolute values up to
+$2^b$, with $b\in\N$. There is no lower bound on the absolute value
+of a nonzero entry. How large must $b$ be if we use few terms?
 
-\begin{prop}[Changing widths]\label{prop:free}
-In the square model of Corollary~\ref{cor:200}, allow absolute values
+When the widths may vary, we use the diamond placement and retain
+the dependence on $b$ in the entropy loss.
+
+\begin{prop}\label{prop:free}
+On the square of Corollary~\ref{cor:200}, allow absolute values
 up to $2^b$, $b\in\N$. Suppose the target is $Y/2$, the pointwise
 error modulo one is at most $2^{-2N}$ and $N\ge24$. Then
 \[
  J(24N+12b+12)>2^{(\gap)N-3}.
 \]
 In particular, $J\le 2^{(\gap-\eta)N}$ with fixed $0<\eta<\gap$
-forces $b>2^{\eta N}/96-2N-1$.
+implies $b>2^{\eta N}/96-2N-1$.
 \end{prop}
 \begin{proof}
 Put $T=24N+12b+12$. Since $J\ge1$, the result follows immediately
@@ -28,12 +29,20 @@ Lemma~\ref{lem:h} gives
  E(t,\alpha)\le\frac{\log T+\log e+1}{1-\lambda}
        <\log T+3 .
 \]
-Apply the two spectral inequalities at the diamond placement.
+The target value is $4N$, and each term costs at most
+$2\sqrt2 N$. By \eqref{eq:atg} and \eqref{eq:sum},
+\[
+ 4N-2\sqrt2 E(t,\alpha)\le\cP(Z)
+     \le 2\sqrt2(N+\log J).
+\]
+Thus $\log J>(\gap)N-\log T-3$. Exponentiation gives the
+product bound, and division by $12J$ gives the assertion about $b$.
 \end{proof}
 
 \subsection{A fixed split}
-Fix $u,v\in\N$ with $u+v=N\ge1$ for all terms in \eqref{eq:cycle}.
-Write
+If all terms use the same split, we can use a single matrix
+flattening for the whole sum. We fix $u,v\in\N$ with $u+v=N\ge1$
+in \eqref{eq:cycle} and take real local arrays. Write
 \[
  h=\min(u,v),\qquad d=2(N-h),\qquad R=2^d .
 \]
@@ -43,8 +52,11 @@ $P\ge N+d$, and consider
  \left|Y/2-\sum_{j=1}^J W_j\right|\le 2^{-P}\bmod1 .
 \end{equation}
 
-\begin{thm}[Fixed widths and real heights]\label{th:price}
-The minimum number of terms for exact equality modulo one is $R$,
+At zero error the rank of the matrix determines the minimum.
+At positive error we can use fewer terms by increasing $b$.
+
+\begin{thm}\label{th:price}
+The minimum number of terms for exact equality to $Y/2$ modulo one is $R$,
 even with unrestricted real arrays. It is attainable with sign
 arrays and a single scalar $1/2$ per term. For \eqref{eq:fixed}
 the following quantitative bounds hold.
@@ -58,18 +70,28 @@ with $J=2^f$ and $b=P(2^{d-f}-1)$. At $f=d$ it is exact.
 \end{enumerate}
 \end{thm}
 \begin{proof}
-Rotate the four-cycle if necessary so that $v=h$. Flatten the tensor
-as a matrix with rows $(x_0,x_1)$ and columns $(x_2,x_3)$. The target
-$Y$ is the identity of order $2^{2N}$. Each summand has rank at most
-$2^{2h}$ by fixing the two indices on $12$ and $30$. If the
-representation is exact modulo one then $2\sum_j W_j$ is an integral
-matrix equal to the identity modulo two. Its determinant is odd,
-so it is invertible over $\R$. This proves $J\ge R$ in the exact
-case.
+We first prove the two lower bounds. The construction in (2)
+also attains the minimum at zero error.
 
-For the approximate lower bound, $J>2^{2N}$ is immediate, so
-suppose $J\le 2^{2N}$. Multiply by two and truncate each entry of
-each local array toward zero at $H=P+4N+3b+2$ binary places.
+\head{Exact lower bound}
+After a rotation we may assume $v=h$. Consider the flattening with
+rows $(x_0,x_1)$ and columns $(x_2,x_3)$. For each choice of the
+indices on edges $12$ and $30$, the sum over the other indices
+factors into a function of the row and one of the column. Thus each
+term has rank at most $2^{2h}$. The flattening of $Y$ is the identity
+of order $2^{2N}$. An exact representation satisfies
+\[
+ 2\sum_j W_j=I+2C,\qquad C\in\Z^{2^{2N}\times 2^{2N}}.
+\]
+The determinant of $I+2C$ is odd. Hence
+$2^{2N}\le J2^{2h}$, or $J\ge R$.
+
+\noindent(1) With positive error we no longer have the congruence
+modulo two. We round the local arrays to put the sum on a grid.
+Put $H=P+4N+3b+2$ and $T=4H$. The diagonal entries require $J\ge1$,
+since $2^{-P}<1/2$. If $J>2^{2N}$ then $JT\ge 2^d$, as $d\le2N$.
+Suppose $J\le2^{2N}$. Multiply by two and truncate each entry of
+each local array toward zero at $H$ binary fractional places.
 The scaled rounding loss is at most
 $2\cdot 2^{4N}\cdot4\cdot2^{3b-H}=2^{1-P}$. Adding the original
 scaled error gives $2^{2-P}$. With $q=1$, $B=4H-1$, $T=4H$ in
@@ -77,57 +99,63 @@ scaled error gives $2^{2-P}$. With $q=1$, $B=4H-1$, $T=4H$ in
 \[
  t=1/T,\qquad \alpha\le 24\cdot2^{N-P}\le24/R .
 \]
-If $T\ge R/(48d)$ we are done. Otherwise
+If $T\ge R/(48d)$ then $JT\ge R/(48d)$. Otherwise
 $\lambda=\alpha/t\le1/(2d)$ and $\log T\le d$. Lemma~\ref{lem:h}
 gives $E(t,\alpha)\le\log T+4$, since
 $(\lambda\log T+\log e+1)/(1-\lambda)\le4$ for $d\ge2$.
 Place $0,1$ at one endpoint of a unit segment and $2,3$ at the
 other. The target costs $2N$, the half-perimeter is one and every
 term costs $2h$. Equations \eqref{eq:atg} and \eqref{eq:sum} give
-$\log J\ge d-\log T-4$, which more than suffices.
+$\log J\ge d-\log T-4$. Thus $JT\ge 2^d/16\ge 2^d/(48d)$.
 
-The rank bound alone would fail for a small real perturbation of an
-integral matrix of uncontrolled height. The rounding and modular estimate
-are what allow for the pointwise error.
-
-For the construction split $x_0$ and $x_2$ into blocks of lengths
-$h,h,N-2h$. Check equality of the first blocks along $0,1,2$ and
+\noindent(2) We use the two paths between opposite vertices to
+compare $2h$ bits, then encode the remaining comparisons in the
+choice of term and its local entries. We split $x_0$ and $x_2$ into blocks of lengths
+$h,h,N-2h$. We check equality of the first blocks along $0,1,2$ and
 of the second blocks along $0,3,2$. Each path uses $h$ bits on
 each of its two edges. The first and last arrays on a path
 enforce the indicated local block on their incident index, and
-the middle array enforces equality of its two indices. Use just
+the middle array enforces equality of its two indices. We use only
 the first $2^h$ choices on a wider edge, padding by zeros.
 Thus there is exactly one surviving internal assignment if these
 two checks pass, and none otherwise.
 
-Concatenate the remaining $N-2h$ bits at vertex $0$ with the $N$
-bits at $1$ into a word $s$ of length $d$. Form $s'$ at $2,3$
-in the same way. Use one term per $f$-bit prefix. In that term,
-require both prefixes to equal the chosen prefix. Each vertex checks
-only the bits it holds. Conditional on the path checks and a
-common prefix, precisely one term contributes. Let $i,i'$ be the
-integers represented by the two suffixes of length $d-f$.
-Set $Q=2^P$ and multiply the surviving contribution by
-\begin{equation}\label{eq:packing}
-                 \tfrac12 Q^{\,i-i'} .
-\end{equation}
-This multiplier is local. The integer $i$ is a sum of its bits
-times their positional weights, split between vertices $0,1$.
-Place the corresponding nonnegative powers of $Q$ there, and
-the negative powers for $i'$ at $2,3$, with $1/2$ at one vertex.
-No entry exceeds $2^{P(2^{d-f}-1)}$ in absolute value.
+The remaining $N-2h$ bits at $0$ followed by the $N$ bits at
+$1$ form a word $s$ of length $d$. We form $s'$ in the same way
+at $2,3$. For each $f$-bit word $p$ we use one term in which
+the prefixes of both $s$ and $s'$ must equal $p$. Each vertex
+compares the bits it holds with the corresponding bits of $p$.
+If either path comparison fails or the prefixes differ, the sum
+and $Y$ are both zero. Otherwise a unique term and a unique
+internal assignment remain.
 
-For $i=i'$ this gives $1/2$. For $i>i'$ it is an integer since
-$Q$ is even, and for $i<i'$ it lies in $[0,2^{-P-1}]$. Failures
-of the path or prefix checks yield zero and have $Y=0$.
-This proves \eqref{eq:fixed}. When $f=d$ no suffix remains and
-the path and prefix checks alone give the exact representation.
+Let $i,i'$ be the two suffixes of length $d-f$, read as integers,
+with value zero for an empty suffix. In $i=i_0+i_1$ the summand
+$i_a$ is the sum of the bits held at $a$ times their positional
+weights. Similarly $i'=i_2+i_3$. For $Q=2^P$ the four local
+multipliers, in vertex order, have product
+\begin{equation}\label{eq:packing}
+  (Q^{i_0}/2)\, Q^{i_1}\, Q^{-i_2}\, Q^{-i_3}
+       =\tfrac12 Q^{\,i-i'} .
+\end{equation}
+Each $i_a$ lies between $0$ and $2^{d-f}-1$. Hence all entries
+have absolute value at most $2^{P(2^{d-f}-1)}$.
+
+When $i=i'$ the value in \eqref{eq:packing} is $1/2$, as required.
+When $i\ne i'$ we have $Y=0$. For $i>i'$ the product is integral
+since $Q$ is even, and for $i<i'$ it lies in $[0,2^{-P-1}]$. This
+proves \eqref{eq:fixed}, in fact for every $P\ge1$. At $f=0$ a
+single term suffices. At $f=d$ the suffixes are empty, so the
+representation is exact and each term has one scalar $1/2$.
 \end{proof}
+
+We can now choose the prefix length for a prescribed budget $b$.
 
 \begin{cor}[Matching exponential rate]\label{cor:matching}
 Let $N\longrightarrow\infty$ with $N+d\le P=O(N)$. For an allowed
 height exponent $b\in\N$ let $J_{\min}$ be the least $J$ in
-\eqref{eq:fixed}. Uniformly in the split and in $b$,
+\eqref{eq:fixed} with the given split and all local entries bounded
+in absolute value by $2^b$. Uniformly in the split and in $b$,
 \[
   \log J_{\min}=\max\{0,d-\log(1+b)\}+O(\log N).
 \]
@@ -136,65 +164,92 @@ $b=2^{\beta N+o(N)}$ with $\beta\ge0$ gives rate
 $\lim N^{-1}\log J_{\min}=\max(0,1-\beta)$.
 \end{cor}
 \begin{proof}
-The lower bound follows from \eqref{eq:trade}, $d\le2N$ and
-$J_{\min}\ge1$. Choose
-$f=\max\{0,d-\floor{\log(1+b/P)}\}$ in the construction. This
-meets the budget and differs from $\max\{0,d-\log(1+b)\}$ by
-at most $\log P+1$.
+By \eqref{eq:trade}, $P=O(N)$ and $d\le2N$,
+\[
+ \log J_{\min}\ge d-\log(1+b)-O(\log N).
+\]
+Also $J_{\min}\ge1$. For the other direction put
+$f=\max\{0,d-\floor{\log(1+b/P)}\}$. Then
+$P(2^{d-f}-1)\le b$. By Theorem~\ref{th:price}(2),
+\[
+ \log J_{\min}\le f\le \max\{0,d-\log(1+b)\}+\log P+1,
+\]
+since $1+b/P\ge(1+b)/P$. In the balanced case $d=N$, so
+division by $N$ gives the stated limit.
 \end{proof}
 
-A bounded number of approximate terms can therefore require
-doubly exponential absolute values. The exact obstruction holds
-with no entry bound at all. For freely changing widths the lower
-rate $\gap$ from the plane and the upper rate one from the balanced
-construction still leave a gap for bounded entries.
-
+Thus a bounded number of terms at these precisions requires
+doubly exponential absolute values. To compare the two rules for
+widths, take $N$ even, $P=2N$ and $b=0$. With $u=v=N/2$ fixed we
+have $\log J_{\min}=N+O(\log N)$. If the split may vary by term,
+Proposition~\ref{prop:free} gives only
+$\log J>(\gap)N-O(\log N)$, while the exact balanced construction
+still gives an upper bound of $2^N$ terms.
 
 \subsection{Fixed internal dimensions on a cycle power}
-The construction has a counterpart for \eqref{eq:size}. Suppose
-every term must use the same graph with the same internal alphabet
-sizes. The graph may be optimized once. This condition is important
-because the minimizing cut below must apply to the whole sum.
+For the graphs in Definition~\ref{def:graph}, a common cut will
+serve the same purpose as the flattening in Theorem~\ref{th:price}.
+Here we choose a single graph and a single alphabet size $d_e$ on
+each edge, subject to \eqref{eq:size}, for the whole sum. We allow
+real local entries. The lower bounds hold for every such choice.
+We will exhibit a choice attaining the exact minimum when $r\mid m$
+and $N$ is even.
 
-\begin{thm}[Fixed graph]\label{th:fixedgraph}
+\begin{thm}\label{th:fixedgraph}
 Let $1\le r<m$, $M=mN$ and $d=(m-r)N$. For arbitrary permitted
 fixed graphs an exact representation of $Y/2$ modulo one requires
 at least $2^d$ terms. If $r$ divides $m$ and $N$ is even, equality
 can be attained. Moreover, for accuracy $2^{-P}$ with integer
-$P\ge M/2+d$, local bound $2^b$ and $d\ge2$, one has
+$P\ge M/2+d$, local bound $2^b$ with $b\in\N$ and $d\ge2$, one has
 \[
  J\cdot 2m\big(P+2M+(2m-1)b+\ceil{\log(2m)}\big)
  \ \ge\ \frac{2^d}{48d}.
 \]
-When $r$ divides $m$ and $N$ is even, one may use $J=2^f$ and
+When $r$ divides $m$ and $N$ is even, there is one admissible
+graph with fixed alphabets on which one may use $J=2^f$ and
 $b=P(2^{d-f}-1)$ for any integer $0\le f\le d$.
 \end{thm}
 \begin{proof}
-Use the $m$ distinct cuts with $m$ consecutive vertices on each
-side. An edge of circular step $s\le r$ crosses exactly $s$ such
-cuts. Hence the mean total number of internal bits crossing a
-cut is at most $rM/m=rN$. Fix a cut achieving at most this cost.
-Its target flattening is a permutation matrix of order $2^M$.
-The integral determinant argument in Theorem~\ref{th:price}
-gives the exact lower bound.
+We first find a cut common to all terms. We use this cut for
+the lower bounds and then construct a graph attaining the minimum.
 
-For approximation suppose $J\le2^M$, since otherwise the claim
-is immediate. Round as in Theorem~\ref{th:general} with
+\head{Step 1. A common cut}
+For $0\le i<m$, the cut with one side consisting of the $m$
+consecutive vertices starting at $i$ has cost
+$c_i=\sum_{e\text{ crossing cut }i}\log d_e$.
+An edge of circular step $s_e$ crosses $s_e$ of these cuts,
+one for each gap on the shorter arc between its endpoints.
+Hence
+\[
+ \frac1m\sum_{i=0}^{m-1}c_i
+      =\frac1m\sum_e s_e\log d_e\le\frac{rM}m=rN .
+\]
+Choose a cut with $c_i\le rN$. Each term has rank at most $2^{c_i}$
+across this cut. The target flattening is a permutation matrix of order $2^M$.
+The integral determinant argument in Theorem~\ref{th:price}
+gives $J\ge2^{M-c_i}\ge 2^d$.
+
+\head{Step 2. Positive error}
+If $J>2^M$, then $2mHJ>2^d$ for every positive integer $H$.
+Thus suppose $J\le2^M$. Round as in Theorem~\ref{th:general} with
 $H=P+2M+(2m-1)b+\ceil{\log(2m)}$. After multiplying by two,
 the rounding error is at most $2^{1-P}$, so the total error is
 at most $2^{2-P}$. This gives $t=1/(2mH)$ and
 $\alpha\le24\cdot 2^{M/2-P}\le24\cdot2^{-d}$. Placing the two
 sides of the fixed cut at distance one, the entropy calculation
 of Theorem~\ref{th:price} applies with $2mH$ in place of $4H$.
+Indeed the target costs $M$, each term costs at most $rN$, and
+$M-rN=d$.
 
-For attainability, take all edges of step $r$, each with $N/2$
-bits. There are $r$ disjoint cycles of length $2m/r$. On each
+\head{Step 3. Construction}
+Suppose $r\mid m$ and $N$ is even. Take all edges of step $r$,
+each with $N/2$ bits. There are $r$ disjoint cycles of length $2m/r$. On each
 cycle select one antipodal pair, sending half of its bits along
 each of the two arcs to test equality. Every edge is used once.
 The other $m-r$ pairs contribute $d$ bits on either side.
-Concatenate the first letters of those pairs in a fixed order
-and likewise the second letters. Apply the prefix checks and
-\eqref{eq:packing} to the two concatenations. The exponent is
+We concatenate the first letters of those pairs in a fixed order
+and likewise the second letters. We then use the prefix checks
+and \eqref{eq:packing} on the two words. The exponent is
 still a sum of local bit contributions. At $f=d$ the construction
 is exact.
 \end{proof}

@@ -1,3 +1,6 @@
+/- Modified by Chen Yanxi for Lean 4.35.0 from openai/math at
+   0a7d702ba75db81ba09de7600adeefcd637588c1.
+   Use the new spelling of the lemma about the support of a mapped finitely supported function. -/
 module
 
 public import OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Wick
@@ -256,7 +259,7 @@ private theorem coeff_toLaurent_nat (P : Polynomial ℤ) (n : ℕ) :
 private theorem coeff_toLaurent_neg (P : Polynomial ℤ) (n : ℕ) :
     P.toLaurent.coeff (.negSucc n) = 0 := by
   rw [LaurentPolynomial.coeff_toLaurent]
-  apply Finsupp.mapDomain_of_not_mem_image_support
+  apply Finsupp.mapDomain_of_notMem_image_support
   rintro ⟨a, _, ha⟩
   change (a:ℤ) = .negSucc n at ha
   omega

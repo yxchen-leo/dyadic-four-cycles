@@ -1,13 +1,19 @@
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing
-import Mathlib.Basic.Sign.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.GCongr
+module
+
+public import CycleNumerals
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing
+public import Mathlib.Basic.Sign.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
+open scoped CycleComparison.Numerals
 
 /- The five declarations below reproduce lines 11--30 of
    AndrewVSutherland/alpoge-anon-claude@91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14

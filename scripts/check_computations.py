@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 
-def check():
+def verify():
     where = Path(__file__).resolve().parents[1] / "computations"
     cmd = [sys.executable, "-I", "-B", "-c",
            "import runpy,sys;sys.path.insert(0,'.');runpy.run_path('check.py',run_name='__main__')"]
@@ -21,4 +21,4 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    verify()

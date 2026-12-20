@@ -1,7 +1,10 @@
-import RealCycleBound
-import CycleViaOpenAI
-import CycleEquivalence
+module
 
+public import RealCycleBound
+public import CycleViaOpenAI
+public import CycleEquivalence
+
+@[expose] public section
 /- The results must remain free of additional assumptions. -/
 
 #check CycleComparison.cycle_iff

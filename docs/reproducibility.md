@@ -1,54 +1,31 @@
-# Reproducing repository release v1.0.1
+# Reproducing version 1.1.0
 
-Use the repository root as the working directory. Commands use `python` for Python 3.10 or later, with the standard library only. On systems where it is called `python3`, substitute that command. Use a clean checkout with LF line endings. On Windows a short checkout path is helpful.
+Use a clean checkout, Git and Python 3.10 or later with assertions enabled. The Python programs need only the standard library. Choose a short path on Windows and allow disk space for the Mathlib cache, the project build and two separate proof exports.
 
-## Lightweight tests
+## Lean proofs
 
-```sh
-python -B scripts/verify_all.py --quick
-```
+Install [elan](https://github.com/leanprover/elan) and the pinned Lean 4.35.0 toolchain. Keep the [manifest](../lean/lake-manifest.json) and its dependencies unchanged. Starting at the repository root, run
 
-The [CI workflow](../.github/workflows/verify.yml) runs this command. It checks the recorded files, the PDF header and end marker, TeX inputs, Lean inventory, example output and TeX packaging. The SHA-256 file serves as a consistency check. Obtain it from a trusted copy of the release.
-
-## Lean rebuild and replay
-
-Install Git and [elan](https://github.com/leanprover/elan). This project pins Lean 4.34.1 and [Mathlib d13f23b723b8](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612). Keep [lake-manifest.json](../lean/lake-manifest.json) unchanged. Fetch pinned dependencies and their build cache, then run
-
-```sh
+~~~sh
 cd lean
 lake exe cache get
+lake build Challenge Solution Audit
 cd ..
 python -B scripts/check_lean.py
-```
+~~~
 
-With prebuilt checkouts one can omit the download. Pass `--mathlib PATH` for the Mathlib checkout and `--packages PATH` for the directory containing the other dependency checkouts. Pass `--lean-bin PATH` to select the directory containing `lean` and `leanchecker` and `--tmp PATH` to select an existing temporary parent. The recorded run used these options. The script checks the Git revisions of all 9 packages. Use clean dependencies and matching build products.
+The last command rebuilds the 141 modules in temporary storage including the 119 under [upstream](../lean/upstream). It checks all 85 axiom reports against the allowed set of propext, Classical.choice and Quot.sound. It exports the question and proof separately, compares 15 declarations using Lake.Check and replays the exported solution using leanchecker. [CheckTypes.lean](../scripts/CheckTypes.lean) runs outside the proof project. See [the theorem map](theorem-map.md) for the scope.
 
-1. [check_lean.py](../scripts/check_lean.py) compiles the 19 local modules in [dependency order](../lean/replay.json) with `lean` into a new temporary directory. Each of the 119 vendored OpenAI source modules is compiled first and checked against the Git blob in [the upstream inventory](../verification/upstream.json). The build uses precompiled Lean and Mathlib dependencies.
-2. It inspects `#print axioms` for each of the 9 declarations. Only `propext`, `Quot.sound` and `Classical.choice` are permitted. The intentional holes in the specification are outside this closure.
-3. [CheckTypes.lean](../scripts/CheckTypes.lean) loads two separate environments. It checks the universe parameter lists and kernel type expressions of every theorem named in [comparator.json](../lean/comparator.json) and checks separation of the modules. This is a local type comparison. Mathematical interpretation of the shared definitions is covered in the [theorem map](theorem-map.md).
-4. The script runs `leanchecker -v --fresh Audit` on the solution closure. A successful run ends in `PASS fresh replay including the solution and its dependency closure`. Use `--verbose` for compiler diagnostics.
+Use `--mathlib PATH` to select an existing cached checkout at the pinned revision with its own dependency builds, and `--temp-dir PATH` to select the parent of the fresh build. Linux users with bubblewrap and working unprivileged namespaces can add `--lake-comparator` for the additional Lake comparison. The [workflow](../.github/workflows/verify.yml) checks namespace availability before selecting this option.
 
-The replay can require substantial memory and disk space. The recorded run used the pinned dependency builds. Regenerating the Mathlib cache, validating the published paper arguments and obtaining independent review are separate tasks.
+## Finite computations and paper
 
-## Computations
-
-```sh
+~~~sh
+python -B scripts/verify_all.py --quick
 python -B scripts/check_computations.py
-```
+python -B scripts/verify_all.py --paper-only --engine tectonic
+~~~
 
-The tests cover 5,261 normalized line configurations, constructions and cut counts through 42 vertices, and 101,728 exact modular packing checks at sizes one through three. These finite checks do not establish the general rates. The driver compares stdout with [the expected output](../computations/expected.txt).
+The quick option checks the recorded files and [finite tests](../computations/README.md) and constructs the supplementary archive. The second command reruns just the finite tests. The third requires Tectonic and its bundle. It builds from source and from a clean extraction. Use `--engine xelatex` for XeLaTeX with amsart, TikZ and the [other packages](../paper/macros.tex). Different TeX installations can generate different PDF bytes. The [published file checksums](../verification/SHA256SUMS) apply to the released copies.
 
-## Paper and source archive
-
-Use Tectonic, or XeLaTeX with the AMS classes, geometry, mathtools, booktabs, microtype, xcolor, hyperref and TikZ. See [macros.tex](../paper/macros.tex). For an offline Tectonic run after the bundles have been cached, add `--cached` to the build command.
-
-```sh
-python -B scripts/build_paper.py
-python -B scripts/package_arxiv.py
-```
-
-These commands write `build/FourCycles.pdf` and `build/paper-source.zip`. They leave the [distributed PDF](../output/pdf/FourCycles.pdf) intact. The archive contains the TeX inputs with `main.tex` at its root. The script performs no upload. Engine versions, fonts and timestamps can change PDF bytes.
-
-## Combined run
-
-After the dependencies above are installed, `python -B scripts/verify_all.py` combines the checks, PDF build and Lean replay. The independent commands allow each part to be inspected separately.
+With Poppler's pdftoppm and pdfinfo on the path, run `python -B scripts/check_pdf.py` for the page size and margin check. See [the recorded environment](../verification/manifest.json) and [reproduction logs](../verification/README.md).

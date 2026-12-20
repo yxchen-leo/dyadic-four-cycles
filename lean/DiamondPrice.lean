@@ -1,5 +1,8 @@
-import DiamondGeometry
+module
 
+public import DiamondGeometry
+
+@[expose] public section
 open OAI.NumberTheory.Transcendence.Tensor
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing

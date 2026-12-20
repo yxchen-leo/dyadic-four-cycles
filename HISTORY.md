@@ -1,5 +1,13 @@
 # Version history
 
+## Repository release v1.1.0 · 20 December 2026
+
+The new [exact proof](lean/FixedExact.lean) obtains the minimum in Theorem 5.2 from a determinant and two cuts and constructs the matching sum. The [positive-error construction](lean/FixedPacking.lean) works for every positive precision and every prefix length. The positive-error lower bound still uses the written proof.
+
+The revised paper explains the two modular tests, the geometric optimization and the local coefficients used to compare suffixes. It distinguishes the finite spectral inequality from the asymptotic input for Lean. The [proof outline](docs/proof-outline.md) matches two different target scales to the original definitions.
+
+This edition uses Lean 4.35.0. The verification now compares 15 statements and audits 70 more declarations, with kernel replay of the exported solution. Of 119 OpenAI source files, three have [compatibility edits](verification/upstream.json). New exact calculations check the five rows of the placement table, steps at the two numerical thresholds and the cycles used for the fixed graph construction.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 State the negation in the crossing equivalence and give the integer precision, width and error conditions of the dyadic rate theorem. The manuscript and proof sources are unchanged from v1.0.0.
@@ -12,4 +20,4 @@ Explicit conversions compare two formal crossing obstructions. Modular spectral 
 
 The comparison uses [OpenAI's source tree](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI) at `0a7d702ba75db81ba09de7600adeefcd637588c1` and [the readable edition](https://github.com/AndrewVSutherland/alpoge-anon-claude/tree/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14) at `91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14`. This release preserves the source revisions used to state the comparison.
 
-The [tagged release](https://github.com/yxchen-leo/dyadic-four-cycles/releases/tag/v1.0.0) includes the PDF and a TeX archive. The [verification manifest](verification/manifest.json) identifies the checked files, toolchain and scope. The release date follows the author's local calendar.
+The [tagged release](https://github.com/yxchen-leo/dyadic-four-cycles/releases/tag/v1.0.0) includes the PDF and a TeX archive. The [verification manifest](https://github.com/yxchen-leo/dyadic-four-cycles/blob/v1.0.0/verification/manifest.json) identifies the checked files, toolchain and scope. The release date follows the author's local calendar.

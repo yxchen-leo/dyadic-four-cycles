@@ -1,8 +1,11 @@
-import CycleLower
-import OAI.NumberTheory.Transcendence.Tensor.Robust.Spec
-import OAI.NumberTheory.Transcendence.Tensor.Price.Sums
-import OAI.NumberTheory.Transcendence.Tensor.Price.Width
+module
 
+public import CycleLower
+public import OAI.NumberTheory.Transcendence.Tensor.Robust.Spec
+public import OAI.NumberTheory.Transcendence.Tensor.Price.Sums
+public import OAI.NumberTheory.Transcendence.Tensor.Price.Width
+
+@[expose] public section
 open OAI.NumberTheory.Transcendence.Tensor
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing

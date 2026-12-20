@@ -1,5 +1,8 @@
-import RealRounding
+module
 
+public import RealRounding
+
+@[expose] public section
 open OAI.NumberTheory.Transcendence.Tensor
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing
@@ -17,12 +20,17 @@ structure RealTerm (n : ℕ) where
 namespace RealTerm
 variable {n j : ℕ}
 
+section
+open scoped CycleComparison.Numerals
+
 def raw (t : RealTerm n) (x y z w : Label n) : ℝ :=
   ∑ i, ∑ k, ∑ r, ∑ l,
     t.table 0 x i l * t.table 1 y i r * t.table 2 z k r * t.table 3 w k l
 
 def Bounded (t : RealTerm n) (B : ℕ) : Prop :=
   ∀ a x i r, |t.table a x i r| ≤ 2^(B*n)
+
+end
 
 /-- Integer local tables with the normalization 2^(q−4H). -/
 def trunc (t : RealTerm n) (q H : ℕ) : Term n where

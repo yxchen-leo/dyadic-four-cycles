@@ -1,12 +1,18 @@
-import DiamondPrice
-import OpenAIRobust
+module
 
+public import DiamondPrice
+public import OpenAIRobust
+
+@[expose] public section
 open OAI.NumberTheory.Transcendence.Tensor
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing
 open ArithmeticProofFramework Filter
 noncomputable section
 namespace CycleComparison.Diamond
+
+section
+open scoped CycleComparison.Numerals
 
 /-- Only the denominator is controlled. No upper height bound is put on the
 integer tables or on the numerator part of a dyadic coefficient. -/
@@ -16,6 +22,8 @@ def Resolves (n j K v : ℕ) : Prop :=
     |(if a₀ = a₂ ∧ a₁ = a₃ then (1:ℝ) else 0)
        - (∑ i, (2:ℝ)^(t i).e * ((t i).contract a₀ a₁ a₂ a₃ : ℤ))
        - 2^(v*n)*(z:ℝ)| ≤ (2^(5*n):ℝ)⁻¹
+
+end
 
 lemma l1 {n v : ℕ} (Z : I n → ℝ) (d : I n → ℤ)
     (hc : ∀ x : I n,

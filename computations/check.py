@@ -1,6 +1,7 @@
 """Exact finite tests of the placements, the bit packing and the cut calculations."""
 from fractions import Fraction as F
 from itertools import product
+from math import factorial
 
 
 def line_bound(m, r):
@@ -97,6 +98,72 @@ def construction(n, u):
     return count
 
 
+
+def arctan_interval(inv):
+    # For x = 1/inv in (0,1) successive partial sums bracket arctan(x).
+    x = F(1, inv)
+    low = sum((-1)**j * x**(2*j+1)/(2*j+1) for j in range(12))
+    return low, low + x**25/25
+
+
+def sin_partial(x, n):
+    assert 0 < x < 1
+    return sum((-1)**j * x**(2*j+1)/factorial(2*j+1) for j in range(n))
+
+
+def decimal_check():
+    # Machin's identity and alternating series, with rational endpoints.
+    a, b = arctan_interval(5)
+    c, d = arctan_interval(239)
+    pi_low, pi_high = 16*a - 4*d, 16*b - 4*c
+    assert 3 < pi_low < pi_high < 4
+    # (m, optimal denominator, regular coefficient, line coefficient).
+    rows = [(2, 1, '0.4142', '0'), (4, 3, '1.6131', '1.3333'),
+            (9, 5, '4.7588', '4.8000'), (10, 5, '5.3925', '5.6000'),
+            (20, 7, '11.7455', '13.7143')]
+    half_unit = F(1, 20000)
+    for m, ell, reg, line in rows:
+        lo = sin_partial(pi_low/(2*m), 8)
+        hi = sin_partial(pi_high/(2*m), 9)
+        assert 0 < lo < hi < 1
+        assert F(reg)-half_unit < 1/hi-1 < 1/lo-1 < F(reg)+half_unit
+        best = line_bound(m, 1)
+        assert best == m - F(m + ell**2 // 2, ell)
+        assert abs(best-F(line)) < half_unit
+    x = (0, 0, 0, 0, 0, 1, 2, 3, 4)
+    full = x + tuple(5-a for a in x)
+    assert sum(abs(a-b) for a, b in zip(x, full[9:])) == 33
+    assert max(abs(a-full[i-1]) for i, a in enumerate(full)) == 1
+
+
+def thresholds():
+    # The square at N=200. Check the lower estimate and increments.
+    n = 200
+    assert F(7, 5)**2 < 2 < F(3, 2)**2
+    assert F(n, 28*n + 8) >= F(1, 32) and F(12, 1024) < F(1, 64)
+    assert F(2*n, 5) - 30 >= F(n, 4)
+    t = 24*n + 12
+    assert 36*t <= 2**n and t*t < 2**25
+    assert t + 24 < 2*t and F(3, n) < F(3, 20)
+    # In Proposition 5.1, (N/2+3)*18*2^(-N/2) decreases from N=24.
+    n = 24
+    assert 18*(n + 6) < 2**(n//2) and (n + 7)**2 < 2*(n + 6)**2
+
+
+def fixed_graph(m, r):
+    assert 1 <= r < m and m % r == 0
+    # Each of r disjoint cycles carries one chosen antipodal pair.
+    edges = set()
+    for k in range(r):
+        xs = [(k + j*r) % (2*m) for j in range(2*m//r)]
+        assert len(set(xs)) == 2*m//r and xs[m//r] == k+m
+        for j, x in enumerate(xs):
+            e = tuple(sorted((x, xs[j-1])))
+            assert e not in edges
+            edges.add(e)
+    assert len(edges) == 2*m
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled")
@@ -105,7 +172,14 @@ if __name__ == "__main__":
         for r in range(1, m + 1):
             placement(m, r)
     assert line_bound(9, 1) == F(24, 5)
-    assert 36 * (24 * 200 + 12) <= 2**200 and 4812**2 < 2**25
+    decimal_check()
+    thresholds()
+    for m in range(2, 22):
+        for r in range(1, m):
+            if m % r == 0:
+                fixed_graph(m, r)
+    print("Five placement rows enclosed by rationals, N=200 and N=24 checks passed")
+    print("Fixed step cycles checked for every proper divisor through 42 vertices")
     count = sum(construction(n, u) for n in range(1, 4) for u in range(n + 1))
     print(f"Normalized line configurations tested {line_count} for 2 <= m <= 5")
     print("Plateau constructions and cut counts checked through 42 vertices")

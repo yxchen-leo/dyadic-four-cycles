@@ -1,16 +1,19 @@
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric
-import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree
+module
 
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskPanel
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Final
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.GrammarStep
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostSimulate
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchFinish
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseA
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.PhaseBOutput
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorMeso
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorNumeric
+public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorTree
+
+@[expose] public section
 /- Assembled with the same dependency chain as OpenAI's
    OAI.NumberTheory.ExtendedRiemannHypothesis.Price.TensorHeight.
    The exported conclusion used here concerns four-terminal tensors only. -/

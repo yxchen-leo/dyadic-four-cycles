@@ -4,12 +4,30 @@
     "sha256": "2f9b3d61070eb5a3593450d2ba356fa40d4d0cce9941358049ac8544999c8d06",
     "git_blob": "114b061b5fafcec0008ae86c4b62b5d7a4adf271",
     "corresponding_file": "lean/CycleStatements.lean",
-    "comparison": "Lines 11 through 30 occur verbatim. The imports and surrounding comments differ.",
+    "comparison": "The five declarations on lines 11 through 30 are copied verbatim both to CycleStatements and to the independent challenge. Imports and surrounding comments differ.",
     "lines_11_30_sha256_LF": "43b54a08586dbde53355cdcece2d42702100b27b7cfe6850d96f9c6fab23c192"
   },
   "upstream": {
     "manifest": "verification/upstream.json",
     "url": "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI",
-    "module_count": 119
+    "module_count": 119,
+    "unchanged": 116,
+    "ported": [
+      "Batcher",
+      "HostCargo",
+      "Kernel"
+    ],
+    "commit": "0a7d702ba75db81ba09de7600adeefcd637588c1",
+    "paper_source_sha256": "e2535996d9b9d318fd527f56fff8e0480a20027220c37a196bc02f98a44dee23"
+  },
+  "software_reuse": [
+    "https://github.com/yxchen-leo/record-lattice-triangles/tree/462f4b175e0bc95f156b643bc086ae3ee3e48388/scripts",
+    "https://github.com/yxchen-leo/trace-tilting-inequality/tree/v1.1.0/scripts",
+    "https://github.com/yxchen-leo/planar-cosine-sums/tree/v1.1.0"
+  ],
+  "context": {
+    "question": "https://mathoverflow.net/questions/519718",
+    "nearby_statement": "https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean#L32-L34",
+    "scope": "The equivalence concerns the variable target. Corollary 3.2 on paper gives a separate fixed-target bound. The general comparison of the Diophantine arguments is outside the paper."
   }
 }

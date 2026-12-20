@@ -1,5 +1,8 @@
-import CycleDigits
+module
 
+public import CycleDigits
+
+@[expose] public section
 open ArithmeticProofFramework Filter
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing

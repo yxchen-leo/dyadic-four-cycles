@@ -1,6 +1,9 @@
-import OpenAICrossing
-import CycleLower
+module
 
+public import OpenAICrossing
+public import CycleLower
+
+@[expose] public section
 namespace CycleComparison
 
 /-- The dyadic four-cycle statement of Alpöge, an anonymous collaborator and Claude,

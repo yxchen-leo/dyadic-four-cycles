@@ -1,3 +1,6 @@
+/- Modified by Chen Yanxi for Lean 4.35.0 from openai/math at
+   0a7d702ba75db81ba09de7600adeefcd637588c1.
+   Replace the XOR cancellation lemma by simplification with associativity in two proofs. -/
 module
 
 public import Mathlib.Data.Fin.Tuple.Basic
@@ -409,13 +412,13 @@ section Routing
 /-- The comparator partner of an array index in a layer with stride `2^j`. -/
 def partner (j x : ℕ) : ℕ := x ^^^ 2 ^ j
 
-@[simp] theorem partner_partner (j x : ℕ) : partner j (partner j x) = x :=
-  Nat.xor_xor_cancel_right x (2 ^ j)
+@[simp] theorem partner_partner (j x : ℕ) : partner j (partner j x) = x := by
+  simp [partner, Nat.xor_assoc]
 
 theorem partner_ne (j x : ℕ) : partner j x ≠ x := by
   intro heq
   have h := congrArg (fun y ↦ x ^^^ y) heq
-  simp [partner] at h
+  simp [partner, ← Nat.xor_assoc] at h
 
 /-- A comparator partner is a valid position in the same power-of-two array. -/
 theorem partner_lt {b j x : ℕ} (hx : x < 2 ^ b) (hj : j < b) : partner j x < 2 ^ b :=

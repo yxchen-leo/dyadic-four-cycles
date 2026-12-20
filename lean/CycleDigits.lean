@@ -1,5 +1,8 @@
-import CycleStatements
+module
 
+public import CycleStatements
+
+@[expose] public section
 open ArithmeticProofFramework Filter
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing

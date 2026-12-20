@@ -1,13 +1,47 @@
-\section{Scope of verification}
-The accompanying Lean project uses Lean 4.34.1 with Mathlib at
-\href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\texttt{d13f23b723b8}}.
-It reproduces the five definitions in lines 11--30 of \cite{ACL} and
-imports the actual crossing module \cite{Patch}. For
-Theorem~\ref{th:iff} no obstruction result is imported as a premise.
-A separate module derives the first library's lower bound from the
-assembled OpenAI obstruction. For Theorem~\ref{th:lean} we use the
-assembled robust obstruction, with no new axioms. The checked
-statements are as follows.
+\section{What the formal proofs establish}
+The rank and construction arguments for a fixed split and the
+asymptotic obstruction for varying splits use different inputs.
+We describe the obstruction first, since its error hypothesis
+differs from \eqref{eq:atg}.
+
+\head{The input for Theorem~\ref{th:lean}(1)}
+Write $\mathrm{TP}(T,p)$ for the price bound in
+\cite[\texttt{Price.lean}, lines 69--81]{Robust}. For every $\eta>0$ and every sufficiently
+large $l$, the tensor $T^{\otimes l}$ is a sum of at most
+$2^{\eta l}$ local linear images of wire products, each of cost
+at most $(p+\eta)l$. Here the scalars are complex. The special
+case of the obstruction in \cite{Robust} used for the diamond
+placement is as follows. Let $K,v_0\in\N$, $g>0$, $h\ge0$ and
+$Kh<v_0g$. For all sufficiently large $N$, no pair $Z,G$ satisfies
+\[
+ \begin{gathered}
+ \mathrm{TP}(Z,(4-g)N),\qquad \mathrm{TP}(G,(4+h)N),\\
+ Z\in2^{-KN}\Z,\qquad G\in2^{v_0N}\Z,\qquad
+ \sum_x|Y(x)-Z(x)-G(x)|\le2^{-N},
+ \end{gathered}
+\]
+where the grid conditions hold entrywise.
+
+Assume the approximation in Theorem~\ref{th:lean}(1) exists.
+Then $J\ge1$ and each summand of $Z$ costs at most $2\sqrt2 N$.
+By \cite[\texttt{width\_quad}, \texttt{TP.sum}]{Robust}, a common
+term index among four sites costs at most their half-perimeter
+times $\log J$, here $2\sqrt2\log J$. Hence we may
+take $g=4-2\sqrt2(1+\delta)>0$. We can represent any $G$ by
+connecting each site to the origin with one wire of $N$ bits and
+putting its entries at the origin. Thus $h=0$ suffices and
+$Kh=0<v_0g$. The two grid conditions follow from the exponent
+bound and the modulus. The sum of absolute errors is at most
+$2^{4N}2^{-5N}=2^{-N}$. This proves Theorem~\ref{th:lean}(1)
+using the obstruction.
+
+\head{Statements and dependencies}
+For Theorem~\ref{th:iff} the project reproduces the five definitions
+in \cite[lines 11--30]{ACL} and imports the definitions in \cite{Patch}.
+The conversions do not use an obstruction theorem. Separately,
+from the OpenAI proof of $\neg\mathsf X$ and the conversion
+$\neg\mathsf X\Rightarrow\mathsf L$ we obtain $\mathsf L$.
+The table lists the main declarations, omitting common namespaces.
 \begin{center}
 \begin{tabular}{ll}
 \toprule
@@ -18,16 +52,29 @@ Lower bound via \cite{Patch} & \texttt{cycle\_lower\_bound\_via\_openai}\\
 Theorem~\ref{th:lean}, part 1 & \texttt{no\_resolves}\\
 Theorem~\ref{th:lean}, part 2 & \texttt{dyadic\_rate}, \texttt{two\_fifths}\\
 Theorem~\ref{th:lean}, part 3 & \texttt{real\_rate}\\
+Theorem~\ref{th:price}, exact case & \texttt{Fixed.optimal}, \texttt{Fixed.construct}\\
+Theorem~\ref{th:price}(2) & \texttt{Fixed.packed}, \texttt{Fixed.single}\\
 \bottomrule
 \end{tabular}
 \end{center}
-The distribution includes the 119 required OpenAI source modules, the
-15 comparison modules, and separate entry points for verification.
-The import closure of the solution was replayed by
-\texttt{leanchecker --fresh}. The six displayed declarations use only
-\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
-The remaining results are proved on paper. In particular the
-explicit starting point in Corollary~\ref{cor:200}, the optimization
-over placements and the real coefficient tradeoff are outside the
-formal verification. The source manifest and replay script are
-included for independent checking.
+
+For Theorem~\ref{th:price} the formal proof includes the determinant
+argument and the construction for every $P\ge1$. Its conclusion
+about positive error is an upper bound. The lower bound
+\eqref{eq:trade}, Proposition~\ref{prop:free},
+Corollary~\ref{cor:matching} and Theorem~\ref{th:fixedgraph} are
+proved on paper. The same holds for the finite spectral and entropy
+estimates in Section~2, the general graph bounds including
+Corollary~\ref{cor:200} and the placement results in Section~4.
+
+\head{Reproduction}
+The project uses Lean 4.35.0 and Mathlib at
+\href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{\texttt{56a005855ea1}}.
+It includes 119 modules from \cite{ATG}, with compatibility changes
+in three files. The statement file imports only Mathlib. We compare
+15 declarations against these statements with \texttt{Lake.Check}
+and check 70 further declarations in the solution. Their axiom
+dependencies are contained in \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The verification scripts replay the exported solution and its
+dependencies with \texttt{leanchecker --from-export}.

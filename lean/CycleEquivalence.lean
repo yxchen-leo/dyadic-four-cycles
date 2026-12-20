@@ -1,6 +1,9 @@
-import CycleExpansion
-import CycleLower
+module
 
+public import CycleExpansion
+public import CycleLower
+
+@[expose] public section
 open ArithmeticProofFramework Filter
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal
 open OAI.NumberTheory.Transcendence.Tensor.Diagonal.Crossing
