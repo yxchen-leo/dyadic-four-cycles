@@ -16,7 +16,10 @@
         "Mathlib.LinearAlgebra.Matrix.Rank",
         "Mathlib.Order.Filter.AtTopBot.Defs",
         "Mathlib.Analysis.Real.Sqrt",
-        "Mathlib.Data.Fintype.Pi"
+        "Mathlib.Data.Fintype.Pi",
+        "Mathlib.Probability.Distributions.Gaussian.Multivariate",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Convex.Segment"
       ]
     },
     {
@@ -1152,10 +1155,118 @@
       ]
     },
     {
+      "module": "TerminalWidth",
+      "imports": [
+        "CycleNumerals",
+        "Mathlib.Probability.Distributions.Gaussian.Multivariate",
+        "Mathlib.MeasureTheory.Integral.Gamma",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Integral",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "TerminalBound",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.NormNum",
+        "TerminalWidth"
+      ]
+    },
+    {
+      "module": "LinePath",
+      "imports": [
+        "CycleNumerals",
+        "Mathlib.Analysis.Real.Sqrt",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "LineBound",
+      "imports": [
+        "LinePath",
+        "Mathlib.Data.Nat.Find",
+        "Mathlib.Order.Bounds.Basic"
+      ]
+    },
+    {
+      "module": "LineRealizer",
+      "imports": [
+        "LineBound",
+        "Mathlib.Analysis.Convex.Segment"
+      ]
+    },
+    {
+      "module": "LineGeometry",
+      "imports": [
+        "LineRealizer",
+        "TerminalWidth"
+      ]
+    },
+    {
+      "module": "PolygonTable",
+      "imports": [
+        "CycleNumerals",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "PolygonCompare",
+      "imports": [
+        "PolygonTable",
+        "LineBound",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Deriv"
+      ]
+    },
+    {
+      "module": "PolygonSeparation",
+      "imports": [
+        "PolygonCompare",
+        "Mathlib.RingTheory.Polynomial.Cyclotomic.Eval"
+      ]
+    },
+    {
+      "module": "PolygonThreshold",
+      "imports": [
+        "PolygonSeparation"
+      ]
+    },
+    {
+      "module": "PlacementExamples",
+      "imports": [
+        "LineGeometry",
+        "TerminalBound",
+        "PolygonCompare"
+      ]
+    },
+    {
       "module": "FourCycles",
       "imports": [
         "CycleAudit",
-        "FixedPacking"
+        "FixedPacking",
+        "PlacementExamples",
+        "PolygonThreshold"
       ]
     },
     {
@@ -1241,6 +1352,22 @@
     "CycleComparison.Diamond.scale_six",
     "CycleComparison.Diamond.Round.floor_aux",
     "CycleComparison.Diamond.Round.bounds",
-    "CycleComparison.Diamond.Round.prod_bound"
+    "CycleComparison.Diamond.Round.prod_bound",
+    "CycleComparison.Optimum.normal_abs",
+    "CycleComparison.Optimum.projection",
+    "CycleComparison.Optimum.sharp_pos",
+    "CycleComparison.Optimum.cost_bound",
+    "CycleComparison.Optimum.ratio_le",
+    "CycleComparison.Line.depth_sum",
+    "CycleComparison.Line.cost_line",
+    "CycleComparison.Line.crossing.allowed_odd",
+    "CycleComparison.Line.line_le",
+    "CycleComparison.Line.opposite",
+    "CycleComparison.Line.admissible",
+    "CycleComparison.Line.stair_cost",
+    "CycleComparison.Line.concurrent",
+    "CycleComparison.Line.line_optimum",
+    "CycleComparison.Line.allowed_iff",
+    "CycleComparison.Line.original_le"
   ]
 }

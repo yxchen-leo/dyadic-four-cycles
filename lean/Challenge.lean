@@ -15,6 +15,10 @@ public import Mathlib.Order.Filter.AtTopBot.Defs
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Data.Fintype.Pi
 
+public import Mathlib.Probability.Distributions.Gaussian.Multivariate
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.Convex.Segment
+
 @[expose] public section
 /-!
 Four-cycle approximation. The two formal obstruction statements are
@@ -325,4 +329,235 @@ theorem single (u v P : ℕ) (hP : 0 < P) :
 
 end CycleComparison.Fixed
 
+end
+
+noncomputable section
+open MeasureTheory ProbabilityTheory Real Set
+open scoped RealInnerProductSpace CycleComparison.Numerals
+
+namespace CycleComparison.Optimum
+
+/-- The largest edge cost allowed by the set of first-split proportions. -/
+def cost (I : Set ℝ) (A B : ℝ) : ℝ :=
+  sSup ((fun p => p * A + (1 - p) * B) '' I)
+
+/-- Three candidate values from the square and the two lines. -/
+def sharp (I : Set ℝ) : ℝ :=
+  max (Real.sqrt 2 - 1) (max (2 * sInf I) (2 * (1 - sSup I)))
+
+variable {I : Set ℝ}
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+def demand (a b c d : E) : ℝ := ‖a - c‖ + ‖b - d‖
+
+def wire (I : Set ℝ) (a b c d : E) : ℝ :=
+  cost I (‖a - b‖ + ‖c - d‖) (‖b - c‖ + ‖d - a‖)
+
+def peak (a b c d g : E) : ℝ :=
+  max (max ⟪a,g⟫ ⟪b,g⟫) (max ⟪c,g⟫ ⟪d,g⟫)
+
+variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+
+/-- Normalization in which a line segment has width equal to its length. -/
+def width (a b c d : E) : ℝ :=
+  Real.sqrt (2*π) * ∫ g, peak a b c d g ∂stdGaussian E
+
+/-- A planar maximizer with a point in both demand segments. -/
+def realizes (I : Set ℝ) (r : ℝ) : Prop :=
+  ∃ a b c d : EuclideanSpace ℝ (Fin 2), 0 < width a b c d ∧
+    (0 : EuclideanSpace ℝ (Fin 2)) ∈ segment ℝ a c ∩ segment ℝ b d ∧
+    (demand a b c d - wire I a b c d) / width a b c d = r
+
+theorem width_lower (a b c d : E) :
+    (‖(a-c)-(b-d)‖ + ‖(a-c)+(b-d)‖)/2 ≤ width a b c d := by
+  sorry
+
+theorem width_symmetric (a b : E) :
+    width a b (-a) (-b) = ‖a-b‖ + ‖a+b‖ := by
+  sorry
+
+/-- All dimensions give the same upper bound. Equality already occurs in the plane. -/
+theorem sharp_geometry (hne : I.Nonempty) (hI : I ⊆ Icc (0:ℝ) 1) :
+    realizes I (sharp I) ∧ ∀ a b c d : E, 0 < width a b c d →
+    (demand a b c d - wire I a b c d) / width a b c d ≤ sharp I := by
+  sorry
+
+theorem first_line (hne : I.Nonempty) (hI : I ⊆ Icc (0:ℝ) 1) :
+    realizes I (2 * sInf I) := by
+  sorry
+
+theorem second_line (hne : I.Nonempty) (hI : I ⊆ Icc (0:ℝ) 1) :
+    realizes I (2 * (1 - sSup I)) := by
+  sorry
+
+theorem square (hne : I.Nonempty) (hI : I ⊆ Icc (0:ℝ) 1) :
+    realizes I (Real.sqrt 2 - 1) := by
+  sorry
+
+theorem all_splits : sharp (Icc (0:ℝ) 1) = Real.sqrt 2 - 1 := by
+  sorry
+
+theorem fixed_split {p : ℝ} : sharp {p} = 2 * max p (1-p) := by
+  sorry
+
+end CycleComparison.Optimum
+
+namespace CycleComparison.Line
+
+/-- A periodic enumeration describes all vertices, including steps across the cut. -/
+structure Placed (m r : ℕ) (x : ℕ → ℝ) (a b c : ℝ) : Prop where
+  period : ∀ i, x (i+2*m) = x i
+  bounds : ∀ i, a ≤ x i ∧ x i ≤ b
+  low : ∃ i, i < 2*m ∧ x i = a
+  high : ∃ i, i < 2*m ∧ x i = b
+  steps : ∀ i j, i ≤ j → j ≤ i+r → |x j - x i| ≤ c
+  tight : ∃ i j, i ≤ j ∧ j ≤ i+r ∧ |x j - x i| = c
+
+def lineWidth (m : ℕ) (x : ℕ → ℝ) : ℝ :=
+  Real.sqrt (2*π) * ∫ g : ℝ, sSup ((fun i => g * x i) '' Iio (2*m)) ∂stdGaussian ℝ
+
+def distanceSum (m : ℕ) (x : ℕ → ℝ) : ℝ :=
+  ∑ i ∈ Finset.range m, |x i - x (i+m)|
+
+def depth (x : ℝ) : ℝ := min x (1-x)
+
+def value (m r l : ℕ) : ℝ :=
+  (m:ℝ) - ((m:ℝ) + r * (↑(l^2/2 : ℕ) : ℝ)) / l
+
+def allowed (m r l : ℕ) : Prop := 1 ≤ l ∧ r*(l-1) < m
+
+def crossing (m r k : ℕ) : Prop := 2*r*k^2 < m ∧ m ≤ 2*r*(k+1)^2
+
+def level (r l i : ℕ) : ℕ := min l ((i+r-1)/r)
+
+def stair (r l i : ℕ) : ℝ := (level r l i : ℝ)/l
+
+def folded (m r l i : ℕ) : ℝ :=
+  if i/m%2 = 0 then stair r l (i%m) else 1 - stair r l (i%m)
+
+/-- Any path from one endpoint to the other pays this much depth. -/
+theorem path_bound {c : ℝ} {r t : ℕ} (hc : 0 ≤ c) (k : ℕ) (x : ℕ → ℝ)
+    (hx : ∀ i, 0 ≤ x i ∧ x i ≤ 1) (h0 : x 0 = 0) (h1 : x t = 1)
+    (hl : ∀ i j, i ≤ j → j ≤ i+r → x j ≤ x i+c) :
+    r * ((k:ℝ) - k^2*c) ≤ ∑ i ∈ Finset.range t, depth (x i) := by
+  sorry
+
+variable {m r : ℕ}
+
+theorem find_crossing (hm : 0 < m) (hr : 0 < r) :
+    ∃ k, crossing m r k := by
+  sorry
+
+theorem grid_le {k l : ℕ} (h : crossing m r k) (hl : 0 < l) :
+    value m r l ≤ value m r (2*k+1) := by
+  sorry
+
+theorem folded_value {k : ℕ} (hr : 0 < r) (hl : allowed m r (2*k+1)) :
+    distanceSum m (folded m r (2*k+1)) - m*(1/(↑(2*k+1:ℕ):ℝ)) =
+      value m r (2*k+1) := by
+  sorry
+
+theorem width_eq_range {x : ℕ → ℝ} {a b c : ℝ} (h : Placed m r x a b c) :
+    lineWidth m x = b-a := by
+  sorry
+
+/-- The objective uses the actual largest step of the placement. -/
+theorem line_geometry (hm : 2 ≤ m) (hr : 0 < r) (hrm : r ≤ m) :
+    ∃ l ∈ Icc 1 ((m+r-1)/r), Odd l ∧
+      (∀ j ∈ Icc 1 ((m+r-1)/r), value m r j ≤ value m r l) ∧
+      (∀ (p : ℕ → ℝ) (u v C : ℝ), Placed m r p u v C → 0 < lineWidth m p →
+        (distanceSum m p - m*C)/lineWidth m p ≤ value m r l) ∧
+      ∃ (p : ℕ → ℝ) (u v C : ℝ), Placed m r p u v C ∧ 0 < lineWidth m p ∧
+        (∀ i, (u+v)/2 ∈ segment ℝ (p i) (p (i+m))) ∧
+        (distanceSum m p - m*C)/lineWidth m p = value m r l := by
+  sorry
+
+theorem line_error {k : ℕ} (hr : 0 < r) (h : crossing m r k) :
+    let l := 2*k+1
+    let z := Real.sqrt (2*(m:ℝ)*r)
+    let e := value m r l - (m-z)
+    0 ≤ e ∧ e ≤ (r:ℝ)/(2*l) ∧ e*z ≤ (r:ℝ)^2 := by
+  sorry
+
+theorem line_table :
+    (crossing 2 1 0 ∧ value 2 1 1 = 0) ∧
+    (crossing 4 1 1 ∧ value 4 1 3 = 4/3) ∧
+    (crossing 9 1 2 ∧ value 9 1 5 = 24/5) ∧
+    (crossing 10 1 2 ∧ value 10 1 5 = 28/5) ∧
+    (crossing 20 1 3 ∧ value 20 1 7 = 96/7) := by
+  sorry
+
+theorem line_rounded :
+    |value 2 1 1 - 0| < 1/20000 ∧
+    |value 4 1 3 - 13333/10000| < 1/20000 ∧
+    |value 9 1 5 - 48000/10000| < 1/20000 ∧
+    |value 10 1 5 - 56000/10000| < 1/20000 ∧
+    |value 20 1 7 - 137143/10000| < 1/20000 := by
+  sorry
+
+theorem eighteen :
+    let p := folded 9 1 5
+    (List.range 18).map (fun i => 5 * p i) =
+      [0,1,2,3,4,5,5,5,5,5,4,3,2,1,0,0,0,0] ∧
+    Placed 9 1 p 0 1 (1/5) ∧ 5 * distanceSum 9 p = 33 ∧
+    distanceSum 9 p - 9*(1/5) = 24/5 := by
+  sorry
+
+end CycleComparison.Line
+
+namespace CycleComparison.Polygon
+open CycleComparison.Line
+
+def coefficient (m r : ℕ) : ℝ :=
+  (1 - Real.sin (r*π/(2*m))) / Real.sin (π/(2*m))
+
+variable {m r : ℕ}
+
+theorem polygon_table :
+    |coefficient 2 1 - 4142/10000| < 1/20000 ∧
+    |coefficient 4 1 - 16131/10000| < 1/20000 ∧
+    |coefficient 9 1 - 47588/10000| < 1/20000 ∧
+    |coefficient 10 1 - 53925/10000| < 1/20000 ∧
+    |coefficient 20 1 - 117455/10000| < 1/20000 := by
+  sorry
+
+theorem polygon_bounds (hm : 2 ≤ m) (hr : r ≤ m) :
+    2*m/π - r ≤ coefficient m r ∧ coefficient m r ≤ 2*m/π + 1/5 := by
+  sorry
+
+theorem polygon_wins (hm : 2 ≤ m) (hr : r < m) (h8 : m ≤ 8*r)
+    {l : ℕ} (hl : allowed m r l) :
+    value m r l < coefficient m r := by
+  sorry
+
+theorem polygon_tie (hm : 2 ≤ m) :
+    coefficient m m = 0 ∧ value m m 1 = 0 ∧
+    ∀ l, allowed m m l → value m m l ≤ 0 := by
+  sorry
+
+theorem line_wins (hr : 0 < r) (h9 : 9*r ≤ m) :
+    allowed m r 5 ∧ coefficient m r < value m r 5 := by
+  sorry
+
+theorem first_line_advantage (hm : 2 ≤ m) :
+    (∃ l, allowed m 1 l ∧ coefficient m 1 < value m 1 l) ↔ 9 ≤ m := by
+  sorry
+
+theorem coefficient_ne_rat (hm : 4 ≤ m) (hr : r < m) (q : ℚ) :
+    coefficient m r ≠ (q:ℝ) := by
+  sorry
+
+theorem separation_increases {n : ℕ} (hr : 0 < r) (hm : 8*r ≤ m) (hn : m < n) :
+    value m r 5 - coefficient m r < value n r 5 - coefficient n r := by
+  sorry
+
+/-- Uniform threshold. Each strict comparison includes every admissible smaller
+cycle or every larger cycle, respectively. -/
+theorem threshold (hr : 0 < r) :
+    ∃! M : ℕ, 8*r < M ∧ M ≤ 9*r ∧
+      (∀ m, r < m → m < M → ∀ l, allowed m r l → value m r l < coefficient m r) ∧
+      (∀ m, M ≤ m → allowed m r 5 ∧ coefficient m r < value m r 5) := by
+  sorry
+
+end CycleComparison.Polygon
 end
