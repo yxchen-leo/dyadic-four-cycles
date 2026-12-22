@@ -25,7 +25,9 @@ The wire cost is the product of distance and the binary logarithm of the alphabe
 
 Section 3 allows different graphs in the same sum. For $N\ge200$, Corollary 3.2 gives $J>2^{N/4}$ at error $2^{-2N}$ for either target $2^{-N}Y$ or $Y/2$. Sign tables are included by moving their weight into one array. This gives the first row with $C=1$ and the second with $C=2$, both with $\delta=1/4$. The finite bound is a paper result. The Lean rate in Theorem 2.2(2) uses $C\ge6$ and the first row only.
 
-Theorem 4.1 optimizes the common bound on the cost of a term for a prescribed set of splits. Theorem 4.2 finds the best placement on a line for the corresponding cycle problem. These statements optimize lower bounds.
+Theorem 4.1 optimizes the common bound on the cost of a term for a prescribed set of splits. Theorem 4.2 finds the best placement on a line for the corresponding cycle problem. The [arc estimate](../lean/LinePath.lean) controls arbitrary real positions. Two adjacent affine bounds give an odd denominator, and a [reflected staircase](../lean/LineRealizer.lean) attains the resulting value.
+
+In Theorem 4.3 the staircase with denominator five is optimal in the range where the comparison can change. The difference between this line value and the polygon coefficient is strictly increasing there. An identity at a primitive root of unity would force an impossible sign after passing to a conjugate if the polygon coefficient were rational. These two facts give a [unique transition](../lean/PolygonThreshold.lean). This compares the leading coefficients, leaving the error terms and the graph bound in Section 3 separate.
 
 ## 4. Keep the widths fixed
 

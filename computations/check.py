@@ -1,7 +1,7 @@
 """Exact finite tests of the placements, the bit packing and the cut calculations."""
 from fractions import Fraction as F
 from itertools import product
-from math import factorial
+from math import factorial, isqrt
 
 
 def line_bound(m, r):
@@ -10,7 +10,7 @@ def line_bound(m, r):
 
 
 def line_search(m, r):
-    # The vertex argument in the paper reduces to these finite denominators.
+    # Sample a finite grid independently of the proof for real positions.
     # Rotations allow one occurrence of the minimum to be fixed at vertex 0.
     total = 0
     best = None
@@ -38,13 +38,17 @@ def line_search(m, r):
 
 def placement(m, r):
     for ell in range(1, (m + r - 1) // r + 1):
-        first = [0] * (m - r * (ell - 1))
-        first.extend(h for h in range(1, ell) for _ in range(r))
+        first = [min(ell, (i+r-1)//r) for i in range(m)]
         x = first + [ell - a for a in first]
         assert len(x) == 2 * m
         step = max(abs(a - x[i - j]) for i, a in enumerate(x) for j in range(1, r + 1))
         demand = sum(abs(a - x[i + m]) for i, a in enumerate(first))
         assert step == 1 and demand == ell * m - r * (ell**2 // 2)
+    k = isqrt((m-1) // (2*r))
+    assert 2*r*k*k < m <= 2*r*(k+1)**2
+    ell = 2*k+1
+    assert 1 <= ell <= (m+r-1)//r
+    assert line_bound(m, r) == m - F(m + r*(ell**2//2), ell)
     # Each edge of a given length meets that many of the m semicircle cuts.
     for h in range(1, r + 1):
         for i in range(2 * m):
@@ -111,12 +115,39 @@ def sin_partial(x, n):
     return sum((-1)**j * x**(2*j+1)/factorial(2*j+1) for j in range(n))
 
 
-def decimal_check():
+def pi_interval():
     # Machin's identity and alternating series, with rational endpoints.
     a, b = arctan_interval(5)
     c, d = arctan_interval(239)
     pi_low, pi_high = 16*a - 4*d, 16*b - 4*c
     assert 3 < pi_low < pi_high < 4
+    return pi_low, pi_high
+
+
+def transition(r):
+    """Check each integer in the transition range by rational enclosures."""
+    a, b = pi_interval()
+    first = None
+    for m in range(8*r, 9*r + 1):
+        lo, hi = a/(2*m), b/(2*m)
+        assert 0 < lo <= r*lo < r*hi < 1
+        # On [0,1] sine is increasing, and these alternating sums enclose it.
+        low = (1-sin_partial(r*hi, 9))/sin_partial(hi, 9)
+        high = (1-sin_partial(r*lo, 8))/sin_partial(lo, 8)
+        assert 0 < low < high
+        best = line_bound(m, r)
+        assert best == F(4*m-12*r, 5)
+        if high < best:
+            if first is None:
+                first = m
+        else:
+            assert first is None and best < low
+    assert first is not None and 8*r < first <= 9*r
+    return first
+
+
+def decimal_check():
+    pi_low, pi_high = pi_interval()
     # (m, optimal denominator, regular coefficient, line coefficient).
     rows = [(2, 1, '0.4142', '0'), (4, 3, '1.6131', '1.3333'),
             (9, 5, '4.7588', '4.8000'), (10, 5, '5.3925', '5.6000'),
@@ -130,7 +161,7 @@ def decimal_check():
         best = line_bound(m, 1)
         assert best == m - F(m + ell**2 // 2, ell)
         assert abs(best-F(line)) < half_unit
-    x = (0, 0, 0, 0, 0, 1, 2, 3, 4)
+    x = (0, 1, 2, 3, 4, 5, 5, 5, 5)
     full = x + tuple(5-a for a in x)
     assert sum(abs(a-b) for a, b in zip(x, full[9:])) == 33
     assert max(abs(a-full[i-1]) for i, a in enumerate(full)) == 1
@@ -173,6 +204,9 @@ if __name__ == "__main__":
             placement(m, r)
     assert line_bound(9, 1) == F(24, 5)
     decimal_check()
+    cutoffs = [transition(r) for r in range(1, 21)]
+    assert cutoffs[0] == 9
+    print("First strict line advantage for r = 1 to 20 (pairs)", *cutoffs)
     thresholds()
     for m in range(2, 22):
         for r in range(1, m):

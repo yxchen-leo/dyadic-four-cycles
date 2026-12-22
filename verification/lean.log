@@ -147,6 +147,17 @@ BUILD RealRounding
 BUILD RealCycle
 BUILD RealCycleBound
 BUILD CycleAudit
+BUILD TerminalWidth
+BUILD TerminalBound
+BUILD LinePath
+BUILD LineBound
+BUILD LineRealizer
+BUILD LineGeometry
+BUILD PolygonTable
+BUILD PolygonCompare
+BUILD PolygonSeparation
+BUILD PolygonThreshold
+BUILD PlacementExamples
 BUILD FourCycles
 BUILD Solution
 BUILD Audit
@@ -165,6 +176,33 @@ AXIOMS CycleComparison.Fixed.construct [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Fixed.optimal [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Fixed.packed [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Fixed.single [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.width_lower [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.width_symmetric [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.sharp_geometry [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.first_line [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.second_line [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.square [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.all_splits [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.fixed_split [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.path_bound [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.find_crossing [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.grid_le [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.folded_value [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.width_eq_range [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.line_geometry [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.line_error [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.line_table [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.line_rounded [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.eighteen [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.polygon_table [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.polygon_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.polygon_wins [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.polygon_tie [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.line_wins [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.first_line_advantage [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.coefficient_ne_rat [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.separation_increases [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.threshold [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.digit_eq [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.pad_signs [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.sign_eval [Classical.choice, Quot.sound, propext]
@@ -235,9 +273,25 @@ AXIOMS CycleComparison.Diamond.scale_six [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Diamond.Round.floor_aux [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Diamond.Round.bounds [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Diamond.Round.prod_bound [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.normal_abs [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.projection [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.sharp_pos [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.cost_bound [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Optimum.ratio_le [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.depth_sum [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.cost_line [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.crossing.allowed_odd [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.line_le [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.opposite [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.admissible [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.stair_cost [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.concurrent [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.line_optimum [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.allowed_iff [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Line.original_le [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 15 statements and checked 85 theorem dependencies.
+Lake.Check matched 42 statements and checked 128 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 141 fresh builds, 85 axiom reports, 15 statement comparisons and kernel replay.
+PASS 152 fresh builds, 128 axiom reports, 42 statement comparisons and kernel replay.

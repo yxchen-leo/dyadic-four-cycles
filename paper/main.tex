@@ -4,7 +4,7 @@
   pdfsubject={Tensor networks and algebraic complexity},pdfkeywords={arithmetic tensor geometry, tensor networks, modular approximation, Gaussian width}}
 \title[Four-cycle obstructions and coefficient size]{Four-cycle obstructions, edge widths\\ and the size of local coefficients}
 \author{Chen Yanxi}
-\date{December 20, 2026\quad Version 1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{December 22, 2026\quad Version 1.2.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
 \subjclass[2020]{Primary 15A69. Secondary 68Q17, 52A40}
 \keywords{arithmetic tensor geometry, tensor networks, modular approximation, Gaussian width}
 \begin{document}
@@ -19,7 +19,10 @@ with unrestricted real entries. At error $2^{-2N}$, a single term
 suffices for balanced widths if the entries can be large enough.
 With entries bounded by one, we prove a lower bound of
 $2^{(\sqrt2-1)N-O(\log N)}$ terms at this error, even if the split
-varies by term.
+varies by term. For $2m$ sites with allowed circular steps up
+to $r$, we determine the best line placement. Its leading coefficient
+first exceeds that of the regular polygon at an integer $m=M_r$
+with $8r<M_r\le9r$, and remains larger thereafter.
 \end{abstract}
 \maketitle
 
@@ -32,7 +35,7 @@ varies by term.
 
 \filbreak
 \subsection*{Materials and acknowledgments}
-The \href{https://github.com/yxchen-leo/dyadic-four-cycles/tree/v1.1.0}{companion repository} contains the manuscript sources,
+The \href{https://github.com/yxchen-leo/dyadic-four-cycles/tree/v1.2.0}{companion repository} contains the manuscript sources,
 Lean development, reproducible checks and a statement of their scope.
 We thank the authors of the two public formal developments for making
 their definitions and proofs available. OpenAI Codex assisted with

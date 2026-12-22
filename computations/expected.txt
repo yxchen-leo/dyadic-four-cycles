@@ -1,3 +1,4 @@
+First strict line advantage for r = 1 to 20 (pairs) 9 18 26 35 44 52 61 69 78 87 95 104 112 121 130 138 147 155 164 173
 Five placement rows enclosed by rationals, N=200 and N=24 checks passed
 Fixed step cycles checked for every proper divisor through 42 vertices
 Normalized line configurations tested 5261 for 2 <= m <= 5

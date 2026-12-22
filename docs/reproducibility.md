@@ -1,4 +1,4 @@
-# Reproducing version 1.1.0
+# Reproducing version 1.2.0
 
 Use a clean checkout, Git and Python 3.10 or later with assertions enabled. The Python programs need only the standard library. Choose a short path on Windows and allow disk space for the Mathlib cache, the project build and two separate proof exports.
 
@@ -14,7 +14,7 @@ cd ..
 python -B scripts/check_lean.py
 ~~~
 
-The last command rebuilds the 141 modules in temporary storage including the 119 under [upstream](../lean/upstream). It checks all 85 axiom reports against the allowed set of propext, Classical.choice and Quot.sound. It exports the question and proof separately, compares 15 declarations using Lake.Check and replays the exported solution using leanchecker. [CheckTypes.lean](../scripts/CheckTypes.lean) runs outside the proof project. See [the theorem map](theorem-map.md) for the scope.
+The last command rebuilds the 152 modules in temporary storage including the 119 under [upstream](../lean/upstream). It checks all 128 axiom reports against the allowed set of propext, Classical.choice and Quot.sound. It exports the question and proof separately, compares 42 declarations using Lake.Check and replays the exported solution using leanchecker. [CheckTypes.lean](../scripts/CheckTypes.lean) runs outside the proof project. See [the theorem map](theorem-map.md) for the scope.
 
 Use `--mathlib PATH` to select an existing cached checkout at the pinned revision with its own dependency builds, and `--temp-dir PATH` to select the parent of the fresh build. Linux users with bubblewrap and working unprivileged namespaces can add `--lake-comparator` for the additional Lake comparison. The [workflow](../.github/workflows/verify.yml) checks namespace availability before selecting this option.
 

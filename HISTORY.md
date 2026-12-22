@@ -1,5 +1,13 @@
 # Version history
 
+## Repository release v1.2.0 · 22 December 2026
+
+The [four-terminal optimum](lean/TerminalBound.lean) and [best line placement](lean/LineGeometry.lean) now have Lean proofs. A path estimate gives an explicit odd maximizing denominator for the line, an attaining placement and a quantitative error bound.
+
+A new [threshold theorem](lean/PolygonThreshold.lean) shows where a line first improves on the regular polygon for each step bound. At unit step the first improvement occurs at eighteen sites. The exact example and all ten decimal entries are checked.
+
+The independent comparison grows from 15 to 42 declarations. The audit now covers 128 declarations. See the [theorem map](docs/theorem-map.md) for the limits of the formalization.
+
 ## Repository release v1.1.0 · 20 December 2026
 
 The new [exact proof](lean/FixedExact.lean) obtains the minimum in Theorem 5.2 from a determinant and two cuts and constructs the matching sum. The [positive-error construction](lean/FixedPacking.lean) works for every positive precision and every prefix length. The positive-error lower bound still uses the written proof.

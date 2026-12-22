@@ -2,11 +2,11 @@
 
 [Manuscript](../output/pdf/FourCycles.pdf) · [Lean project](../lean/README.md) · [Machine-readable map](../formalization.yaml)
 
-Theorem 1.1 and all three parts of Theorem 2.2 have Lean proofs. For Theorem 5.2 Lean proves the exact minimum for unrestricted real entries, its attainment with binary arrays and one half per term, and the positive-error construction for every positive precision. It also proves the dyadic lower bound from the existing OpenAI obstruction.
+Lean proves Theorem 1.1, all three parts of Theorem 2.2 and the three placement theorems in Section 4. For Theorem 5.2 it proves the exact minimum with unrestricted real entries, attainment by binary arrays weighted by one half, and the construction at every positive integer precision. The dyadic lower bound uses the existing OpenAI obstruction.
 
 ## Independently stated results
 
-[Challenge.lean](../lean/Challenge.lean) imports Mathlib only. [Solution.lean](../lean/Solution.lean) gives the proofs in a separate environment. The [configuration](../lean/comparator.json) compares the types and referenced definitions of these 15 results.
+[Challenge.lean](../lean/Challenge.lean) imports Mathlib only. [Solution.lean](../lean/Solution.lean) gives the proofs in a separate environment. The [configuration](../lean/comparator.json) compares the types and referenced definitions of these 42 results.
 
 | Statement or proof step | Lean module | Declaration |
 | --- | --- | --- |
@@ -25,10 +25,37 @@ Theorem 1.1 and all three parts of Theorem 2.2 have Lean proofs. For Theorem 5.2
 | Theorem 5.2, exact case. Minimum number of terms with unrestricted real coefficients | [FixedExact](../lean/FixedExact.lean) | `CycleComparison.Fixed.optimal` |
 | Theorem 5.2(2). Construction for every prefix length and positive precision | [FixedPacking](../lean/FixedPacking.lean) | `CycleComparison.Fixed.packed` |
 | Theorem 5.2(2). One term at the full exponent budget | [FixedPacking](../lean/FixedPacking.lean) | `CycleComparison.Fixed.single` |
+| Theorem 4.1. The two diagonal vectors give a lower bound for twice the Gaussian width | [TerminalWidth](../lean/TerminalWidth.lean) | `CycleComparison.Optimum.width_lower` |
+| Theorem 4.1. Exact width of the placement a, b, −a, −b | [TerminalWidth](../lean/TerminalWidth.lean) | `CycleComparison.Optimum.width_symmetric` |
+| Theorem 4.1. A common upper bound in all finite dimensions and a maximizing planar placement with intersecting demand segments | [TerminalBound](../lean/TerminalBound.lean) | `CycleComparison.Optimum.sharp_geometry` |
+| Theorem 4.1. The first collinear placement realizes twice the infimum of the split proportions | [TerminalBound](../lean/TerminalBound.lean) | `CycleComparison.Optimum.first_line` |
+| Theorem 4.1. The other collinear placement realizes twice the distance from the supremum to one | [TerminalBound](../lean/TerminalBound.lean) | `CycleComparison.Optimum.second_line` |
+| Theorem 4.1. The square realizes the square root of two minus one for every nonempty admissible set of splits | [TerminalBound](../lean/TerminalBound.lean) | `CycleComparison.Optimum.square` |
+| Theorem 4.1. The optimal constant when all splits are allowed | [PlacementExamples](../lean/PlacementExamples.lean) | `CycleComparison.Optimum.all_splits` |
+| Theorem 4.1. Twice the larger of the two complementary proportions for a single split | [PlacementExamples](../lean/PlacementExamples.lean) | `CycleComparison.Optimum.fixed_split` |
+| Theorem 4.2. On a path between endpoint values, the step constraint forces a lower bound on the total distance to the nearer endpoint | [LinePath](../lean/LinePath.lean) | `CycleComparison.Line.path_bound` |
+| Theorem 4.2. Existence of the integer selected by the two quadratic inequalities in (4.2) | [LineBound](../lean/LineBound.lean) | `CycleComparison.Line.find_crossing` |
+| Theorem 4.2. The selected odd denominator maximizes the formula against every positive integer denominator | [LineBound](../lean/LineBound.lean) | `CycleComparison.Line.grid_le` |
+| Theorem 4.2. Exact objective of the reflected staircase for each allowed odd denominator | [LineRealizer](../lean/LineRealizer.lean) | `CycleComparison.Line.folded_value` |
+| Theorem 4.2. The Gaussian width of any periodic line placement equals its range | [LineGeometry](../lean/LineGeometry.lean) | `CycleComparison.Line.width_eq_range` |
+| Theorem 4.2. The maximum over all nonconstant line placements with the actual largest step, attained with all demand intervals meeting at the midpoint | [LineGeometry](../lean/LineGeometry.lean) | `CycleComparison.Line.line_geometry` |
+| Theorem 4.2. Two explicit upper bounds and a zero lower bound for the error after subtracting the leading line asymptotic | [LineGeometry](../lean/LineGeometry.lean) | `CycleComparison.Line.line_error` |
+| Theorem 4.2. The five maximizing indices and exact values in the line column of Section 4.4 | [LineGeometry](../lean/LineGeometry.lean) | `CycleComparison.Line.line_table` |
+| Theorem 4.2. The line values differ from the displayed decimals by less than one half of a unit in the last place | [PlacementExamples](../lean/PlacementExamples.lean) | `CycleComparison.Line.line_rounded` |
+| Theorem 4.2. All eighteen positions, the largest step, the antipodal sum and the attained value 24/5 | [PlacementExamples](../lean/PlacementExamples.lean) | `CycleComparison.Line.eighteen` |
+| Theorem 4.3. Strict bounds for the rounding errors of the five polygon coefficients in Section 4.4 | [PolygonTable](../lean/PolygonTable.lean) | `CycleComparison.Polygon.polygon_table` |
+| Theorem 4.3. The uniform lower and upper bounds in (4.4) | [PolygonCompare](../lean/PolygonCompare.lean) | `CycleComparison.Polygon.polygon_bounds` |
+| Theorem 4.3. For r &lt; m ≤ 8r the regular polygon beats every allowed line value | [PolygonCompare](../lean/PolygonCompare.lean) | `CycleComparison.Polygon.polygon_wins` |
+| Theorem 4.3. At m = r both the polygon coefficient and the best line coefficient vanish | [PolygonCompare](../lean/PolygonCompare.lean) | `CycleComparison.Polygon.polygon_tie` |
+| Theorem 4.3. At m ≥ 9r the allowed denominator five gives a strict advantage over the polygon | [PolygonCompare](../lean/PolygonCompare.lean) | `CycleComparison.Polygon.line_wins` |
+| Theorem 4.3. For r = 1 a line beats the polygon exactly when there are at least eighteen vertices | [PolygonCompare](../lean/PolygonCompare.lean) | `CycleComparison.Polygon.first_line_advantage` |
+| Theorem 4.3. For m ≥ 4 and r &lt; m the polygon coefficient differs from every rational number | [PolygonSeparation](../lean/PolygonSeparation.lean) | `CycleComparison.Polygon.coefficient_ne_rat` |
+| Theorem 4.3. The advantage of denominator five over the polygon increases strictly for m ≥ 8r | [PolygonCompare](../lean/PolygonCompare.lean) | `CycleComparison.Polygon.separation_increases` |
+| Theorem 4.3. For each positive step bound a unique integer above 8r and at most 9r separates the two strict comparisons | [PolygonThreshold](../lean/PolygonThreshold.lean) | `CycleComparison.Polygon.threshold` |
 
 ## Further declarations
 
-The [audit](../lean/audit.json) also checks the axioms and replays the dependencies of the following 70 results. They have no separate specification in the comparison file.
+The [audit](../lean/audit.json) also checks the axioms and replays the dependencies of the following 86 results. They have no separate specification in the comparison file.
 
 | Statement or proof step | Lean module | Declaration |
 | --- | --- | --- |
@@ -102,6 +129,22 @@ The [audit](../lean/audit.json) also checks the axioms and replays the dependenc
 | Theorem 2.2(3). Rounding a nonnegative magnitude on the binary grid | [RealRounding](../lean/RealRounding.lean) | `CycleComparison.Diamond.Round.floor_aux` |
 | Theorem 2.2(3). Rounding toward zero controls magnitude and absolute error | [RealRounding](../lean/RealRounding.lean) | `CycleComparison.Diamond.Round.bounds` |
 | Theorem 2.2(3). Error of a product of four rounded factors | [RealRounding](../lean/RealRounding.lean) | `CycleComparison.Diamond.Round.prod_bound` |
+| Theorem 4.1. First absolute moment of a real standard Gaussian in the width normalization | [TerminalWidth](../lean/TerminalWidth.lean) | `CycleComparison.Optimum.normal_abs` |
+| Theorem 4.1. The expected absolute projection is proportional to the length of the projected vector | [TerminalWidth](../lean/TerminalWidth.lean) | `CycleComparison.Optimum.projection` |
+| Theorem 4.1. Positivity of the maximum of the three candidate constants | [TerminalBound](../lean/TerminalBound.lean) | `CycleComparison.Optimum.sharp_pos` |
+| Theorem 4.1. Scalar bound using the split endpoints, the diagonal norm inequality and the lower bound on width | [TerminalBound](../lean/TerminalBound.lean) | `CycleComparison.Optimum.cost_bound` |
+| Theorem 4.1. Upper bound for every placement of positive width in any finite dimension | [TerminalBound](../lean/TerminalBound.lean) | `CycleComparison.Optimum.ratio_le` |
+| Theorem 4.2. The sum of the two arc bounds controls the depth of a full period | [LinePath](../lean/LinePath.lean) | `CycleComparison.Line.depth_sum` |
+| Theorem 4.2. The affine family of upper bounds for the normalized objective in (4.3) | [LinePath](../lean/LinePath.lean) | `CycleComparison.Line.cost_line` |
+| Theorem 4.2. The odd denominator selected by (4.2) is in the permitted range | [LineBound](../lean/LineBound.lean) | `CycleComparison.Line.crossing.allowed_odd` |
+| Theorem 4.2. The two adjacent affine bounds control all normalized placements | [LineBound](../lean/LineBound.lean) | `CycleComparison.Line.line_le` |
+| Theorem 4.2. Antipodal values of the reflected staircase sum to one | [LineRealizer](../lean/LineRealizer.lean) | `CycleComparison.Line.opposite` |
+| Theorem 4.2. The reflected staircase satisfies the step constraints and attains its largest step | [LineRealizer](../lean/LineRealizer.lean) | `CycleComparison.Line.admissible` |
+| Theorem 4.2. Sum of the depths on the first half of the odd staircase | [LineRealizer](../lean/LineRealizer.lean) | `CycleComparison.Line.stair_cost` |
+| Theorem 4.2. Each antipodal interval of the staircase contains one half | [LineRealizer](../lean/LineRealizer.lean) | `CycleComparison.Line.concurrent` |
+| Theorem 4.2. Attainment and the optimal bound after normalizing the range | [LineRealizer](../lean/LineRealizer.lean) | `CycleComparison.Line.line_optimum` |
+| Theorem 4.2. Equivalence of the step count and the ceiling bound on the denominator | [LineGeometry](../lean/LineGeometry.lean) | `CycleComparison.Line.allowed_iff` |
+| Theorem 4.2. Passage from an arbitrary nonconstant range to the normalized upper bound | [LineGeometry](../lean/LineGeometry.lean) | `CycleComparison.Line.original_le` |
 
 ## Statements outside the comparison
 
@@ -111,7 +154,6 @@ The [audit](../lean/audit.json) also checks the axioms and replays the dependenc
 | Section 2, equations (2.1) to (2.3) and Lemma 2.1 | The paper uses the modular approximation theorem of OpenAI and the Frobenius norm. The formal proof of Theorem 2.2 uses the robust obstruction with an absolute sum as explained in Section 6. It does not prove this particular finite inequality or entropy estimate. |
 | Theorem 3.1 and its refinement by individual costs | The arbitrary graph, restricted output alphabet, individual costs and explicit entropy loss are treated on paper. Lean rounds real arrays on the four-cycle in the regime of Theorem 2.2(3). |
 | Section 3, equation (3.5) and Corollary 3.2 | The regular polygon bound, both square tests beginning at N = 200 and their numerical consequences use the finite estimate. The two tests specialize to different targets. Python checks the initial constants. |
-| Theorems 4.1 and 4.2 | Both placement optima, the fixed-r asymptotic, the five table rows and the 18-vertex example are on paper. The program encloses the decimal coefficients and checks constructions for finite ranges. |
 | Proposition 5.1 | The tradeoff when the graph may vary, including the consequence for the necessary coefficient bound, uses the finite estimate. |
 | Theorem 5.2(1) | The lower bound at positive error uses the finite spectral estimate. The Lean rank theorem is for zero error. |
 | Corollary 5.3 | The lower bound at positive error and the optimization of the prefix length for a prescribed height are on paper, including the balanced limit. |

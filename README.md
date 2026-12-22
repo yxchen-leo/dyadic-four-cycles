@@ -1,6 +1,6 @@
 # Four-cycle obstructions, edge widths and the size of local coefficients
 
-**Chen Yanxi** · Research paper and companion software · Version 1.1.0 · 16 pages · 20 December 2026
+**Chen Yanxi** · Research paper and companion software · Version 1.2.0 · 18 pages · 22 December 2026
 
 [Read the paper](output/pdf/FourCycles.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/dyadic-four-cycles/releases) · [BibTeX](citation.bib)
 
@@ -18,6 +18,14 @@ $$
 
 For instance, take $N$ even and $u=v=N/2$. At error $2^{-2N}$ one term is enough with a sufficiently large coefficient budget. At zero error at least $2^N$ terms are necessary.
 
+## When does a line beat a regular polygon?
+
+With $2m$ sites and circular steps up to $r$, compare the leading coefficients of the term bound. For $r=1$, a line first wins at **18 sites**. Its coefficient is $24/5$, compared with about $4.7588$ for the regular polygon.
+
+For every integer $r\ge1$, [Theorem 4.3](lean/PolygonThreshold.lean) gives a unique threshold $8r\lt M_r\le9r$. The polygon beats every line for $r\lt m\lt M_r$. From $M_r$ on, a line with six equally spaced levels already beats the polygon. Both coefficients are zero when $m=r\ge2$.
+
+The [line optimum](lean/LineGeometry.lean) covers all nonconstant placements, including repeated positions. The [four-site optimum](lean/TerminalBound.lean) allows any finite Euclidean dimension and any nonempty set of split proportions. The comparison fixes a common wire cost bound for each term.
+
 ## Which question is answered?
 
 The [MathOverflow question](https://mathoverflow.net/questions/519718) asks how two Diophantine arguments are related. Here we identify a common four-cycle obstruction. The equivalence in Theorem 1.1 is local to that problem. The wider comparison remains outside the paper.
@@ -26,11 +34,11 @@ The [two predicate definitions](docs/proof-outline.md) in the readable edition a
 
 ## Proof coverage
 
-Theorem 1.1 and all three parts of Theorem 2.2 have Lean proofs. For Theorem 5.2 Lean proves the exact minimum for unrestricted real entries, its attainment with binary arrays and one half per term, and the positive-error construction for every positive precision. It also proves the dyadic lower bound from the existing OpenAI obstruction.
+Lean proves Theorem 1.1, all three parts of Theorem 2.2 and the three placement theorems in Section 4. For Theorem 5.2 it proves the exact minimum with unrestricted real entries, attainment by binary arrays weighted by one half, and the construction at every positive integer precision. The dyadic lower bound uses the existing OpenAI obstruction.
 
-The finite spectral estimate, Lemma 2.1, Sections 3 and 4, Proposition 5.1, the positive-error lower bound in Theorem 5.2(1), Corollary 5.3 and Theorem 5.4 use paper proofs. The formal rate proof uses an asymptotic obstruction with a sum of absolute errors. The comparison concerns one crossing problem in the two developments.
+The finite spectral estimate, Lemma 2.1, Section 3, Proposition 5.1, the positive-error lower bound in Theorem 5.2(1), Corollary 5.3 and Theorem 5.4 use paper proofs. The formal rate argument uses an asymptotic obstruction with a sum of absolute errors. The placement results compare geometric coefficients. Applying them to term counts still requires the graph bound in Section 3.
 
-The [theorem map](docs/theorem-map.md) locates 15 independently stated comparisons and 70 additional declarations. See [the Lean project](lean/README.md), [finite tests](computations/README.md) and [verification record](verification/README.md).
+The [theorem map](docs/theorem-map.md) locates 42 independently stated comparisons and 86 additional declarations. See [the Lean project](lean/README.md), [finite tests](computations/README.md) and [verification record](verification/README.md).
 
 ## Reproduce the checks
 
