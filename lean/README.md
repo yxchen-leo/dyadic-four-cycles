@@ -17,7 +17,7 @@ cd ..
 python -B scripts/check_lean.py
 ~~~
 
-[Challenge](Challenge.lean) imports only Mathlib. Its 42 placeholders specify the comparison statements. The solution imports no part of that module and has no proof placeholders. [Audit](Audit.lean) prints the axiom dependencies of these results and 86 more. See the [configuration](comparator.json) and the full [module inventory](audit.json).
+[Challenge](Challenge.lean) imports only Mathlib. Its 49 placeholders specify the comparison statements. The solution imports no part of that module and has no proof placeholders. [Audit](Audit.lean) prints the axiom dependencies of these results and 112 more. See the [configuration](comparator.json) and the full [module inventory](audit.json).
 
 ## Reading the proofs
 
@@ -25,18 +25,20 @@ python -B scripts/check_lean.py
 * [CycleStatements](CycleStatements.lean) adapts five [definitions](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean#L11-L30). The other test is defined in [PatchCrossing](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/PatchCrossing.lean#L28-L81). [CycleEquivalence](CycleEquivalence.lean) and [CycleLower](CycleLower.lean) convert the two tests without assuming either obstruction.
 * [OpenAICrossing](OpenAICrossing.lean) supplies one obstruction and [CycleViaOpenAI](CycleViaOpenAI.lean) derives the other. [OpenAIRobust](OpenAIRobust.lean) supplies the input for [DiamondBound](DiamondBound.lean). [RealCycleBound](RealCycleBound.lean) extends the argument to bounded real arrays.
 * [FixedExact](FixedExact.lean) defines the fixed split independently and proves a minimum by flattening and constructing a sum. [FixedPacking](FixedPacking.lean) gives the approximate construction for each prefix length.
+  Both results cover external alphabet size $2^{u+v}$ and extend to $2^N$ for $N\ge2\min(u,v)$.
 * [TerminalWidth](TerminalWidth.lean) and [TerminalBound](TerminalBound.lean) prove the four-site bound, including three attaining placements.
 * [LinePath](LinePath.lean) prices a traversal of the unit interval. [LineBound](LineBound.lean) selects the odd denominator, [LineRealizer](LineRealizer.lean) constructs the staircase and [LineGeometry](LineGeometry.lean) removes the normalization.
 * [PolygonCompare](PolygonCompare.lean) bounds the two outer ranges and proves strict increase of the difference. [PolygonSeparation](PolygonSeparation.lean) rules out ties in the transition range, and [PolygonThreshold](PolygonThreshold.lean) proves existence and uniqueness of the threshold.
+* [PolygonChords](PolygonChords.lean) and [PolygonProjection](PolygonProjection.lean) derive the maximal chord and monotonicity along a half-turn. [PolygonWidth](PolygonWidth.lean) evaluates the Gaussian integral. [PolygonGeometry](PolygonGeometry.lean) identifies the normalized objective and proves the threshold for placements of positive width.
 * [PolygonTable](PolygonTable.lean) and [PlacementExamples](PlacementExamples.lean) verify the decimal table, the 18 positions and the two special cases of the first optimum.
 
 ## Local imports
 
-The following table lists the 33 modules outside the OpenAI sources. The other 119 are in [upstream/OAI](upstream/OAI). See the [inventory and port notes](../verification/upstream.json), [attributions](../NOTICE) and [notice for the five definitions](ALPOGE-NOTICE.txt).
+The following table lists the 37 modules outside the OpenAI sources. The other 119 are in [upstream/OAI](upstream/OAI). See the [inventory and port notes](../verification/upstream.json), [attributions](../NOTICE) and [notice for the five definitions](ALPOGE-NOTICE.txt).
 
 | Module | Direct imports |
 | --- | --- |
-| [Challenge](Challenge.lean) | `Mathlib.Algebra.BigOperators.Group.Finset.Basic`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Basic.Real.Basic`, `Mathlib.Basic.Sign.Basic`, `Mathlib.Data.Fintype.Basic`, `Mathlib.Data.Fintype.EquivFin`, `Mathlib.Data.Fintype.Prod`, `Mathlib.Data.ZMod.Basic`, `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`, `Mathlib.LinearAlgebra.Matrix.Rank`, `Mathlib.Order.Filter.AtTopBot.Defs`, `Mathlib.Analysis.Real.Sqrt`, `Mathlib.Data.Fintype.Pi`, `Mathlib.Probability.Distributions.Gaussian.Multivariate`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Analysis.Convex.Segment` |
+| [Challenge](Challenge.lean) | `Mathlib.Algebra.BigOperators.Group.Finset.Basic`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Basic.Real.Basic`, `Mathlib.Basic.Sign.Basic`, `Mathlib.Data.Fintype.Basic`, `Mathlib.Data.Fintype.EquivFin`, `Mathlib.Data.Fintype.Prod`, `Mathlib.Data.ZMod.Basic`, `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`, `Mathlib.LinearAlgebra.Matrix.Rank`, `Mathlib.Order.Filter.AtTopBot.Defs`, `Mathlib.Analysis.Real.Sqrt`, `Mathlib.Data.Fintype.Pi`, `Mathlib.Probability.Distributions.Gaussian.Multivariate`, `Mathlib.Analysis.InnerProductSpace.PiL2`, `Mathlib.Analysis.Convex.Segment`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex` |
 | [CycleNumerals](CycleNumerals.lean) | `Mathlib.Basic.Real.Basic` |
 | [FixedExact](FixedExact.lean) | `CycleNumerals`, `Mathlib.LinearAlgebra.Matrix.Rank`, `Mathlib.LinearAlgebra.Matrix.NonsingularInverse`, `Mathlib.Data.ZMod.Basic`, `Mathlib.Data.Fintype.EquivFin`, `Mathlib.Data.Fintype.Prod`, `Mathlib.Basic.Real.Basic`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.NormNum` |
 | [CycleStatements](CycleStatements.lean) | `CycleNumerals`, `OAI.NumberTheory.Transcendence.Tensor.Diagonal.PatchCrossing`, `Mathlib.Basic.Sign.Basic`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.Algebra.Order.BigOperators.Group.Finset`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Tactic.GCongr` |
@@ -66,6 +68,10 @@ The following table lists the 33 modules outside the OpenAI sources. The other 1
 | [PolygonSeparation](PolygonSeparation.lean) | `PolygonCompare`, `Mathlib.RingTheory.Polynomial.Cyclotomic.Eval` |
 | [PolygonThreshold](PolygonThreshold.lean) | `PolygonSeparation` |
 | [PlacementExamples](PlacementExamples.lean) | `LineGeometry`, `TerminalBound`, `PolygonCompare` |
-| [FourCycles](FourCycles.lean) | `CycleAudit`, `FixedPacking`, `PlacementExamples`, `PolygonThreshold` |
+| [PolygonChords](PolygonChords.lean) | `PolygonTable`, `TerminalWidth`, `Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex`, `Mathlib.Analysis.InnerProductSpace.PiL2` |
+| [PolygonProjection](PolygonProjection.lean) | `PolygonChords` |
+| [PolygonWidth](PolygonWidth.lean) | `PolygonProjection` |
+| [PolygonGeometry](PolygonGeometry.lean) | `PolygonWidth`, `PolygonThreshold`, `LineGeometry` |
+| [FourCycles](FourCycles.lean) | `CycleAudit`, `FixedPacking`, `PlacementExamples`, `PolygonGeometry` |
 | [Solution](Solution.lean) | `FourCycles` |
 | [Audit](Audit.lean) | `Solution` |

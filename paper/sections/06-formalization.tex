@@ -54,16 +54,19 @@ Theorem~\ref{th:lean}, part 2 & \texttt{dyadic\_rate}, \texttt{two\_fifths}\\
 Theorem~\ref{th:lean}, part 3 & \texttt{real\_rate}\\
 Theorem~\ref{th:euclid} & \texttt{Optimum.sharp\_geometry}\\
 Theorem~\ref{th:line} & \texttt{Line.line\_geometry}, \texttt{Line.line\_error}\\
-Theorem~\ref{th:threshold} & \texttt{Polygon.threshold}\\
+Regular polygon in \eqref{eq:poly} & \texttt{Polygon.width\_formula}, \texttt{Polygon.geometric\_eq}\\
+Theorem~\ref{th:threshold} & \texttt{Polygon.placement\_threshold}\\
 Theorem~\ref{th:price}, exact case & \texttt{Fixed.optimal}, \texttt{Fixed.construct}\\
 Theorem~\ref{th:price}(2) & \texttt{Fixed.packed}, \texttt{Fixed.single}\\
+Independent input length & \texttt{Fixed.wide\_optimal}, \texttt{Fixed.wide\_packed}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 For Theorem~\ref{th:price} the formal proof includes the determinant
-argument and the construction for every $P\ge1$. Its conclusion
-about positive error is an upper bound. The lower bound
+argument and the construction for every $P\ge1$. Both cover the
+alphabet of size $2^{u+v}$ and extend to size $2^N$ whenever
+$N\ge2\min(u,v)$. At positive error Lean verifies the upper bound. The lower bound
 \eqref{eq:trade}, Proposition~\ref{prop:free},
 Corollary~\ref{cor:matching} and Theorem~\ref{th:fixedgraph} are
 proved on paper. The same holds for the finite spectral and entropy
@@ -75,18 +78,21 @@ The formalization of Section~4 starts with the Gaussian width
 itself. It treats all finite dimensions in Theorem~\ref{th:euclid}
 and all nonconstant periodic line placements in Theorem~\ref{th:line}.
 The line proof includes attainment, the explicit remainder bound and
-the $18$-site example. For Theorem~\ref{th:threshold} the proof checks
-irrationality by a cyclotomic argument. It also verifies the rounding
-of both coefficient columns. These comparisons concern the leading
-coefficients once the graph bound is given.
+the $18$-site example. For the regular polygon the proof derives the
+projection identity, integrates it, and checks the maximum chord and
+the equality $(D-mc)/\Delta=P_{m,r}$. Theorem~\ref{th:threshold}
+then compares normalized objectives for the placements themselves.
+The proof includes the cyclotomic argument excluding ties and the
+rounding of both coefficient columns. These are comparisons of the
+leading coefficients in the graph bound.
 
 \head{Reproduction}
 The project uses Lean 4.35.0 and Mathlib at
 \href{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679}{\texttt{56a005855ea1}}.
 It includes 119 modules from \cite{ATG}, with compatibility changes
 in three files. The statement file imports only Mathlib. We compare
-42 declarations against these statements with \texttt{Lake.Check}
-and check 86 further declarations in the solution. Their axiom
+49 declarations against these statements with \texttt{Lake.Check}
+and check 112 further declarations in the solution. Their axiom
 dependencies are contained in \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 The verification scripts replay the exported solution and its

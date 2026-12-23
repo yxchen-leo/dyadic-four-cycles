@@ -158,6 +158,10 @@ BUILD PolygonCompare
 BUILD PolygonSeparation
 BUILD PolygonThreshold
 BUILD PlacementExamples
+BUILD PolygonChords
+BUILD PolygonProjection
+BUILD PolygonWidth
+BUILD PolygonGeometry
 BUILD FourCycles
 BUILD Solution
 BUILD Audit
@@ -203,6 +207,13 @@ AXIOMS CycleComparison.Polygon.first_line_advantage [Classical.choice, Quot.soun
 AXIOMS CycleComparison.Polygon.coefficient_ne_rat [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Polygon.separation_increases [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Polygon.threshold [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Fixed.wide_optimal [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Fixed.wide_packed [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.projection_variation [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.width_formula [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.normalized_objective [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.geometric_eq [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.placement_threshold [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.digit_eq [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.pad_signs [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.sign_eval [Classical.choice, Quot.sound, propext]
@@ -289,9 +300,35 @@ AXIOMS CycleComparison.Line.concurrent [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Line.line_optimum [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Line.allowed_iff [Classical.choice, Quot.sound, propext]
 AXIOMS CycleComparison.Line.original_le [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Fixed.general_cut [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Fixed.route_wide [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Fixed.wide_cut [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Fixed.wider_impossible [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Fixed.wide_pack_count [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.vertex_add [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.unit_vertex [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.vertex_view [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.angle_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.half_turn [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.opposite [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.periodic [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.half_angle [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.chord [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.wire_bound [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.opposite_demand [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.edge_turn [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.edge_opposite [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.edge_cone [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.descending [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.vertex_mod [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.maximizing [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.edge_sum [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.width_pos [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.six_levels [Classical.choice, Quot.sound, propext]
+AXIOMS CycleComparison.Polygon.six_line [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 42 statements and checked 128 theorem dependencies.
+Lake.Check matched 49 statements and checked 161 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 152 fresh builds, 128 axiom reports, 42 statement comparisons and kernel replay.
+PASS 156 fresh builds, 161 axiom reports, 49 statement comparisons and kernel replay.

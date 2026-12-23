@@ -1,5 +1,13 @@
 # Version history
 
+## Repository revision v1.3.0 · 24 December 2026
+
+The [fixed-width results](lean/FixedExact.lean) now distinguish the external alphabet of size $2^{u+v}$ from the more general size $2^N$ with $N\ge2\min(u,v)$. [Packing](lean/FixedPacking.lean) covers every positive integer precision in both regimes. The finite examples add 83,554 exact rational checks with independent input lengths.
+
+For the regular polygon, [Gaussian integration](lean/PolygonWidth.lean) gives the width from the edge projections. The [placement theorem](lean/PolygonGeometry.lean) compares the normalized geometric objectives, including a six-level line beyond the threshold. The application to finite term counts uses the paper proof of the graph estimate.
+
+The independent specification now lists 49 targets. The axiom audit covers 161 declarations. The quick check also verifies the digest of the regenerated source archive.
+
 ## Repository release v1.2.0 · 22 December 2026
 
 The [four-terminal optimum](lean/TerminalBound.lean) and [best line placement](lean/LineGeometry.lean) now have Lean proofs. A path estimate gives an explicit odd maximizing denominator for the line, an attaining placement and a quantitative error bound.

@@ -61,12 +61,13 @@ def prefix_and_suffix(part, d, f):
     return part >> (d - f), part % (1 << (d - f))
 
 
-def construction(n, u):
-    v = n - u
+def construction(n, u, v, precision=None):
+    assert min(n, u, v) >= 0 and 2 * min(u, v) <= n
     # Relabel cyclically so that the smaller width is v.
     u, v = max(u, v), min(u, v)
-    h, d = v, 2 * u
-    P = n + d
+    h, d = v, 2 * (n - v)
+    P = n + d if precision is None else precision
+    assert P >= 1
     alphabet = range(2**n)
     count = 0
     mask = 2**h - 1
@@ -214,7 +215,11 @@ if __name__ == "__main__":
                 fixed_graph(m, r)
     print("Five placement rows enclosed by rationals, N=200 and N=24 checks passed")
     print("Fixed step cycles checked for every proper divisor through 42 vertices")
-    count = sum(construction(n, u) for n in range(1, 4) for u in range(n + 1))
+    count = sum(construction(n, u, n - u) for n in range(1, 4) for u in range(n + 1))
     print(f"Normalized line configurations tested {line_count} for 2 <= m <= 5")
     print("Plateau constructions and cut counts checked through 42 vertices")
     print(f"Exact modular packing tests {count}, all splits and prefixes for N=1,2,3")
+    # Cover a singleton alphabet, both sides of u+v=N and unused capacity.
+    cases = [(0, 0, 1), (1, 0, 0), (2, 1, 2), (3, 1, 1), (3, 4, 1)]
+    independent = sum(construction(n, u, v, P) for n, u, v in cases for P in (1, 5))
+    print(f"Independent input lengths, exact rational tests {independent}, P=1 and P=5")

@@ -43,7 +43,14 @@
     "CycleComparison.Polygon.first_line_advantage",
     "CycleComparison.Polygon.coefficient_ne_rat",
     "CycleComparison.Polygon.separation_increases",
-    "CycleComparison.Polygon.threshold"
+    "CycleComparison.Polygon.threshold",
+    "CycleComparison.Fixed.wide_optimal",
+    "CycleComparison.Fixed.wide_packed",
+    "CycleComparison.Polygon.projection_variation",
+    "CycleComparison.Polygon.width_formula",
+    "CycleComparison.Polygon.normalized_objective",
+    "CycleComparison.Polygon.geometric_eq",
+    "CycleComparison.Polygon.placement_threshold"
   ],
   "definition_names": [],
   "permitted_axioms": [

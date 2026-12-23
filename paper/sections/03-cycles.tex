@@ -119,8 +119,23 @@ The exact version replaces $>$ by $\ge$ and drops $k$ and $R(t)$.
 \subsection{Regular polygons}
 For a concrete estimate in \eqref{eq:bound} we place the sites
 in order on the unit circle and put
-$s=\sin(\pi/(2m))$, $s_r=\sin(r\pi/(2m))$. Then $D=2m$,
-$c=2s_r$ and $\Delta=2ms$. Thus
+$s=\sin(\pi/(2m))$, $s_r=\sin(r\pi/(2m))$. Each opposite pair
+has distance two, so $D=2m$. A chord of step $j\le r\le m$ has
+length $2\sin(j\pi/(2m))$, increasing with $j$. Thus $c=2s_r$.
+
+To compute the Gaussian width, write $p_j$ for the vertices in cyclic
+order and $e_j=p_j-p_{j+1}$. For every vector $g$,
+\[
+ \max_j\langle p_j,g\rangle
+   =\tfrac12\sum_{j=0}^{m-1}|\langle e_j,g\rangle|.
+\]
+Indeed, the projection decreases from its maximum to its minimum
+on one boundary arc and increases on the other. The minimum is
+the negative of the maximum. The total variation is therefore four
+times the maximum, and opposite edges contribute equally.
+For standard Gaussian $g$ we have
+$\sqrt{2\pi}\,\mathbb E|\langle e_j,g\rangle|=2\|e_j\|$.
+Summing the $m$ lengths $2s$ gives $\Delta=2ms$. Thus
 \begin{equation}\label{eq:poly}
  \log J>\frac{1-s_r}{s}N-\frac{k}{s}-R(t).
 \end{equation}

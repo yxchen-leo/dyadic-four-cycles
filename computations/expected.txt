@@ -4,3 +4,4 @@ Fixed step cycles checked for every proper divisor through 42 vertices
 Normalized line configurations tested 5261 for 2 <= m <= 5
 Plateau constructions and cut counts checked through 42 vertices
 Exact modular packing tests 101728, all splits and prefixes for N=1,2,3
+Independent input lengths, exact rational tests 83554, P=1 and P=5

@@ -1,31 +1,27 @@
-PASS tectonic FourCycles.pdf (184924 bytes)
+PASS tectonic FourCycles.pdf (189279 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic FourCycles.pdf (184924 bytes)
+PASS tectonic FourCycles.pdf (189279 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP FourCycles-arXiv.zip 181 files SHA256 6b511cf9eb8f70a31f1749aa495c5d4ac1d89a9f2e90be1bfac38ee4cd9fd469
-PASS tectonic FourCycles.pdf (184924 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS separate paper-source.zip rebuild identical to the recorded PDF
-
-Layout check using Poppler
+ZIP FourCycles-arXiv.zip 185 files SHA256 0097f4a30486db981bb1d704d4770ff4cc27f549a85b54a2fe8f9becb0415554
+PASS manuscript and computations
 US Letter, 18 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  28.58  28.58  48.15  25.40
-02  28.58  28.40  27.52  32.28
-03  28.58  28.40  27.52  51.33
+02  28.58  28.40  27.52  34.40
+03  28.58  28.40  27.52  36.51
 04  28.58  28.40  27.52  42.16
 05  28.58  28.40  27.52  36.51
 06  28.58  28.40  27.52  50.09
 07  28.58  28.40  27.52  38.28
-08  28.58  28.22  27.52  32.28
-09  28.58  28.40  27.52  44.80
-10  28.58  28.40  27.52  53.97
-11  28.58  28.75  27.52  31.57
-12  28.75  28.40  27.52  67.20
-13  28.75  28.58  27.52  52.56
-14  28.58  28.40  27.52  34.92
-15  28.58  28.40  27.52  43.92
-16  28.75  28.40  27.52  37.04
-17  28.58  28.40  27.52  38.10
-18  28.93  28.40  27.52  138.82
+08  28.58  28.22  27.52  38.98
+09  28.58  28.40  27.52  39.33
+10  28.58  28.40  27.52  36.34
+11  28.58  28.40  27.52  37.92
+12  28.58  28.40  27.52  37.39
+13  28.75  28.58  27.52  32.28
+14  28.58  28.40  27.52  39.51
+15  28.58  28.40  27.52  32.28
+16  28.75  28.40  27.52  33.16
+17  28.58  28.40  27.52  32.46
+18  28.75  28.40  27.52  85.37
 All page margins passed, including the running heads and page numbers.

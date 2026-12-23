@@ -8,11 +8,10 @@ type: software
 authors:
 - family-names: Chen
   given-names: Yanxi
-version: 1.2.0
-date-released: '2026-12-22'
-abstract: Two formal crossing obstructions are equivalent after negating the crossing rule. At a fixed
-  split of the widths the minimum number of terms for exact representation of half the crossing tensor
-  modulo one is explicit. The paper compares this minimum with what is possible at positive error.
+version: 1.3.0
+date-released: '2026-12-24'
+abstract: >-
+  The dyadic four-cycle lower bound is equivalent to the negation of the crossing rule. With fixed opposite edge widths u and v and external alphabet size 2^(u+v), exact representation of half the crossing tensor modulo one takes exactly 2^(2 max(u,v)) terms. More generally, for alphabet size 2^N and N ≥ 2 min(u,v), the minimum is 2^(2(N−min(u,v))). A prefix construction trades local coefficient size for positive accuracy. We also derive the Gaussian width of the regular polygon and the unique transition to a better line placement.
 keywords:
 - arithmetic tensor geometry
 - tensor networks
@@ -28,5 +27,5 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 22 December 2026, version 1.2.0. All rights reserved.
-  url: https://github.com/yxchen-leo/dyadic-four-cycles/blob/v1.2.0/output/pdf/FourCycles.pdf
+  notes: Manuscript revised 24 December 2026, version 1.3.0. All rights reserved.
+  url: https://github.com/yxchen-leo/dyadic-four-cycles/blob/main/output/pdf/FourCycles.pdf

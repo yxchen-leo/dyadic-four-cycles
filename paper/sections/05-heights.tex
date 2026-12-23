@@ -42,7 +42,8 @@ product bound, and division by $12J$ gives the assertion about $b$.
 \subsection{A fixed split}
 If all terms use the same split, we can use a single matrix
 flattening for the whole sum. We fix $u,v\in\N$ with $u+v=N\ge1$
-in \eqref{eq:cycle} and take real local arrays. Write
+in \eqref{eq:cycle}. Each external alphabet has size $2^{u+v}$ and
+the real local arrays share the same internal dimensions. Write
 \[
  h=\min(u,v),\qquad d=2(N-h),\qquad R=2^d .
 \]
@@ -57,7 +58,7 @@ At positive error we can use fewer terms by increasing $b$.
 
 \begin{thm}\label{th:price}
 The minimum number of terms for exact equality to $Y/2$ modulo one is $R$,
-even with unrestricted real arrays. It is attainable with sign
+even with unrestricted real arrays. It is attainable with zero-one
 arrays and a single scalar $1/2$ per term. For \eqref{eq:fixed}
 the following quantitative bounds hold.
 \begin{enumerate}
@@ -148,6 +149,19 @@ proves \eqref{eq:fixed}, in fact for every $P\ge1$. At $f=0$ a
 single term suffices. At $f=d$ the suffixes are empty, so the
 representation is exact and each term has one scalar $1/2$.
 \end{proof}
+
+\head{Independent input length}
+Keep the internal widths $u,v$ fixed and let the external alphabet
+have size $2^N$ for any $N\ge2h$, where $h=\min(u,v)$. The exact
+minimum remains $2^d$ with $d=2(N-h)$. For every $P\ge1$ and
+$0\le f\le d$, the same construction gives error at most $2^{-P}$
+with $2^f$ terms and height exponent $P(2^{d-f}-1)$. Indeed the
+rank bound uses only the two edges of width $h$ and the external
+matrix order $2^{2N}$. The two paths require just $2h$ input bits.
+Any excess internal capacity can be padded by zeros. This also
+covers the one-letter alphabet when $N=h=0$. If $N=u+v$ then
+$d=2\max(u,v)$. We return to this last case for the positive-error
+lower bound and the following rate.
 
 We can now choose the prefix length for a prescribed budget $b$.
 

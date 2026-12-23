@@ -1,6 +1,6 @@
 # Four-cycle obstructions, edge widths and the size of local coefficients
 
-**Chen Yanxi** · Research paper and companion software · Version 1.2.0 · 18 pages · 22 December 2026
+**Chen Yanxi** · Research paper and companion software · Version 1.3.0 · 18 pages · 24 December 2026
 
 [Read the paper](output/pdf/FourCycles.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/dyadic-four-cycles/releases) · [BibTeX](citation.bib)
 
@@ -10,11 +10,13 @@ Theorem 1.1 identifies the dyadic lower bound with the **negation** of the cross
 
 Theorem 2.2 uses the existing modular obstruction. Fix an integer $C\ge6$ and a real number $0\le\delta\lt\sqrt2-1$. For all sufficiently large $N$, no sum of at most $2^{\delta N}$ dyadic terms can approximate the crossing tensor $Y$ scaled by $2^{-CN}$ to entrywise error at most $2^{-2CN}$ modulo one. Each term has opposite sides of equal width, with the two widths summing to $N$, local entries in $\lbrace -1,0,1\rbrace$, and a weight $2^{-h}$ for a nonnegative integer $h$.
 
-For a **fixed split** $u+v=N$, the exact minimum number of terms representing $Y/2$ modulo one is $2^{2\max(u,v)}$, even with unrestricted real coefficients. With $d=2\max(u,v)$, Theorem 5.2 gives an approximation at precision $2^{-P}$ using $2^f$ terms and entries of absolute value at most
+For a **fixed split** $u+v=N$, the external alphabet at each site has size $2^{u+v}$. The two pairs of opposite internal edges have widths $u$ and $v$. The exact minimum number of terms representing $Y/2$ modulo one is $2^{2\max(u,v)}$, even with unrestricted real coefficients. With $d=2\max(u,v)$, Theorem 5.2 gives an approximation at precision $2^{-P}$ using $2^f$ terms and entries of absolute value at most
 
 $$
 2^{P(2^{d-f}-1)} \qquad (0\le f\le d).
 $$
+
+Both results extend to an [independent external alphabet](lean/FixedExact.lean) of size $2^N$ when $N\ge2\min(u,v)$. Put $d=2(N-\min(u,v))$. The exact minimum is $2^d$, and the [same entry bound](lean/FixedPacking.lean) works for every integer $P\ge1$ and $0\le f\le d$. For $N>u+v$, the old count $2^{2\max(u,v)}$ is too small. The positive-error lower bound in Theorem 5.2(1) uses the original split $N=u+v$ and $P\ge N+d$.
 
 For instance, take $N$ even and $u=v=N/2$. At error $2^{-2N}$ one term is enough with a sufficiently large coefficient budget. At zero error at least $2^N$ terms are necessary.
 
@@ -23,6 +25,8 @@ For instance, take $N$ even and $u=v=N/2$. At error $2^{-2N}$ one term is enough
 With $2m$ sites and circular steps up to $r$, compare the leading coefficients of the term bound. For $r=1$, a line first wins at **18 sites**. Its coefficient is $24/5$, compared with about $4.7588$ for the regular polygon.
 
 For every integer $r\ge1$, [Theorem 4.3](lean/PolygonThreshold.lean) gives a unique threshold $8r\lt M_r\le9r$. The polygon beats every line for $r\lt m\lt M_r$. From $M_r$ on, a line with six equally spaced levels already beats the polygon. Both coefficients are zero when $m=r\ge2$.
+
+For $m\ge2$ the [projection identity and Gaussian integral](lean/PolygonWidth.lean) give width $2m\sin(\pi/(2m))$ for the regular unit $2m$-gon. Its largest chord of step at most $r\le m$ has length $2\sin(r\pi/(2m))$. The [geometric comparison](lean/PolygonGeometry.lean) proves that the normalized polygon objective equals the sine quotient and compares it with realized line placements. This threshold concerns the leading coefficient of the wire bound. The finite term-count estimate still uses the argument in Section 3.
 
 The [line optimum](lean/LineGeometry.lean) covers all nonconstant placements, including repeated positions. The [four-site optimum](lean/TerminalBound.lean) allows any finite Euclidean dimension and any nonempty set of split proportions. The comparison fixes a common wire cost bound for each term.
 
@@ -34,11 +38,11 @@ The [two predicate definitions](docs/proof-outline.md) in the readable edition a
 
 ## Proof coverage
 
-Lean proves Theorem 1.1, all three parts of Theorem 2.2 and the three placement theorems in Section 4. For Theorem 5.2 it proves the exact minimum with unrestricted real entries, attainment by binary arrays weighted by one half, and the construction at every positive integer precision. The dyadic lower bound uses the existing OpenAI obstruction.
+Lean proves Theorems 1.1 and 2.2, the regular polygon geometry in Section 3, and all three placement theorems in Section 4. Theorem 5.2 uses external alphabet size 2^(u+v). Its exact minimum and positive-error construction extend to 2^N with N ≥ 2 min(u,v), for every positive integer precision. The dyadic rate proof uses the existing OpenAI obstruction.
 
-The finite spectral estimate, Lemma 2.1, Section 3, Proposition 5.1, the positive-error lower bound in Theorem 5.2(1), Corollary 5.3 and Theorem 5.4 use paper proofs. The formal rate argument uses an asymptotic obstruction with a sum of absolute errors. The placement results compare geometric coefficients. Applying them to term counts still requires the graph bound in Section 3.
+The finite spectral estimate, Lemma 2.1, the graph estimates of Theorem 3.1 and Corollary 3.2, Proposition 5.1, Theorem 5.2(1) at positive error, Corollary 5.3 and Theorem 5.4 have paper proofs. The formal rate argument uses an asymptotic obstruction with a sum of absolute errors. The placement comparison uses the Gaussian width and realized maximal step cost. Applying the resulting coefficients to term counts requires the graph bound in Section 3.
 
-The [theorem map](docs/theorem-map.md) locates 42 independently stated comparisons and 86 additional declarations. See [the Lean project](lean/README.md), [finite tests](computations/README.md) and [verification record](verification/README.md).
+The [theorem map](docs/theorem-map.md) locates 49 independently stated comparisons and 112 additional declarations. See [the Lean project](lean/README.md), [finite tests](computations/README.md) and [verification record](verification/README.md).
 
 ## Reproduce the checks
 
@@ -54,6 +58,6 @@ This checks recorded digests, the source inventory, finite tests and the TeX arc
 
 The dyadic target follows the Alpöge, anonymous collaborator and Claude release as edited by Andrew V. Sutherland. The modular comparison results and the imported OAI development are due to OpenAI.
 
-This is an author release with extensive AI assistance. See [contributions and prior work](docs/contributions.md), [version history](HISTORY.md) and [Lean metadata](formalization.yaml). No independent peer review or priority determination is claimed.
+This is an author revision with extensive AI assistance. See [contributions and prior work](docs/contributions.md), [version history](HISTORY.md) and [Lean metadata](formalization.yaml). No independent peer review or priority determination is claimed.
 
 Use [CITATION.cff](CITATION.cff) or the [BibTeX entries](citation.bib). The original software is distributed under [Apache-2.0](LICENSE). The manuscript, TeX sources and PDF are [all rights reserved](paper/RIGHTS.md). See [NOTICE](NOTICE) for attribution and exclusions.

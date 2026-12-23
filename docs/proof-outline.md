@@ -31,8 +31,16 @@ In Theorem 4.3 the staircase with denominator five is optimal in the range where
 
 ## 4. Keep the widths fixed
 
+The external alphabet of the original split has size $2^{u+v}$. With independent input length $N$, put $h=\min(u,v)$ and assume $N\ge2h$. The two paths check $2h$ of the $N$ bits of one diagonal. The remaining comparison has $d=(N-2h)+N$ bits. Thus the exact minimum is $2^d$. For the original split this is $2^{2\max(u,v)}$.
+
 In [FixedExact](../lean/FixedExact.lean), the matrix of twice the sum across a cut is integral and congruent to the identity modulo two at zero error. Its determinant is odd. Two choices of cut give the exact lower bound. To attain it, send two blocks around the two paths joining opposite sites. An index enumerates every remaining pair of words.
 
 [FixedPacking](../lean/FixedPacking.lean) compares prefixes explicitly and uses each suffix to form local powers of $2^P$. At unequal suffix values the product is either integral or at most $2^{-P-1}$. At equal suffixes it is one half. This works for every positive integer $P$. For the positive-error **lower** bound the paper assumes $P\ge N+d$ and rounds entries to use the finite spectral estimate. Corollary 5.3 also assumes $P=O(N)$. Theorem 5.4 fixes the graph and edge alphabets for all terms so a single cut applies to the entire sum.
+
+## 5. Evaluate the regular polygon before comparing it with a line
+
+Take the regular unit polygon with $2m$ vertices and $m\ge2$. Along a half-turn starting at a maximizing vertex the projection decreases weakly. Opposite edges have opposite projections, so the support is half the sum of absolute projections of the first $m$ edges. Integrate against the standard Gaussian and multiply by $\sqrt{2\pi}$. This gives the sum of those edge lengths, $2m\sin(\pi/(2m))$. For $r\le m$ the maximal $r$-step chord is attained, and the opposite distances sum to $2m$. These identities give the [normalized objective](../lean/PolygonWidth.lean) and its [comparison with actual line placements](../lean/PolygonGeometry.lean).
+
+For $r>0$ and $r<m<M_r$ every positive-width line has a smaller normalized value. For $m\ge M_r$ a folded placement using all six values $j/5$ for $0\le j\le5$ gives a strictly larger value. The two coefficient formulas agree at $m=r\ge2$.
 
 See the [finite checks](../computations/README.md) for the selected examples and [theorem map](theorem-map.md) for the exact formal coverage.
