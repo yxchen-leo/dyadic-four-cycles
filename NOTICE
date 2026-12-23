@@ -1,5 +1,5 @@
 Four-cycle obstructions, edge widths and the size of local coefficients
-Lean sources of repository release v1.2.0
+Lean sources of repository revision v1.3.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -23,4 +23,4 @@ https://github.com/yxchen-leo/trace-tilting-inequality/tree/v1.1.0
 https://github.com/yxchen-leo/planar-cosine-sums/tree/v1.1.0
 
 Full source and development history
-https://github.com/yxchen-leo/dyadic-four-cycles/tree/7a13c52f09da8acfbf6f427a56468b2cb8e51256
+https://github.com/yxchen-leo/dyadic-four-cycles/tree/d6953eec4c058f915b07c3aec7b80609cb263ee0

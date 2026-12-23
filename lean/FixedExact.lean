@@ -128,11 +128,15 @@ lemma Exact.turn {t : Fin j → Term X U V} (h : Exact t) :
 lemma Attain.swap {n u v : ℕ} : Attain n u v j → Attain n v u j
   | ⟨_, h⟩ => ⟨_, h.turn⟩
 
-lemma one_cut (u v : ℕ) (h : Attain (u+v) u v j) : 2^(2*u) ≤ j := by
+lemma general_cut {n u v : ℕ} (hv : v ≤ n) (h : Attain n u v j) :
+    2^(2*(n-v)) ≤ j := by
   have hw := width_bound h.choose_spec
   apply Nat.le_of_mul_le_mul_right (c := 2^v * 2^v) _ (Nat.mul_pos (Nat.two_pow_pos v) (Nat.two_pow_pos v))
-  simpa only [Word, Fintype.card_fin, ← pow_add, two_mul, Nat.add_assoc, Nat.add_left_comm,
-    Nat.add_comm] using hw
+  rw [← pow_add,← pow_add,show 2*(n-v)+(v+v) = n+n by omega,pow_add (2:ℕ) n n,pow_add]
+  simpa only [Word,Fintype.card_fin] using hw
+
+lemma one_cut (u v : ℕ) (h : Attain (u+v) u v j) : 2^(2*u) ≤ j := by
+  simpa only [Nat.add_sub_cancel] using general_cut (Nat.le_add_left v u) h
 
 /-- Two opposite cuts, with the same split used by every summand. -/
 theorem required {u v : ℕ} (h : Attain (u+v) u v j) : 2^(2*max u v) ≤ j :=
@@ -183,14 +187,50 @@ lemma Bits.swap {n u v : ℕ} : Bits n u v j → Bits n v u j
       let g := he x k r
       ⟨g.2.1,g.2.2.1,g.2.2.2,g.1⟩⟩⟩
 
-lemma route_count {u v : ℕ} (hu : v ≤ u) : Bits (u+v) u v (2^(2*u)) := by
-  let e : Word (u+v) ≃ Word v × Word v × Word (u-v) :=
-    Fintype.equivOfCardEq (by simp [Word, ← pow_add, Nat.add_sub_of_le hu, Nat.add_comm])
-  let f : Fin (2^(2*u)) ≃ Word (u-v) × Word (u+v) :=
-    Fintype.equivOfCardEq (by simp [Word, ← pow_add, two_mul, Nat.add_left_comm (u-v) u v,
-      Nat.sub_add_cancel hu])
+lemma route_wide {n u v : ℕ} (hu : v ≤ u) (hn : 2*v ≤ n) :
+    Bits n u v (2^(2*(n-v))) := by
+  let e : Word n ≃ Word v × Word v × Word (n-2*v) :=
+    Fintype.equivOfCardEq (by
+      simp only [Word,Fintype.card_fin,Fintype.card_prod,← pow_add]
+      rw [show v+(v+(n-2*v))=n by omega])
+  let f : Fin (2^(2*(n-v))) ≃ Word (n-2*v) × Word n :=
+    Fintype.equivOfCardEq (by
+      simp only [Word,Fintype.card_fin,Fintype.card_prod,← pow_add]
+      rw [show n-2*v+n=2*(n-v) by omega])
   let ι : Word v ↪ Word u := Fin.castLEEmb (Nat.pow_le_pow_right (by decide) hu)
   exact ⟨_, solved_route e ι f, fun i => route_binary e ι (f i)⟩
+
+lemma route_count {u v : ℕ} (hu : v ≤ u) : Bits (u+v) u v (2^(2*u)) := by
+  simpa only [Nat.add_sub_cancel] using route_wide hu (show 2*v ≤ u+v by omega)
+
+lemma wide_cut {n u v : ℕ} (hn : min u v ≤ n) (h : Attain n u v j) :
+    2^(2*(n-min u v)) ≤ j := by
+  rcases le_total v u with h₁|h₂
+  · rw [min_eq_right h₁] at hn ⊢
+    exact general_cut hn h
+  · rw [min_eq_left h₂] at hn ⊢
+    exact general_cut hn h.swap
+
+/-- The external width need not equal the sum of the edge widths.
+Only the smaller width enters the exact optimum once two blocks fit. -/
+theorem wide_optimal (n u v : ℕ) (hn : 2 * min u v ≤ n) :
+    IsLeast {j | Attain n u v j} (2^(2*(n-min u v))) ∧
+    Bits n u v (2^(2*(n-min u v))) := by
+  have h : Bits n u v (2^(2*(n-min u v))) := by
+    rcases le_total v u with h₁|h₂
+    · rw [min_eq_right h₁] at hn ⊢
+      exact route_wide h₁ hn
+    · rw [min_eq_left h₂] at hn ⊢
+      exact (route_wide h₂ hn).swap
+  exact ⟨⟨⟨_,h.choose_spec.1⟩,fun _ hj => wide_cut (by omega) hj⟩,h⟩
+
+/-- The balanced-budget count is too small at every larger external width. -/
+theorem wider_impossible {n u v : ℕ} (hn : u+v < n) :
+    ¬ Attain n u v (2^(2*max u v)) := by
+  intro h
+  have hw := wide_cut (show min u v ≤ n by omega) h
+  exact (not_le_of_gt (Nat.pow_lt_pow_right (by decide : 1 < 2)
+    (show 2*max u v < 2*(n-min u v) by omega))) hw
 
 theorem construct (u v : ℕ) : Bits (u+v) u v (2^(2*max u v)) :=
   (le_total v u).elim

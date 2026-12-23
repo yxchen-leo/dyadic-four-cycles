@@ -2,13 +2,12 @@
 version: v0.4
 project:
   name: Four-cycle obstructions, edge widths and the size of local coefficients
-  description: We identify a local four-cycle obstruction common to two arguments and prove three asymptotic
-    bounds. At fixed widths u and v the minimum number of terms representing half the crossing tensor
-    modulo one is 2^(2 max(u,v)), even for real coefficients. For any positive integer precision we construct
-    an approximation for each allowed prefix length. We optimize the geometric coefficient for four sites
-    in arbitrary finite Euclidean dimension and on a line for even cycles. On 2m sites with integer step
-    bound r ≥ 1, the regular polygon beats every line for r < m < M, and six equally spaced levels on
-    a line beat the polygon for m ≥ M. The transition is unique and satisfies 8r < M ≤ 9r.
+  description: The dyadic four-cycle lower bound is equivalent to the negation of the crossing rule. With
+    fixed opposite edge widths u and v and external alphabet size 2^(u+v), exact representation of half
+    the crossing tensor modulo one takes exactly 2^(2 max(u,v)) terms. More generally, for alphabet size
+    2^N and N ≥ 2 min(u,v), the minimum is 2^(2(N−min(u,v))). A prefix construction trades local coefficient
+    size for positive accuracy. We also derive the Gaussian width of the regular polygon and the unique
+    transition to a better line placement.
   authors:
   - Chen Yanxi
   license: Apache-2.0
@@ -18,13 +17,13 @@ sources:
 - title: Four-cycle obstructions, edge widths and the size of local coefficients
   authors:
   - Chen Yanxi
-  id: https://github.com/yxchen-leo/dyadic-four-cycles/blob/7a13c52f09da8acfbf6f427a56468b2cb8e51256/output/pdf/FourCycles.pdf
+  id: https://github.com/yxchen-leo/dyadic-four-cycles/blob/d6953eec4c058f915b07c3aec7b80609cb263ee0/output/pdf/FourCycles.pdf
   type: paper
   relationship: formalizes
-  location: Theorems 1.1, 2.2, 4.1, 4.2, 4.3 and the exact case and part (2) of Theorem 5.2. Section 6
-    describes the dependencies and scope.
-  note: Author manuscript at a fixed revision. All rights reserved. The software snapshot contains only
-    the formalization and supporting documentation.
+  location: Theorems 1.1 and 2.2, the polygon evaluation preceding (3.5), Theorems 4.1–4.3, the exact minimum
+    and part (2) of Theorem 5.2, and the following extension to independent input lengths. Section 6 records
+    the formal scope.
+  note: Version 1.3.0, 24 December 2026. The paper is cited separately and carries its own copyright.
 - title: Arithmetic tensor geometry
   authors:
   - OpenAI
@@ -41,10 +40,6 @@ related_formalizations:
 - id: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/projects/11-abc-roth-subspace-class-groups/src/P/Framework/TensorValuations/DyadicCycleApproximation/DyadicFourCycleTable.lean
   relationship: adapts
   note: Five original target declarations with a smaller set of imports.
-- id: https://github.com/yxchen-leo/dyadic-four-cycles/tree/7a13c52f09da8acfbf6f427a56468b2cb8e51256
-  relationship: builds-on
-  note: This is the substantive Lean development of release v1.2.0. All proof modules, targets, configuration
-    and the dependency lock are unchanged.
 classification:
   arxiv:
   - math.CO
@@ -61,19 +56,20 @@ automation:
     - gpt-6.3-astra
     - GPT-6
     tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
-  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex
-    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and verification.
-    See https://github.com/yxchen-leo/dyadic-four-cycles/blob/7a13c52f09da8acfbf6f427a56468b2cb8e51256/docs/contributions.md.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex (GPT-6).
+    AI assistance was extensive in research, proof development, computation, writing and verification. See
+    https://github.com/yxchen-leo/dyadic-four-cycles/blob/d6953eec4c058f915b07c3aec7b80609cb263ee0/docs/contributions.md.
     OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification.
     Earlier credits refer to the corresponding editions. OpenAI Codex (gpt-6.3-astra) also assisted with
     the new placement proofs, the threshold theorem, the manuscript and verification in the 22 December
-    revision.
+    revision. In version 1.3.0 OpenAI Codex (gpt-6.3-astra) helped develop the additional proofs, revise
+    the paper and check the exported proof dependencies.
 status:
-  scope: Lean proves Theorem 1.1, all three parts of Theorem 2.2 and the three placement theorems in Section
-    4. For Theorem 5.2 it proves the exact minimum with unrestricted real entries, attainment by binary
-    arrays weighted by one half, and the construction at every positive integer precision. The dyadic
-    lower bound uses the existing OpenAI obstruction. The independent statement file is outside the proof
-    closure.
+  scope: Lean proves Theorems 1.1 and 2.2, the regular polygon geometry in Section 3, and all three placement
+    theorems in Section 4. Theorem 5.2 uses external alphabet size 2^(u+v). Its exact minimum and positive-error
+    construction extend to 2^N with N ≥ 2 min(u,v), for every positive integer precision. The dyadic rate
+    proof uses the existing OpenAI obstruction. Challenge contains 49 question placeholders. The proof closure
+    contains none.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -375,15 +371,66 @@ status:
     - propext
     - Quot.sound
     - Classical.choice
+  - declaration: CycleComparison.Fixed.wide_optimal
+    file: lean/FixedExact.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Fixed.wide_packed
+    file: lean/FixedPacking.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.projection_variation
+    file: lean/PolygonWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.width_formula
+    file: lean/PolygonWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.normalized_objective
+    file: lean/PolygonWidth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.geometric_eq
+    file: lean/PolygonGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: CycleComparison.Polygon.placement_threshold
+    file: lean/PolygonGeometry.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
 fidelity:
-  divergences: The finite spectral estimate, Lemma 2.1, Section 3, Proposition 5.1, the positive-error
-    lower bound in Theorem 5.2(1), Corollary 5.3 and Theorem 5.4 use paper proofs. The formal rate argument
-    uses an asymptotic obstruction with a sum of absolute errors. The placement results compare geometric
-    coefficients. Applying them to term counts still requires the graph bound in Section 3.
+  divergences: The finite spectral estimate, Lemma 2.1, the graph estimates of Theorem 3.1 and Corollary
+    3.2, Proposition 5.1, Theorem 5.2(1) at positive error, Corollary 5.3 and Theorem 5.4 have paper proofs.
+    The formal rate argument uses an asymptotic obstruction with a sum of absolute errors. The placement
+    comparison uses the Gaussian width and realized maximal step cost. Applying the resulting coefficients
+    to term counts requires the graph bound in Section 3.
 review:
   status: agent-reviewed
-  notes: Agent review of sources and local verification. Human peer review and originality have not been
-    established.
+  notes: Codex checked the correspondence of the selected statements to the paper and ran the local checks.
+    External mathematics and historical attributions are identified separately. No claim of independent
+    human review is made.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
@@ -434,19 +481,22 @@ alignment:
     lean: CycleComparison.Fixed.rank_half
     module: lean/FixedExact.lean
     status: proved
-  - source: Theorem 5.2, exact case. Attainment by binary arrays and a scalar of one half per term
+  - source: Theorem 5.2, exact case. Attainment by binary arrays and a scalar of one half per term for external
+      alphabet size 2^(u+v).
     lean: CycleComparison.Fixed.construct
     module: lean/FixedExact.lean
     status: proved
-  - source: Theorem 5.2, exact case. Minimum number of terms with unrestricted real coefficients
+  - source: Theorem 5.2, exact case. Minimum number of terms with unrestricted real coefficients for external
+      alphabet size 2^(u+v).
     lean: CycleComparison.Fixed.optimal
     module: lean/FixedExact.lean
     status: proved
-  - source: Theorem 5.2(2). Construction for every prefix length and positive precision
+  - source: Theorem 5.2(2). Construction for every prefix length and positive precision for external alphabet
+      size 2^(u+v).
     lean: CycleComparison.Fixed.packed
     module: lean/FixedPacking.lean
     status: proved
-  - source: Theorem 5.2(2). One term at the full exponent budget
+  - source: Theorem 5.2(2). One term at the full exponent budget for external alphabet size 2^(u+v).
     lean: CycleComparison.Fixed.single
     module: lean/FixedPacking.lean
     status: proved
@@ -521,13 +571,13 @@ alignment:
     lean: CycleComparison.Line.line_table
     module: lean/LineGeometry.lean
     status: proved
-  - source: Theorem 4.2. The line values differ from the displayed decimals by less than one half of a
-      unit in the last place
+  - source: Theorem 4.2. The line values differ from the displayed decimals by less than one half of a unit
+      in the last place
     lean: CycleComparison.Line.line_rounded
     module: lean/PlacementExamples.lean
     status: proved
-  - source: Theorem 4.2. All eighteen positions, the largest step, the antipodal sum and the attained
-      value 24/5
+  - source: Theorem 4.2. All eighteen positions, the largest step, the antipodal sum and the attained value
+      24/5
     lean: CycleComparison.Line.eighteen
     module: lean/PlacementExamples.lean
     status: proved
@@ -560,8 +610,7 @@ alignment:
     lean: CycleComparison.Polygon.coefficient_ne_rat
     module: lean/PolygonSeparation.lean
     status: proved
-  - source: Theorem 4.3. The advantage of denominator five over the polygon increases strictly for m ≥
-      8r
+  - source: Theorem 4.3. The advantage of denominator five over the polygon increases strictly for m ≥ 8r
     lean: CycleComparison.Polygon.separation_increases
     module: lean/PolygonCompare.lean
     status: proved
@@ -569,6 +618,40 @@ alignment:
       the two strict comparisons
     lean: CycleComparison.Polygon.threshold
     module: lean/PolygonThreshold.lean
+    status: proved
+  - source: Section 5. For external alphabet size 2^N and N ≥ 2 min(u,v), the exact minimum is 2^(2(N−min(u,v))).
+      A binary construction attains it.
+    lean: CycleComparison.Fixed.wide_optimal
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Section 5. With N ≥ 2 min(u,v), d = 2(N−min(u,v)), 0 ≤ f ≤ d and P ≥ 1, attain error at most
+      2^(−P) using 2^f terms and height exponent P(2^(d−f)−1).
+    lean: CycleComparison.Fixed.wide_packed
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Section 3. The support in any direction is half the absolute projection sum over m consecutive
+      edges.
+    lean: CycleComparison.Polygon.projection_variation
+    module: lean/PolygonWidth.lean
+    status: proved
+  - source: Section 3. The Gaussian width of the unit regular 2m-gon is 2m sin(π/(2m)) for m ≥ 2.
+    lean: CycleComparison.Polygon.width_formula
+    module: lean/PolygonWidth.lean
+    status: proved
+  - source: Sections 3 and 4. For m ≥ 2 and 0 ≤ r ≤ m the largest allowed chord is attained and the normalized
+      objective is the sine quotient.
+    lean: CycleComparison.Polygon.normalized_objective
+    module: lean/PolygonWidth.lean
+    status: proved
+  - source: Section 4. With the chord from vertex 0 to vertex r, the actual normalized polygon objective
+      equals the coefficient.
+    lean: CycleComparison.Polygon.geometric_eq
+    module: lean/PolygonGeometry.lean
+    status: proved
+  - source: Theorem 4.3. For positive r a unique 8r < M ≤ 9r separates domination of every nonconstant line
+      for r < m < M from strict improvement by a six-level line for m ≥ M.
+    lean: CycleComparison.Polygon.placement_threshold
+    module: lean/PolygonGeometry.lean
     status: proved
   - source: Theorem 1.1. Identity for the chosen digits
     lean: CycleComparison.digit_eq
@@ -863,8 +946,8 @@ alignment:
     lean: CycleComparison.Optimum.sharp_pos
     module: lean/TerminalBound.lean
     status: proved
-  - source: Theorem 4.1. Scalar bound using the split endpoints, the diagonal norm inequality and the
-      lower bound on width
+  - source: Theorem 4.1. Scalar bound using the split endpoints, the diagonal norm inequality and the lower
+      bound on width
     lean: CycleComparison.Optimum.cost_bound
     module: lean/TerminalBound.lean
     status: proved
@@ -917,24 +1000,130 @@ alignment:
     lean: CycleComparison.Line.original_le
     module: lean/LineGeometry.lean
     status: proved
+  - source: Section 5. The cut across the edges of width v gives a lower bound when v ≤ N.
+    lean: CycleComparison.Fixed.general_cut
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Section 5. Route two v-bit blocks for v ≤ u and 2v ≤ N.
+    lean: CycleComparison.Fixed.route_wide
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Section 5. The cut at the smaller width applies as soon as min(u,v) ≤ N.
+    lean: CycleComparison.Fixed.wide_cut
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Section 5. If N exceeds u+v, then 2^(2 max(u,v)) terms do not suffice at zero error.
+    lean: CycleComparison.Fixed.wider_impossible
+    module: lean/FixedExact.lean
+    status: proved
+  - source: Section 5. Prefix construction with v ≤ u, 2v ≤ N and any positive precision.
+    lean: CycleComparison.Fixed.wide_pack_count
+    module: lean/FixedPacking.lean
+    status: proved
+  - source: Section 3. Addition of vertex indices is multiplication on the unit circle.
+    lean: CycleComparison.Polygon.vertex_add
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. Each complex vertex has norm one.
+    lean: CycleComparison.Polygon.unit_vertex
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. Trigonometric coordinates of a vertex.
+    lean: CycleComparison.Polygon.vertex_view
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. The step angle lies strictly between zero and π for m ≥ 2.
+    lean: CycleComparison.Polygon.angle_bounds
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. A half-turn consists of m steps.
+    lean: CycleComparison.Polygon.half_turn
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. Antipodal vertices are negatives of one another.
+    lean: CycleComparison.Polygon.opposite
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. The vertices repeat after 2m steps.
+    lean: CycleComparison.Polygon.periodic
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. The chord half-angle lies in [0,π/2].
+    lean: CycleComparison.Polygon.half_angle
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. Chord length for a step of r ≤ m.
+    lean: CycleComparison.Polygon.chord
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. Every permitted edge satisfies the chord bound and some edge attains it.
+    lean: CycleComparison.Polygon.wire_bound
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. The sum of the m antipodal distances is 2m.
+    lean: CycleComparison.Polygon.opposite_demand
+    module: lean/PolygonChords.lean
+    status: proved
+  - source: Section 3. Shifting an edge rotates its vector.
+    lean: CycleComparison.Polygon.edge_turn
+    module: lean/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Opposite edges are negatives.
+    lean: CycleComparison.Polygon.edge_opposite
+    module: lean/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Sine-weighted expression for the intermediate edges of a half-turn.
+    lean: CycleComparison.Polygon.edge_cone
+    module: lean/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Projections decrease weakly on the half-turn starting at a maximizer.
+    lean: CycleComparison.Polygon.descending
+    module: lean/PolygonProjection.lean
+    status: proved
+  - source: Section 3. Reduction of a vertex index modulo 2m.
+    lean: CycleComparison.Polygon.vertex_mod
+    module: lean/PolygonWidth.lean
+    status: proved
+  - source: Section 3. A vertex attains the support in every direction.
+    lean: CycleComparison.Polygon.maximizing
+    module: lean/PolygonWidth.lean
+    status: proved
+  - source: Section 3. Integrated support in the stated normalization equals the sum of the lengths of the
+      first m edges.
+    lean: CycleComparison.Polygon.edge_sum
+    module: lean/PolygonWidth.lean
+    status: proved
+  - source: Section 3. Strict positivity of the Gaussian width.
+    lean: CycleComparison.Polygon.width_pos
+    module: lean/PolygonWidth.lean
+    status: proved
+  - source: Theorem 4.3. The folded placement attains precisely the six levels j/5 with 0 ≤ j ≤ 5 for m
+      > 8r and r > 0.
+    lean: CycleComparison.Polygon.six_levels
+    module: lean/PolygonGeometry.lean
+    status: proved
+  - source: Theorem 4.3. A positive-width line placement realizes the coefficient V₅ on those six levels.
+    lean: CycleComparison.Polygon.six_line
+    module: lean/PolygonGeometry.lean
+    status: proved
   - source: Section 1, relationship to MathOverflow 519718
     status: not-formalized
-    note: The two translations are formal proofs. The broader comparison of the Diophantine arguments
-      is a question about two theories, beyond this equivalence.
+    note: The two translations are formal proofs. The broader comparison of the Diophantine arguments is
+      a question about two theories, beyond this equivalence.
   - source: Section 2, equations (2.1) to (2.3) and Lemma 2.1
     status: not-formalized
     note: The paper uses the modular approximation theorem of OpenAI and the Frobenius norm. The formal
-      proof of Theorem 2.2 uses the robust obstruction with an absolute sum as explained in Section 6.
-      It does not prove this particular finite inequality or entropy estimate.
+      proof of Theorem 2.2 uses the robust obstruction with an absolute sum as explained in Section 6. It
+      does not prove this particular finite inequality or entropy estimate.
   - source: Theorem 3.1 and its refinement by individual costs
     status: not-formalized
-    note: The arbitrary graph, restricted output alphabet, individual costs and explicit entropy loss
-      are treated on paper. Lean rounds real arrays on the four-cycle in the regime of Theorem 2.2(3).
+    note: The arbitrary graph, restricted output alphabet, individual costs and explicit entropy loss are
+      treated on paper. Lean rounds real arrays on the four-cycle in the regime of Theorem 2.2(3).
   - source: Section 3, equation (3.5) and Corollary 3.2
     status: not-formalized
-    note: The regular polygon bound, both square tests beginning at N = 200 and their numerical consequences
-      use the finite estimate. The two tests specialize to different targets. Python checks the initial
-      constants.
+    note: The Gaussian width, largest allowed chord and normalized polygon objective are proved in Lean.
+      The finite term bound in (3.5) and both square tests at N ≥ 200 use the paper estimate. Python checks
+      the initial constants.
   - source: Proposition 5.1
     status: not-formalized
     note: The tradeoff when the graph may vary, including the consequence for the necessary coefficient
@@ -945,15 +1134,14 @@ alignment:
       for zero error.
   - source: Corollary 5.3
     status: not-formalized
-    note: The lower bound at positive error and the optimization of the prefix length for a prescribed
-      height are on paper, including the balanced limit.
+    note: The lower bound at positive error and the optimization of the prefix length for a prescribed height
+      are on paper, including the balanced limit.
   - source: Theorem 5.4
     status: not-formalized
     note: The exact cut bound, its attainment for the stated divisibility and parity, and both assertions
       at positive error concern a fixed power of a cycle. The Lean proofs in Section 5 are for the square
       with opposite sides of equal width.
 acknowledgements: The dyadic target follows the Alpöge, anonymous collaborator and Claude release as edited
-  by Andrew V. Sutherland. The modular comparison results and the imported OAI development are due to
-  OpenAI.
+  by Andrew V. Sutherland. The modular comparison results and the imported OAI development are due to OpenAI.
 repository:
   role: substantive-development

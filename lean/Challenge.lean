@@ -18,6 +18,7 @@ public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
 
 @[expose] public section
 /-!
@@ -27,6 +28,8 @@ second is the five definitions from the readable edition of the
 Alpöge–Anonymous–Claude project. Both retain the original quantifiers.
 See NOTICE and lean/ALPOGE-NOTICE.txt for attribution. The remaining
 definitions give the asymptotic rates and the fixed-split problems.
+The external width in the fixed split is u+v. The extensions take it as a
+separate parameter. The regular polygon is realized in the complex plane.
 No module from the solution is imported.
 -/
 
@@ -327,6 +330,17 @@ theorem single (u v P : ℕ) (hP : 0 < P) :
     Approx (u+v) u v 1 (P*(2^(2*max u v)-1)) P := by
   sorry
 
+/-- The external alphabet has size 2^n. Two blocks of length min u v fit. -/
+theorem wide_optimal (n u v : ℕ) (hn : 2 * min u v ≤ n) :
+    IsLeast {j | Attain n u v j} (2^(2*(n-min u v))) ∧
+    Bits n u v (2^(2*(n-min u v))) := by
+  sorry
+
+theorem wide_packed (N u v f P : ℕ) (hn : 2 * min u v ≤ N)
+    (hf : f ≤ 2*(N-min u v)) (hP : 0 < P) :
+    Approx N u v (2^f) (P * (2^(2*(N-min u v)-f)-1)) P := by
+  sorry
+
 end CycleComparison.Fixed
 
 end
@@ -557,6 +571,55 @@ theorem threshold (hr : 0 < r) :
     ∃! M : ℕ, 8*r < M ∧ M ≤ 9*r ∧
       (∀ m, r < m → m < M → ∀ l, allowed m r l → value m r l < coefficient m r) ∧
       (∀ m, M ≤ m → allowed m r 5 ∧ coefficient m r < value m r 5) := by
+  sorry
+
+/-- Angular step for the unit regular polygon on 2m vertices. -/
+def angle (m : ℕ) : ℝ := π / m
+
+def vertex (m j : ℕ) : ℂ := Complex.exp ((↑((j:ℝ) * angle m) : ℂ) * Complex.I)
+
+def edge (m i : ℕ) : ℂ := vertex m i - vertex m (i+1)
+
+def support (m : ℕ) (g : ℂ) : ℝ :=
+  sSup ((fun i => ⟪vertex m i,g⟫) '' Iio (2*m))
+
+def gaussianWidth (m : ℕ) : ℝ :=
+  Real.sqrt (2*π) * ∫ g, support m g ∂stdGaussian ℂ
+
+def geometricValue (m r : ℕ) : ℝ :=
+  ((∑ i ∈ Finset.range m, ‖vertex m i - vertex m (i+m)‖) -
+    m * ‖vertex m r - vertex m 0‖) / gaussianWidth m
+
+theorem projection_variation (hm : 2 ≤ m) (g : ℂ) :
+    support m g = (∑ j ∈ Finset.range m, |⟪edge m j,g⟫|) / 2 := by
+  sorry
+
+theorem width_formula (hm : 2 ≤ m) :
+    gaussianWidth m = 2 * m * Real.sin (π/(2*m)) := by
+  sorry
+
+theorem normalized_objective (hm : 2 ≤ m) (hr : r ≤ m) :
+    0 < gaussianWidth m ∧
+    (∀ i, vertex m (i+2*m) = vertex m i) ∧
+    ∃ c : ℝ, (∀ i j : ℕ, i ≤ j → j ≤ i+r → ‖vertex m j - vertex m i‖ ≤ c) ∧
+      (∃ i j : ℕ, i ≤ j ∧ j ≤ i+r ∧ ‖vertex m j - vertex m i‖ = c) ∧
+      ((∑ i ∈ Finset.range m, ‖vertex m i - vertex m (i+m)‖) - m*c) /
+        gaussianWidth m = coefficient m r := by
+  sorry
+
+theorem geometric_eq (hm : 2 ≤ m) (hr : r ≤ m) :
+    geometricValue m r = coefficient m r := by
+  sorry
+
+theorem placement_threshold (hr : 0 < r) :
+    ∃! M : ℕ, 8*r < M ∧ M ≤ 9*r ∧
+      (∀ m, r < m → m < M → ∀ (p : ℕ → ℝ) (a b c : ℝ),
+        Placed m r p a b c → 0 < lineWidth m p →
+          (distanceSum m p - m*c) / lineWidth m p < geometricValue m r) ∧
+      (∀ m, M ≤ m → ∃ p : ℕ → ℝ,
+        Placed m r p 0 1 (1/5) ∧ 0 < lineWidth m p ∧
+        Set.range p = (fun j : ℕ => (j:ℝ)/5) '' Set.Iic 5 ∧
+        geometricValue m r < (distanceSum m p - m*(1/5)) / lineWidth m p) := by
   sorry
 
 end CycleComparison.Polygon

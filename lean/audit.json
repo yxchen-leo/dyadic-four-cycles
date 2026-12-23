@@ -19,7 +19,8 @@
         "Mathlib.Data.Fintype.Pi",
         "Mathlib.Probability.Distributions.Gaussian.Multivariate",
         "Mathlib.Analysis.InnerProductSpace.PiL2",
-        "Mathlib.Analysis.Convex.Segment"
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex"
       ]
     },
     {
@@ -1261,12 +1262,41 @@
       ]
     },
     {
+      "module": "PolygonChords",
+      "imports": [
+        "PolygonTable",
+        "TerminalWidth",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "module": "PolygonProjection",
+      "imports": [
+        "PolygonChords"
+      ]
+    },
+    {
+      "module": "PolygonWidth",
+      "imports": [
+        "PolygonProjection"
+      ]
+    },
+    {
+      "module": "PolygonGeometry",
+      "imports": [
+        "PolygonWidth",
+        "PolygonThreshold",
+        "LineGeometry"
+      ]
+    },
+    {
       "module": "FourCycles",
       "imports": [
         "CycleAudit",
         "FixedPacking",
         "PlacementExamples",
-        "PolygonThreshold"
+        "PolygonGeometry"
       ]
     },
     {
@@ -1368,6 +1398,32 @@
     "CycleComparison.Line.concurrent",
     "CycleComparison.Line.line_optimum",
     "CycleComparison.Line.allowed_iff",
-    "CycleComparison.Line.original_le"
+    "CycleComparison.Line.original_le",
+    "CycleComparison.Fixed.general_cut",
+    "CycleComparison.Fixed.route_wide",
+    "CycleComparison.Fixed.wide_cut",
+    "CycleComparison.Fixed.wider_impossible",
+    "CycleComparison.Fixed.wide_pack_count",
+    "CycleComparison.Polygon.vertex_add",
+    "CycleComparison.Polygon.unit_vertex",
+    "CycleComparison.Polygon.vertex_view",
+    "CycleComparison.Polygon.angle_bounds",
+    "CycleComparison.Polygon.half_turn",
+    "CycleComparison.Polygon.opposite",
+    "CycleComparison.Polygon.periodic",
+    "CycleComparison.Polygon.half_angle",
+    "CycleComparison.Polygon.chord",
+    "CycleComparison.Polygon.wire_bound",
+    "CycleComparison.Polygon.opposite_demand",
+    "CycleComparison.Polygon.edge_turn",
+    "CycleComparison.Polygon.edge_opposite",
+    "CycleComparison.Polygon.edge_cone",
+    "CycleComparison.Polygon.descending",
+    "CycleComparison.Polygon.vertex_mod",
+    "CycleComparison.Polygon.maximizing",
+    "CycleComparison.Polygon.edge_sum",
+    "CycleComparison.Polygon.width_pos",
+    "CycleComparison.Polygon.six_levels",
+    "CycleComparison.Polygon.six_line"
   ]
 }

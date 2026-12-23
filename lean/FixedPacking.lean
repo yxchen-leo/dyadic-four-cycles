@@ -140,18 +140,18 @@ lemma pack_error [Fintype A] [Fintype B] {P : ℕ} (hP : 0 < P)
   · have hm : ¬(x = z ∧ y = w) := by grind
     exact ⟨0, by simp [hm, show (0:ℝ) ≤ (2^P)⁻¹ by positivity]⟩
 
-lemma packed_count {u v f P : ℕ} (hu : v ≤ u) (hf : f ≤ 2*u) (hP : 0 < P) :
-    Approx (u+v) u v (2^f) (P * (2^(2*u-f)-1)) P := by
-  let a := min (u-v) f
+lemma wide_pack_count {N u v f P : ℕ} (hu : v ≤ u) (hn : 2*v ≤ N) (hf : f ≤ 2*(N-v)) (hP : 0 < P) :
+    Approx N u v (2^f) (P * (2^(2*(N-v)-f)-1)) P := by
+  let a := min (N-2*v) f
   let c := f-a
-  let r := u-v-a
-  let s := u+v-c
-  have lengths : (v + (v + (a+r)) = u+v) ∧ (c+s = u+v) ∧
-      (a+c = f) ∧ (r+s = 2*u-f) := by omega
-  let e : Word (u+v) ≃ Word v × Word v × Word a × Word r :=
+  let r := N-2*v-a
+  let s := N-c
+  have lengths : (v + (v + (a+r)) = N) ∧ (c+s = N) ∧
+      (a+c = f) ∧ (r+s = 2*(N-v)-f) := by omega
+  let e : Word N ≃ Word v × Word v × Word a × Word r :=
     Fintype.equivOfCardEq (by simp only [Word, Fintype.card_fin, Fintype.card_prod,
       ← pow_add, lengths.1])
-  let g : Word (u+v) ≃ Word c × Word s :=
+  let g : Word N ≃ Word c × Word s :=
     Fintype.equivOfCardEq (by simp only [Word, Fintype.card_fin, Fintype.card_prod,
       ← pow_add, lengths.2.1])
   let l : Fin (2^f) ≃ Word a × Word c :=
@@ -160,6 +160,21 @@ lemma packed_count {u v f P : ℕ} (hu : v ≤ u) (hf : f ≤ 2*u) (hP : 0 < P) 
   let ι : Word v ↪ Word u := Fin.castLEEmb (Nat.pow_le_pow_right (by decide) hu)
   exact ⟨_, (fun i => by simpa only [← pow_add, lengths.2.2.2] using pack_bounds P e g ι (l i)),
     pack_error hP e g ι l⟩
+
+lemma packed_count {u v f P : ℕ} (hu : v ≤ u) (hf : f ≤ 2*u) (hP : 0 < P) :
+    Approx (u+v) u v (2^f) (P * (2^(2*u-f)-1)) P := by
+  simpa only [Nat.add_sub_cancel] using wide_pack_count hu (show 2*v ≤ u+v by omega)
+    (show f ≤ 2*(u+v-v) by omega) hP
+
+/-- Every prefix length up to the logarithm of the exact optimum is available. -/
+theorem wide_packed (N u v f P : ℕ) (hn : 2 * min u v ≤ N)
+    (hf : f ≤ 2*(N-min u v)) (hP : 0 < P) :
+    Approx N u v (2^f) (P * (2^(2*(N-min u v)-f)-1)) P := by
+  rcases le_total v u with h₁|h₂
+  · rw [min_eq_right h₁] at hn hf ⊢
+    exact wide_pack_count h₁ hn hf hP
+  · rw [min_eq_left h₂] at hn hf ⊢
+    exact (wide_pack_count h₂ hn hf hP).swap
 
 /-- The positional construction works at every positive precision, including
 one term (zero prefix bits) and the full budget of prefix bits. -/
