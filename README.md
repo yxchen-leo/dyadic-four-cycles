@@ -8,7 +8,19 @@ Four sites on a square must test equality across both diagonals. Each term may u
 
 Theorem 1.1 identifies the dyadic lower bound with the **negation** of the crossing rule. The [Lean statement](lean/Challenge.lean) makes the direction explicit.
 
-Theorem 2.2 uses the existing modular obstruction. Fix an integer $C\ge6$ and a real number $0\le\delta\lt\sqrt2-1$. For all sufficiently large $N$, no sum of at most $2^{\delta N}$ dyadic terms can approximate the crossing tensor $Y$ scaled by $2^{-CN}$ to entrywise error at most $2^{-2CN}$ modulo one. Each term has opposite sides of equal width, with the two widths summing to $N$, local entries in $\lbrace -1,0,1\rbrace$, and a weight $2^{-h}$ for a nonnegative integer $h$.
+## Which approximations does Theorem 2.2 exclude?
+
+Let $Y$ be the indicator that the labels on each pair of opposite sites agree. At each site there are $2^N$ possible labels. Fix a real $0\le\delta\lt\sqrt{2}-1$. In each row, fix the integer parameters before choosing $N$. For all sufficiently large $N$ (depending on $\delta$ and these parameters), **no** sum of $J\le 2^{\delta N}$ four-cycle terms satisfies the indicated error bound at every entry. The widths $u_j,v_j$ can vary with the term. Error at most $\varepsilon$ modulo $M$ means that, at each entry, the difference between the target and the sum lies within $\varepsilon$ of some integer multiple of $M$. That integer may depend on the entry.
+
+| Local arrays and weights | Fixed integers | Widths per term | Target | Modulus | Entrywise error at most |
+| --- | --- | --- | --- | --- | --- |
+| [Integer arrays](lean/Challenge.lean#L201) with weights $2^{e_j}$, $e_j\in\mathbb Z$, $e_j\ge -KN$ | $K\ge0$, $v_0\ge1$ | $u_j+v_j\le N$ | $Y$ | $2^{v_0 N}$ | $2^{-5N}$ |
+| [Sign tables](lean/Challenge.lean#L124) with entries in $\lbrace-1,0,1\rbrace$ and weights $2^{-h_j}$ for integers $h_j\ge0$ | $C\ge6$ | $u_j+v_j=N$ | $2^{-CN}Y$ | $1$ | $2^{-2CN}$ |
+| [Real arrays](lean/Challenge.lean#L229) with every entry of absolute value at most $2^{BN}$ | $B\ge0$, $C\ge1$ | $u_j+v_j\le N$ | $2^{-CN}Y$ | $1$ | $2^{-(C+6)N}$ |
+
+The integer case allows arbitrarily large entries and has no upper bound on $e_j$. The integer $v_0$ controls the modulus independently of the internal width $v_j$. In the real case any scalar is absorbed into a local array subject to the same entry bound. The [integer](lean/DiamondBound.lean#L50), [sign](lean/Solution.lean#L22) and [real](lean/RealCycleBound.lean#L44) results use the existing modular obstruction.
+
+## How many terms does a fixed split require?
 
 For a **fixed split** $u+v=N$, the external alphabet at each site has size $2^{u+v}$. The two pairs of opposite internal edges have widths $u$ and $v$. The exact minimum number of terms representing $Y/2$ modulo one is $2^{2\max(u,v)}$, even with unrestricted real coefficients. With $d=2\max(u,v)$, Theorem 5.2 gives an approximation at precision $2^{-P}$ using $2^f$ terms and entries of absolute value at most
 
@@ -28,7 +40,19 @@ For every integer $r\ge1$, [Theorem 4.3](lean/PolygonThreshold.lean) gives a uni
 
 For $m\ge2$ the [projection identity and Gaussian integral](lean/PolygonWidth.lean) give width $2m\sin(\pi/(2m))$ for the regular unit $2m$-gon. Its largest chord of step at most $r\le m$ has length $2\sin(r\pi/(2m))$. The [geometric comparison](lean/PolygonGeometry.lean) proves that the normalized polygon objective equals the sine quotient and compares it with realized line placements. This threshold concerns the leading coefficient of the wire bound. The finite term-count estimate still uses the argument in Section 3.
 
-The [line optimum](lean/LineGeometry.lean) covers all nonconstant placements, including repeated positions. The [four-site optimum](lean/TerminalBound.lean) allows any finite Euclidean dimension and any nonempty set of split proportions. The comparison fixes a common wire cost bound for each term.
+The [line optimum](lean/LineGeometry.lean) covers all nonconstant placements, including repeated positions. The comparison fixes a common wire cost bound for each term.
+
+## How large can the four-site bound be?
+
+Take any nonempty set $I\subseteq[0,1]$ of admissible split proportions. For four sites in cyclic order, let $D$ be the sum of the diagonal lengths and let $A$ and $B'$ be the sums for the two pairs of opposite sides. Write $F=\sup_{\rho\in I}(\rho A+(1-\rho)B')$ and let $\Delta>0$ be the Gaussian width, normalized so that a segment has width equal to its length.
+
+[Theorem 4.1](lean/TerminalBound.lean) gives the sharp bound in every finite-dimensional Euclidean space
+
+$$
+\frac{D-F}{\Delta}\le \max\lbrace\sqrt{2}-1,\ 2\inf I,\ 2(1-\sup I)\rbrace.
+$$
+
+A square and two collinear placements realize the three values on the right. Thus a planar placement whose two demand segments meet always attains the maximum, even when $I$ omits one or both endpoints.
 
 ## Which question is answered?
 
@@ -46,14 +70,14 @@ The finite spectral estimate, Lemma 2.1, the graph estimates of Theorem 3.1 and 
 
 - `FourCyclesClaim.equivalence`. Theorem 1.1. The dyadic lower bound is equivalent to the negation of the crossing rule.
 - `FourCyclesClaim.lowerBound`. Section 6. Public statement of the resulting dyadic lower bound.
-- `FourCyclesClaim.rate`. Theorem 2.2(2). Public obstruction for sign tables at every integer C at least six.
+- `FourCyclesClaim.rate`. Theorem 2.2(2). For each integer C ≥ 6 and 0 ≤ δ < √2 − 1, eventually no J ≤ 2^(δN) sign tables of widths summing to N with weights 2^(−h), h a nonnegative integer, approximate 2^(−CN)Y modulo one to entrywise error ≤ 2^(−2CN).
 - `CycleComparison.exists_digits`. Theorem 1.1. Existence of a signed binary expansion up to a given bit position.
 - `CycleComparison.pieces`. Theorem 1.1. Number of terms after expanding every table.
 - `CycleComparison.size_loss`. Theorem 1.1. Absorbing the polynomial factor in the exponential budget.
 - `CycleComparison.Diamond.gap`. Theorem 2.2(1) and Section 6. Positivity of the difference in cost per bit.
-- `CycleComparison.Diamond.no_resolves`. Theorem 2.2(1) and Section 6. Eventual obstruction for integer arrays with a denominator bound.
+- `CycleComparison.Diamond.no_resolves`. Theorem 2.2(1) and Section 6. Fix integers K ≥ 0 and v₀ ≥ 1 and a real 0 ≤ δ < √2 − 1. For all sufficiently large N, no J ≤ 2^(δN) integer-array terms with u + v ≤ N and weights 2^e, e an integer ≥ −KN, approximate Y modulo 2^(v₀N) to entrywise error ≤ 2^(−5N).
 - `CycleComparison.Diamond.two_fifths`. Theorem 2.2(2). Specialization to rate 2/5 and C equal to six.
-- `CycleComparison.Diamond.real_rate`. Theorem 2.2(3). Eventual bound for real arrays at the stated precision.
+- `CycleComparison.Diamond.real_rate`. Theorem 2.2(3). Fix integers B ≥ 0 and C ≥ 1 and a real 0 ≤ δ < √2 − 1. For all sufficiently large N, no J ≤ 2^(δN) real-array terms with u + v ≤ N and absolute entries ≤ 2^(BN) approximate 2^(−CN)Y modulo one to entrywise error ≤ 2^(−(C+6)N).
 - `CycleComparison.Fixed.rank_half`. Theorem 5.2, exact case. Full real rank of an integer matrix congruent to the identity modulo two.
 - `CycleComparison.Fixed.construct`. Theorem 5.2, exact case. Attainment by binary arrays and a scalar of one half per term for external alphabet size 2^(u+v).
 - `CycleComparison.Fixed.optimal`. Theorem 5.2, exact case. Minimum number of terms with unrestricted real coefficients for external alphabet size 2^(u+v).
