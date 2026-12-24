@@ -2,7 +2,7 @@
 
 **Chen Yanxi** · Research paper and companion software · Version 1.3.0 · 18 pages · 24 December 2026
 
-[Read the paper](output/pdf/FourCycles.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/dyadic-four-cycles/releases) · [BibTeX](citation.bib)
+[Read the paper](output/pdf/FourCycles.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/dyadic-four-cycles/releases) · [BibTeX](citation.bib) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000315&version=1)
 
 Four sites on a square must test equality across both diagonals. Each term may use a different split of the available edge widths. The two tests in the [Alpöge–Anonymous–Claude development](https://math.mit.edu/~drew/alpoge-anon-claude/) and [OpenAI's development](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI) quantify over different precision and height parameters.
 
@@ -61,6 +61,8 @@ The [MathOverflow question](https://mathoverflow.net/questions/519718) asks how 
 The [two predicate definitions](docs/proof-outline.md) in the readable edition also distinguish a variable target $2^{-CN}Y$ from the fixed target $Y/2$. Theorem 2.2(2) in Lean uses the variable target. Both finite tests in Corollary 3.2 use a written proof with $N\ge200$.
 
 ## Proof coverage
+
+[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000315&version=1). The [registered list](https://github.com/yxchen-leo/dyadic-four-cycles/blob/6b8000d34776e069db02e704ecd5b014b7123611/lean/comparator.json) at commit [`6b8000d3`](https://github.com/yxchen-leo/dyadic-four-cycles/tree/6b8000d34776e069db02e704ecd5b014b7123611/lean) contains all [49 comparison targets](lean/comparator.json). The source records the hypotheses for each choice of approximation in Theorem 2.2. The theorem map gives the scope of the separate estimates in the manuscript. Palomar assigns a high trust rating and notes that the 626-line challenge exceeds its preferred size for an audit. The review reports no findings.
 
 Lean proves Theorems 1.1 and 2.2, the regular polygon geometry in Section 3, and all three placement theorems in Section 4. Theorem 5.2 uses external alphabet size 2^(u+v). Its exact minimum and positive-error construction extend to 2^N with N ≥ 2 min(u,v), for every positive integer precision. The dyadic rate proof uses the existing OpenAI obstruction.
 
