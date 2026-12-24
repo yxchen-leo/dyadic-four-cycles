@@ -6,8 +6,12 @@ project:
     fixed opposite edge widths u and v and external alphabet size 2^(u+v), exact representation of half
     the crossing tensor modulo one takes exactly 2^(2 max(u,v)) terms. More generally, for alphabet size
     2^N and N ≥ 2 min(u,v), the minimum is 2^(2(N−min(u,v))). A prefix construction trades local coefficient
-    size for positive accuracy. We also derive the Gaussian width of the regular polygon and the unique
-    transition to a better line placement.
+    size for positive accuracy. For each nonempty set I ⊆ [0,1] of admissible split proportions, we prove
+    a sharp bound for four sites in any finite-dimensional Euclidean space. If D is the sum of the two diagonal
+    lengths, F the supremum of the normalized wire cost over I and Δ the positive Gaussian width, then (D
+    − F)/Δ ≤ max{√2 − 1, 2 inf I, 2(1 − sup I)}. A planar placement with intersecting demand segments attains
+    this bound. We also derive the Gaussian width of the regular polygon and the unique transition to a
+    better line placement.
   authors:
   - Chen Yanxi
   license: Apache-2.0

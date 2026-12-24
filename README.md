@@ -28,7 +28,19 @@ For every integer $r\ge1$, [Theorem 4.3](lean/PolygonThreshold.lean) gives a uni
 
 For $m\ge2$ the [projection identity and Gaussian integral](lean/PolygonWidth.lean) give width $2m\sin(\pi/(2m))$ for the regular unit $2m$-gon. Its largest chord of step at most $r\le m$ has length $2\sin(r\pi/(2m))$. The [geometric comparison](lean/PolygonGeometry.lean) proves that the normalized polygon objective equals the sine quotient and compares it with realized line placements. This threshold concerns the leading coefficient of the wire bound. The finite term-count estimate still uses the argument in Section 3.
 
-The [line optimum](lean/LineGeometry.lean) covers all nonconstant placements, including repeated positions. The [four-site optimum](lean/TerminalBound.lean) allows any finite Euclidean dimension and any nonempty set of split proportions. The comparison fixes a common wire cost bound for each term.
+The [line optimum](lean/LineGeometry.lean) covers all nonconstant placements, including repeated positions. The comparison fixes a common wire cost bound for each term.
+
+## How large can the four-site bound be?
+
+Take any nonempty set $I\subseteq[0,1]$ of admissible split proportions. For four sites in cyclic order, let $D$ be the sum of the diagonal lengths and let $A$ and $B'$ be the sums for the two pairs of opposite sides. Write $F=\sup_{\rho\in I}(\rho A+(1-\rho)B')$ and let $\Delta>0$ be the Gaussian width, normalized so that a segment has width equal to its length.
+
+[Theorem 4.1](lean/TerminalBound.lean) gives the sharp bound in every finite-dimensional Euclidean space
+
+$$
+\frac{D-F}{\Delta}\le \max\lbrace\sqrt{2}-1,\ 2\inf I,\ 2(1-\sup I)\rbrace.
+$$
+
+A square and two collinear placements realize the three values on the right. Thus a planar placement whose two demand segments meet always attains the maximum, even when $I$ omits one or both endpoints.
 
 ## Which question is answered?
 
