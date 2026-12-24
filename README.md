@@ -8,7 +8,19 @@ Four sites on a square must test equality across both diagonals. Each term may u
 
 Theorem 1.1 identifies the dyadic lower bound with the **negation** of the crossing rule. The [Lean statement](lean/Challenge.lean) makes the direction explicit.
 
-Theorem 2.2 uses the existing modular obstruction. Fix an integer $C\ge6$ and a real number $0\le\delta\lt\sqrt2-1$. For all sufficiently large $N$, no sum of at most $2^{\delta N}$ dyadic terms can approximate the crossing tensor $Y$ scaled by $2^{-CN}$ to entrywise error at most $2^{-2CN}$ modulo one. Each term has opposite sides of equal width, with the two widths summing to $N$, local entries in $\lbrace -1,0,1\rbrace$, and a weight $2^{-h}$ for a nonnegative integer $h$.
+## Which approximations does Theorem 2.2 exclude?
+
+Let $Y$ be the indicator that the labels on each pair of opposite sites agree. At each site there are $2^N$ possible labels. Fix a real $0\le\delta\lt\sqrt{2}-1$. In each row, fix the integer parameters before choosing $N$. For all sufficiently large $N$ (depending on $\delta$ and these parameters), **no** sum of $J\le 2^{\delta N}$ four-cycle terms satisfies the indicated error bound at every entry. The widths $u_j,v_j$ can vary with the term. Error at most $\varepsilon$ modulo $M$ means that, at each entry, the difference between the target and the sum lies within $\varepsilon$ of some integer multiple of $M$. That integer may depend on the entry.
+
+| Local arrays and weights | Fixed integers | Widths per term | Target | Modulus | Entrywise error at most |
+| --- | --- | --- | --- | --- | --- |
+| [Integer arrays](lean/Challenge.lean#L201) with weights $2^{e_j}$, $e_j\in\mathbb Z$, $e_j\ge -KN$ | $K\ge0$, $v_0\ge1$ | $u_j+v_j\le N$ | $Y$ | $2^{v_0 N}$ | $2^{-5N}$ |
+| [Sign tables](lean/Challenge.lean#L124) with entries in $\lbrace-1,0,1\rbrace$ and weights $2^{-h_j}$ for integers $h_j\ge0$ | $C\ge6$ | $u_j+v_j=N$ | $2^{-CN}Y$ | $1$ | $2^{-2CN}$ |
+| [Real arrays](lean/Challenge.lean#L229) with every entry of absolute value at most $2^{BN}$ | $B\ge0$, $C\ge1$ | $u_j+v_j\le N$ | $2^{-CN}Y$ | $1$ | $2^{-(C+6)N}$ |
+
+The integer case allows arbitrarily large entries and has no upper bound on $e_j$. The integer $v_0$ controls the modulus independently of the internal width $v_j$. In the real case any scalar is absorbed into a local array subject to the same entry bound. The [integer](lean/DiamondBound.lean#L50), [sign](lean/Solution.lean#L22) and [real](lean/RealCycleBound.lean#L44) results use the existing modular obstruction.
+
+## How many terms does a fixed split require?
 
 For a **fixed split** $u+v=N$, the external alphabet at each site has size $2^{u+v}$. The two pairs of opposite internal edges have widths $u$ and $v$. The exact minimum number of terms representing $Y/2$ modulo one is $2^{2\max(u,v)}$, even with unrestricted real coefficients. With $d=2\max(u,v)$, Theorem 5.2 gives an approximation at precision $2^{-P}$ using $2^f$ terms and entries of absolute value at most
 

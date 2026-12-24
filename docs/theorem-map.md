@@ -12,14 +12,14 @@ Lean proves Theorems 1.1 and 2.2, the regular polygon geometry in Section 3, and
 | --- | --- | --- |
 | Theorem 1.1. The dyadic lower bound is equivalent to the negation of the crossing rule | [Solution](../lean/Solution.lean#L14) | `FourCyclesClaim.equivalence` |
 | Section 6. Public statement of the resulting dyadic lower bound | [Solution](../lean/Solution.lean#L18) | `FourCyclesClaim.lowerBound` |
-| Theorem 2.2(2). Public obstruction for sign tables at every integer C at least six | [Solution](../lean/Solution.lean#L22) | `FourCyclesClaim.rate` |
+| Theorem 2.2(2). For each integer C ≥ 6 and 0 ≤ δ < √2 − 1, eventually no J ≤ 2^(δN) sign tables of widths summing to N with weights 2^(−h), h a nonnegative integer, approximate 2^(−CN)Y modulo one to entrywise error ≤ 2^(−2CN) | [Solution](../lean/Solution.lean#L22) | `FourCyclesClaim.rate` |
 | Theorem 1.1. Existence of a signed binary expansion up to a given bit position | [CycleDigits](../lean/CycleDigits.lean#L15) | `CycleComparison.exists_digits` |
 | Theorem 1.1. Number of terms after expanding every table | [CycleExpansion](../lean/CycleExpansion.lean#L52) | `CycleComparison.pieces` |
 | Theorem 1.1. Absorbing the polynomial factor in the exponential budget | [CycleEquivalence](../lean/CycleEquivalence.lean#L13) | `CycleComparison.size_loss` |
 | Theorem 2.2(1) and Section 6. Positivity of the difference in cost per bit | [DiamondBound](../lean/DiamondBound.lean#L42) | `CycleComparison.Diamond.gap` |
-| Theorem 2.2(1) and Section 6. Eventual obstruction for integer arrays with a denominator bound | [DiamondBound](../lean/DiamondBound.lean#L50) | `CycleComparison.Diamond.no_resolves` |
+| Theorem 2.2(1) and Section 6. Fix integers K ≥ 0 and v₀ ≥ 1 and a real 0 ≤ δ < √2 − 1. For all sufficiently large N, no J ≤ 2^(δN) integer-array terms with u + v ≤ N and weights 2^e, e an integer ≥ −KN, approximate Y modulo 2^(v₀N) to entrywise error ≤ 2^(−5N) | [DiamondBound](../lean/DiamondBound.lean#L50) | `CycleComparison.Diamond.no_resolves` |
 | Theorem 2.2(2). Specialization to rate 2/5 and C equal to six | [DiamondBound](../lean/DiamondBound.lean#L103) | `CycleComparison.Diamond.two_fifths` |
-| Theorem 2.2(3). Eventual bound for real arrays at the stated precision | [RealCycleBound](../lean/RealCycleBound.lean#L44) | `CycleComparison.Diamond.real_rate` |
+| Theorem 2.2(3). Fix integers B ≥ 0 and C ≥ 1 and a real 0 ≤ δ < √2 − 1. For all sufficiently large N, no J ≤ 2^(δN) real-array terms with u + v ≤ N and absolute entries ≤ 2^(BN) approximate 2^(−CN)Y modulo one to entrywise error ≤ 2^(−(C+6)N) | [RealCycleBound](../lean/RealCycleBound.lean#L44) | `CycleComparison.Diamond.real_rate` |
 | Theorem 5.2, exact case. Full real rank of an integer matrix congruent to the identity modulo two | [FixedExact](../lean/FixedExact.lean#L62) | `CycleComparison.Fixed.rank_half` |
 | Theorem 5.2, exact case. Attainment by binary arrays and a scalar of one half per term for external alphabet size 2^(u+v). | [FixedExact](../lean/FixedExact.lean#L235) | `CycleComparison.Fixed.construct` |
 | Theorem 5.2, exact case. Minimum number of terms with unrestricted real coefficients for external alphabet size 2^(u+v). | [FixedExact](../lean/FixedExact.lean#L241) | `CycleComparison.Fixed.optimal` |
